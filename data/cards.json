@@ -4092,6 +4092,88 @@
      "download": "/cards/xmas-flip-11-fox-lantern/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-diecut-06-ornament",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "금빛 오너먼트 모양 엽서",
+   "desc": "빈티지 금빛 오너먼트에 붉은 벨벳 리본과 홀리 가지를 담아, 테두리를 따라 오려 쓰는 모양 엽서예요.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "모양엽서",
+    "오너먼트",
+    "리본",
+    "빈티지"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-diecut-06-ornament/cover.jpg",
+   "thumb": "/cards/postcard-diecut-06-ornament/cover.jpg",
+   "og": "/cards/postcard-diecut-06-ornament/og.jpg",
+   "promo": "/cards/postcard-diecut-06-ornament/p1.jpg",
+   "setPdf": "/cards/postcard-diecut-06-ornament/set.pdf",
+   "downloadName": "postcard-diecut-06-ornament-a4-1p.pdf",
+   "sizes": "A4 1장 · 모양 엽서 2장",
+   "updated": "2026-11-29T05:10:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "모양 엽서",
+     "spec": "A4 1장 · 모양 엽서 2장",
+     "story": "A4 가로 한 장에 모양 엽서가 두 장 나란히 들어 있어요. 점선을 따라 가위로 오리면 리본과 오너먼트 윤곽이 그대로 살아 있는 엽서 두 장이 됩니다. 크림색 바탕에 금빛 유리 오너먼트와 홀리 가지, 붉은 리본을 수채화로 담아 연말 인사에 잘 어울려요. 180g 정도의 도톰한 종이에 실제 크기(100%)·여백 없음으로 인쇄하면 규격과 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-diecut-06-ornament/p1.jpg",
+     "small": "/cards/postcard-diecut-06-ornament/p1.jpg",
+     "print": "/cards/postcard-diecut-06-ornament/p1-print.jpg",
+     "social": "/cards/postcard-diecut-06-ornament/p1.jpg",
+     "download": "/cards/postcard-diecut-06-ornament/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "xmas-fold-01-gingerbread",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "fold": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "진저브레드 하우스 접이식 카드",
+   "desc": "눈 내리는 저녁 불을 밝힌 진저브레드 하우스를 표지에 담은 접이식 카드예요. A4 한 장을 반 접어 쓰고 안쪽 흰 면에 인사말을 적습니다.",
+   "tags": [
+    "크리스마스",
+    "진저브레드",
+    "접이식",
+    "폴딩카드",
+    "카드",
+    "겨울"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/xmas-fold-01-gingerbread/cover.jpg",
+   "thumb": "/cards/xmas-fold-01-gingerbread/cover.jpg",
+   "og": "/cards/xmas-fold-01-gingerbread/og.jpg",
+   "promo": "/cards/xmas-fold-01-gingerbread/p1.jpg",
+   "setPdf": "/cards/xmas-fold-01-gingerbread/set.pdf",
+   "downloadName": "xmas-fold-01-gingerbread-a4-1p.pdf",
+   "sizes": "A4 1장 · 반 접어 130×190mm 카드",
+   "updated": "2026-11-29T05:12:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접이식 카드",
+     "spec": "A4 1장 · 반 접어 130×190mm 카드",
+     "story": "A4 가로 한 장을 가운데 표시를 따라 반 접으면 130×190mm 카드 한 장이 됩니다. 오른쪽 면이 앞표지, 왼쪽 면이 뒷면이라 접었을 때 그림이 겉으로 나오고, 안쪽은 흰 면 그대로 남아 손으로 인사말을 적을 수 있어요. 눈 내리는 저녁, 사탕과 아이싱으로 꾸민 진저브레드 하우스에 불이 환하게 켜져 있습니다. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 접었을 때 모양이 잘 섭니다.",
+     "preview": "/cards/xmas-fold-01-gingerbread/p1.jpg",
+     "small": "/cards/xmas-fold-01-gingerbread/p1.jpg",
+     "print": "/cards/xmas-fold-01-gingerbread/p1-print.jpg",
+     "social": "/cards/xmas-fold-01-gingerbread/p1.jpg",
+     "download": "/cards/xmas-fold-01-gingerbread/set.pdf"
+    }
+   ]
   }
  ]
 }

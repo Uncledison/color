@@ -24,14 +24,16 @@ const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cards.json'), '
 const raw = DATA.items;
 const ids = raw.map((it) => it.id);
 
-test('카드·편지지 정적 데이터: 70종(4장 세트 38 · 1장 뒤집기 11 · 엽서 21), 모두 카드·편지지 대분류', () => {
-  assert.equal(raw.length, 70);
+test('카드·편지지 정적 데이터: 72종(4장 세트 38 · 1장 뒤집기 11 · 접이식 1 · 엽서 22), 모두 카드·편지지 대분류', () => {
+  assert.equal(raw.length, 72);
   const sets = raw.filter((it) => it.type === 'series');
-  const flips = raw.filter((it) => it.type === 'single' && !it.postcard);
+  const flips = raw.filter((it) => it.type === 'single' && !it.postcard && !it.fold);
+  const folds = raw.filter((it) => it.fold);
   const postcards = raw.filter((it) => it.postcard);
   assert.equal(sets.length, 38);
   assert.equal(flips.length, 11);
-  assert.equal(postcards.length, 21);
+  assert.equal(folds.length, 1);
+  assert.equal(postcards.length, 22);
   for (const it of raw) {
     const norm = normalizeItem(it);
     assert.equal(norm.mainCategory, MAIN.CARD, it.id);
@@ -60,6 +62,16 @@ test('카드·편지지 정적 데이터: 70종(4장 세트 38 · 1장 뒤집기
     assert.match(it.sizes, /116mm/);
     assert.match(it.title, /플립카드/);
   }
+  for (const it of folds) {
+    const norm = normalizeItem(it);
+    assert.equal(norm.type, 'single', it.id);
+    assert.equal(norm.pageCount, 1, it.id);
+    assert.equal(norm.pages.length, 1, it.id);
+    assert.match(it.sizes, /A4 1장/);
+    assert.match(it.sizes, /반 접어/);
+    assert.match(it.title, /카드/);
+    assert.match(it.pages[0].spec, /카드/);
+  }
   for (const it of postcards) {
     const norm = normalizeItem(it);
     assert.equal(it.id.startsWith('postcard-'), true, `${it.id}: 엽서 id 는 postcard-*`);
@@ -74,28 +86,30 @@ test('카드·편지지 정적 데이터: 70종(4장 세트 38 · 1장 뒤집기
   assert.equal(new Set(ids).size, ids.length, 'id 중복');
 });
 
-test('최신순 정렬: 새로 올린 여우 플립카드·홀리 새 엽서가 맨 위, 그다음 페이퍼컷 4종·카드 세트 9종·성인용 엽서 10종이 온다', () => {
+test('최신순 정렬: 새로 올린 진저브레드 접이식 카드·금빛 오너먼트 엽서가 맨 위, 그다음 홀리 새 엽서·여우 플립카드·페이퍼컷 4종이 온다', () => {
   const sorted = sortNewestFirst(raw.map(normalizeItem));
   assert.equal(sorted.length, raw.length);
   assert.deepEqual(sorted.slice(0, 2).map((it) => it.id), [
+    'xmas-fold-01-gingerbread', 'postcard-diecut-06-ornament',
+  ]);
+  assert.deepEqual(sorted.slice(2, 4).map((it) => it.id), [
     'postcard-classic-06-holly-birds', 'xmas-flip-11-fox-lantern',
   ]);
-  assert.deepEqual(sorted.slice(2, 6).map((it) => it.id), [
+  assert.deepEqual(sorted.slice(4, 8).map((it) => it.id), [
     'xmas-39-papercut-iceblue-train', 'xmas-38-papercut-burgundy-fireplace',
     'xmas-37-papercut-ivory-candle', 'xmas-36-papercut-snowglobe-gifts',
   ]);
-  const top10 = sorted.slice(0, 16);
-  assert.deepEqual(top10.slice(6).map((it) => it.id), [
+  assert.deepEqual(sorted.slice(8, 18).map((it) => it.id), [
     'xmas-35-papercut-navy-sleigh',
     'xmas-26-white-joy', 'xmas-27-white-pine-tree', 'xmas-28-white-arch-ornaments',
     'xmas-29-bigface-santa', 'xmas-30-bigface-snowman', 'xmas-31-bigface-rudolph',
     'xmas-32-papercut-green-forest', 'xmas-33-papercut-red-village',
     'xmas-34-papercut-kraft-ornament',
   ]);
-  const next10 = sorted.slice(16, 26);
-  assert.ok(next10.every((it) => it.postcard), '엽서 10종이 카드 세트 다음이 아니다: ' + next10.map((it) => it.id).join(', '));
-  assert.equal(next10[0].id, 'postcard-diecut-01-tree');
-  assert.equal(next10[9].id, 'postcard-classic-05-stamps');
+  const rest = sorted.slice(18, 28);
+  assert.ok(rest.every((it) => it.postcard), '엽서 10종이 카드 세트 다음이 아니다: ' + rest.map((it) => it.id).join(', '));
+  assert.equal(rest[0].id, 'postcard-diecut-01-tree');
+  assert.equal(rest[9].id, 'postcard-classic-05-stamps');
   // 날짜(최신순)가 흐트러지지 않는다
   const ts = sorted.map((it) => Date.parse(it.updated));
   for (let i = 1; i < ts.length; i++) assert.ok(ts[i - 1] >= ts[i], `${sorted[i - 1].id} → ${sorted[i].id} 순서 오류`);
