@@ -24,16 +24,16 @@ const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cards.json'), '
 const raw = DATA.items;
 const ids = raw.map((it) => it.id);
 
-test('카드·편지지 정적 데이터: 72종(4장 세트 38 · 1장 뒤집기 11 · 접이식 1 · 엽서 22), 모두 카드·편지지 대분류', () => {
-  assert.equal(raw.length, 72);
+test('카드·편지지 정적 데이터: 74종(4장 세트 38 · 1장 뒤집기 12 · 접이식 1 · 엽서 23), 모두 카드·편지지 대분류', () => {
+  assert.equal(raw.length, 74);
   const sets = raw.filter((it) => it.type === 'series');
   const flips = raw.filter((it) => it.type === 'single' && !it.postcard && !it.fold);
   const folds = raw.filter((it) => it.fold);
   const postcards = raw.filter((it) => it.postcard);
   assert.equal(sets.length, 38);
-  assert.equal(flips.length, 11);
+  assert.equal(flips.length, 12);
   assert.equal(folds.length, 1);
-  assert.equal(postcards.length, 22);
+  assert.equal(postcards.length, 23);
   for (const it of raw) {
     const norm = normalizeItem(it);
     assert.equal(norm.mainCategory, MAIN.CARD, it.id);
@@ -86,27 +86,30 @@ test('카드·편지지 정적 데이터: 72종(4장 세트 38 · 1장 뒤집기
   assert.equal(new Set(ids).size, ids.length, 'id 중복');
 });
 
-test('최신순 정렬: 새로 올린 진저브레드 접이식 카드·금빛 오너먼트 엽서가 맨 위, 그다음 홀리 새 엽서·여우 플립카드·페이퍼컷 4종이 온다', () => {
+test('최신순 정렬: 새로 올린 호두까기 인형 엽서·우유와 쿠키 플립카드가 맨 위, 그다음 진저브레드 접이식 카드·금빛 오너먼트 엽서·홀리 새 엽서가 온다', () => {
   const sorted = sortNewestFirst(raw.map(normalizeItem));
   assert.equal(sorted.length, raw.length);
   assert.deepEqual(sorted.slice(0, 2).map((it) => it.id), [
-    'xmas-fold-01-gingerbread', 'postcard-diecut-06-ornament',
+    'postcard-classic-07-nutcracker', 'xmas-flip-12-milk-cookies',
   ]);
   assert.deepEqual(sorted.slice(2, 4).map((it) => it.id), [
+    'xmas-fold-01-gingerbread', 'postcard-diecut-06-ornament',
+  ]);
+  assert.deepEqual(sorted.slice(4, 6).map((it) => it.id), [
     'postcard-classic-06-holly-birds', 'xmas-flip-11-fox-lantern',
   ]);
-  assert.deepEqual(sorted.slice(4, 8).map((it) => it.id), [
+  assert.deepEqual(sorted.slice(6, 10).map((it) => it.id), [
     'xmas-39-papercut-iceblue-train', 'xmas-38-papercut-burgundy-fireplace',
     'xmas-37-papercut-ivory-candle', 'xmas-36-papercut-snowglobe-gifts',
   ]);
-  assert.deepEqual(sorted.slice(8, 18).map((it) => it.id), [
+  assert.deepEqual(sorted.slice(10, 20).map((it) => it.id), [
     'xmas-35-papercut-navy-sleigh',
     'xmas-26-white-joy', 'xmas-27-white-pine-tree', 'xmas-28-white-arch-ornaments',
     'xmas-29-bigface-santa', 'xmas-30-bigface-snowman', 'xmas-31-bigface-rudolph',
     'xmas-32-papercut-green-forest', 'xmas-33-papercut-red-village',
     'xmas-34-papercut-kraft-ornament',
   ]);
-  const rest = sorted.slice(18, 28);
+  const rest = sorted.slice(20, 30);
   assert.ok(rest.every((it) => it.postcard), '엽서 10종이 카드 세트 다음이 아니다: ' + rest.map((it) => it.id).join(', '));
   assert.equal(rest[0].id, 'postcard-diecut-01-tree');
   assert.equal(rest[9].id, 'postcard-classic-05-stamps');

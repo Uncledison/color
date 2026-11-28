@@ -4174,6 +4174,87 @@
      "download": "/cards/xmas-fold-01-gingerbread/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-classic-07-nutcracker",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "호두까기 인형 크리스마스 엽서",
+   "desc": "금빛 별 장식 모자와 붉은 제복을 갖춘 호두까기 인형을 소나무 가지와 홀리, 금빛 리본과 함께 담은 빈티지 수채화풍 엽서예요.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "호두까기인형",
+    "수채화",
+    "빈티지",
+    "겨울"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-classic-07-nutcracker/cover.jpg",
+   "thumb": "/cards/postcard-classic-07-nutcracker/cover.jpg",
+   "og": "/cards/postcard-classic-07-nutcracker/og.jpg",
+   "promo": "/cards/postcard-classic-07-nutcracker/p1.jpg",
+   "setPdf": "/cards/postcard-classic-07-nutcracker/set.pdf",
+   "downloadName": "postcard-classic-07-nutcracker-a4-1p.pdf",
+   "sizes": "A4 1장 · 엽서 2장 (100×150mm)",
+   "updated": "2026-11-29T05:21:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "엽서",
+     "spec": "A4 1장 · 엽서 2장 (100×150mm)",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 크림색 바탕에 호두까기 인형과 소나무 가지, 홀리 열매, 금빛 리본을 수채화로 담아 연말 인사에 잘 어울려요. 180g 도톰한 종이에 실제 크기(100%)·여백 없음으로 인쇄하면 규격과 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-classic-07-nutcracker/p1.jpg",
+     "small": "/cards/postcard-classic-07-nutcracker/p1.jpg",
+     "print": "/cards/postcard-classic-07-nutcracker/p1-print.jpg",
+     "social": "/cards/postcard-classic-07-nutcracker/p1.jpg",
+     "download": "/cards/postcard-classic-07-nutcracker/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "xmas-flip-12-milk-cookies",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "산타를 위한 우유와 쿠키 플립카드",
+   "desc": "벽난로 곁에 놓아 둔 우유 한 잔과 쿠키 접시를 담은 앞면이, 창밖 불꽃이 터지는 새해 풍경 뒷면으로 바뀌는 플립카드예요.",
+   "tags": [
+    "크리스마스",
+    "우유와쿠키",
+    "플립카드",
+    "뒤집기",
+    "카드",
+    "겨울"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/xmas-flip-12-milk-cookies/card.jpg",
+   "thumb": "/cards/xmas-flip-12-milk-cookies/card.jpg",
+   "og": "/cards/xmas-flip-12-milk-cookies/og.jpg",
+   "promo": "/cards/xmas-flip-12-milk-cookies/p1.jpg",
+   "setPdf": "/cards/xmas-flip-12-milk-cookies/set.pdf",
+   "downloadName": "xmas-flip-12-milk-cookies-a4-1p.pdf",
+   "sizes": "A4 1장 · 완성 지름 116mm",
+   "updated": "2026-11-29T05:20:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "플립카드",
+     "spec": "A4 1장 · 완성 지름 116mm",
+     "story": "실선을 따라 오린 뒤 띠 가운데 붉은 점선을 뒤로 접어 위쪽 원을 아래 원 뒤로 넘기면 앞면이 MERRY CHRISTMAS · 뒷면이 HAPPY NEW YEAR 카드가 됩니다. 앞면에는 벽난로 곁 우유 한 잔과 별 모양 쿠키 접시, 뒷면에는 창밖으로 불꽃이 터지는 눈 덮인 마을이 담겨 있어요. 위쪽 원은 접은 뒤 바르게 보이도록 미리 180° 돌려 인쇄했습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 접었을 때 모양이 잘 섭니다.",
+     "preview": "/cards/xmas-flip-12-milk-cookies/p1.jpg",
+     "small": "/cards/xmas-flip-12-milk-cookies/p1.jpg",
+     "print": "/cards/xmas-flip-12-milk-cookies/p1-print.jpg",
+     "social": "/cards/xmas-flip-12-milk-cookies/p1.jpg",
+     "download": "/cards/xmas-flip-12-milk-cookies/set.pdf"
+    }
+   ]
   }
  ]
 }
