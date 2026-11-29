@@ -119,7 +119,7 @@ export function buildSeoDescription(it) {
   }
 
   if (main === MAIN.CARD) {
-    const foldSpec = it.fold ? (it.pages?.[0]?.spec || it.sizes || '') : '';
+    const foldSpec = it.fold ? [it.pages?.[0]?.spec, it.sizes, it.desc].filter(Boolean).join(' ') : '';
     const foldSize = (foldSpec.match(/(\d+)\s*×\s*(\d+)\s*mm/) || [, '', '']).slice(1, 3).join('×');
     const tail = it.postcard
       ? 'A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 같은 엽서 2장이 되는 무료 엽서 도안이에요.'
