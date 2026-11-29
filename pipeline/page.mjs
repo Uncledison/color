@@ -401,7 +401,7 @@ export function richPage(it, { seo, related = [], site } = {}) {
   const foldPortrait = fold && /세로/.test(foldSpec);
   const foldCardSize = (foldSpec.match(/(\d+)\s*×\s*(\d+)\s*mm/) || [, '130', '190']).slice(1, 3).join(' × ');
 
-  const land = !!(it.postcard || fold);         // A4 가로 한 장을 그대로 쓰는 카드
+  const land = !!(it.postcard || (fold && !foldPortrait));  // A4 가로 한 장을 그대로 쓰는 카드
   const pages = it.pages.map((pg, i) => ({ ...pg, n: Number(pg.n) || i + 1, small: pg.small || pg.preview }));
 
   /* 화면에 쓰는 것은 제목·주소·장 번호뿐. 인쇄·저장용 고화질 주소는 아래 RES(base64)에만 들어간다. */
