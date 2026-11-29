@@ -1723,7 +1723,7 @@ const stories={
 const MAINS=['색칠도안','카드·편지지','두뇌놀이','스티커판']; // 순서 = pipeline/categories.mjs의 MAIN_ORDER
 const MAIN_ICON={'색칠도안':'/icons/color.webp','두뇌놀이':'/icons/brain.webp','스티커판':'/icons/sticker.webp','카드·편지지':'/icons/card.webp'};
 const MAIN_SUB={
-  '색칠도안':'전래동화 · 전통 · 계절 · 자연 — 한 장부터 8~10장 시리즈까지',
+  '색칠도안':'동화 · 계절 · 자연 — 한 장부터 8~10장 시리즈까지',
   '두뇌놀이':'미로찾기 · 선잇기 · 점잇기 — 유아용부터 어르신 인지용까지',
   '스티커판':'칭찬스티커판 · 체크표 — 프린트해서 붙이는 칭찬·습관 스티커판',
   '카드·편지지':'크리스마스 엽서 · 카드 세트 · 봉투 · 편지지 · 플립카드 — A4로 인쇄해 바로 쓰는 무료 도안'
@@ -1779,11 +1779,14 @@ function inferAud(it){
   if(['유아','아이','어린이','키즈','아동','초등'].some(w=>hay.includes(catKey(w))))return '유아용';
   return '';
 }
+/* 색칠도안 '카테고리' 통합 — 전통·전래동화·동화·바다는 모두 '동화' (pipeline/categories.mjs COLOR_CATEGORY_MERGE 와 같은 규칙) */
+const COLOR_CAT_MERGE={'전통':'동화','전래동화':'동화','동화':'동화','바다':'동화'};
 function prepareData(items){
   return (items||[]).map(it=>{
     const mainCategory=inferMain(it.mainCategory,it.category);
+    const category=mainCategory==='색칠도안'?(COLOR_CAT_MERGE[String(it.category||'').trim()]||it.category):it.category;
     const audience=inferAud({...it,mainCategory});
-    return {...it,mainCategory,audience,format:formatOf({...it,mainCategory}),categoryLabel:[it.category,audience].filter(Boolean).join(' · ')};
+    return {...it,mainCategory,category,audience,format:formatOf({...it,mainCategory}),categoryLabel:[category,audience].filter(Boolean).join(' · ')};
   })
   /* 최신순 — 새로 올린 엽서·카드가 목록 탭 맨 위로 (pipeline/categories.mjs sortNewestFirst 와 같은 규칙) */
   .map((it,i)=>({it,i}))

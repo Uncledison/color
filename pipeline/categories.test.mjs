@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  normalizeMain, normalizeAudience, normalizeItem, buildShareText, MAIN, MAIN_ORDER,
+  normalizeMain, normalizeAudience, normalizeItem, normalizeCategory, buildShareText, MAIN, MAIN_ORDER, HIDDEN_IDS,
 } from './categories.mjs';
 
 const SITE = 'https://color.uncledison.com';
@@ -107,4 +107,20 @@ test('공유문구 — 두뇌놀이·스티커판은 대분류 문구로 분기'
     buildShareText({ id: 'd', title: '할 일 체크표', desc: 'D', mainCategory: MAIN.LIFE, category: '체크표' }, SITE),
     `⭐ 할 일 체크표 (스티커판)\n\nD\n무료로 프린트해서 바로 써보세요!\n\n👉 ${SITE}/p/d`
   );
+});
+
+test("색칠도안 카테고리 통합: 전통·전래동화·동화·바다는 모두 '동화'", () => {
+  for (const c of ['전통', '전래동화', '동화', '바다', ' 전통 ']) {
+    assert.equal(normalizeCategory(MAIN.COLOR, c), '동화', c);
+    assert.equal(normalizeItem({ id: 'x', category: c, mainCategory: '' }).category, '동화', c);
+  }
+  // 다른 카테고리·다른 대분류는 건드리지 않는다
+  assert.equal(normalizeCategory(MAIN.COLOR, '계절'), '계절');
+  assert.equal(normalizeCategory(MAIN.COLOR, '자연'), '자연');
+  assert.equal(normalizeCategory(MAIN.BRAIN, '바다'), '바다');
+  assert.equal(normalizeCategory(MAIN.COLOR, undefined), undefined);
+});
+
+test('내리기로 한 도안: 크리스마스 눈사람 코 분실 대소동', () => {
+  assert.ok(HIDDEN_IDS.has('christmas-snowman-nose'));
 });

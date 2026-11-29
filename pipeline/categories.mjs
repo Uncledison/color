@@ -37,7 +37,22 @@ export const MAIN_ICONS = {
 // 사이트에서 완전히 내린 항목 — 노션·정적 데이터 어느 쪽에 들어 있어도
 // build.mjs 가 읽은 뒤 걸러내고, 이미 만들어진 /p/<id> 페이지 파일도 지운다.
 // (2026-11-28) '접는 크리스마스 카드 만들기 — 산타와 트리' 삭제 요청
-export const HIDDEN_IDS = new Set(['card-christmas-fold-santa']);
+// (2026-11-29) '크리스마스 눈사람 코 분실 대소동' 삭제 요청(그림이 조잡하다는 이유)
+export const HIDDEN_IDS = new Set(['card-christmas-fold-santa', 'christmas-snowman-nose']);
+
+// 색칠도안 '카테고리' 통합 (2026-11-29): 전통·전래동화·동화·바다는 모두 '동화'로 본다.
+// 노션 '카테고리' 값이 예전 이름 그대로여도(새 행 포함) 사이트에는 '동화' 하나로 나온다.
+// index.html 의 COLOR_CAT_MERGE 와 같은 규칙을 유지한다(구버전 data.json 캐시 대비).
+export const COLOR_CATEGORY_MERGE = new Map([
+  ['전통', '동화'], ['전래동화', '동화'], ['동화', '동화'], ['바다', '동화'],
+]);
+export function normalizeCategory(mainCategory, category) {
+  if (mainCategory === MAIN.COLOR) {
+    const to = COLOR_CATEGORY_MERGE.get(String(category ?? '').trim());
+    if (to) return to;
+  }
+  return category;
+}
 
 // 두뇌놀이 표준 하위분류
 export const BRAIN_SUBS = ['미로찾기', '선잇기', '점잇기'];
@@ -171,8 +186,9 @@ export function sortNewestFirst(list) {
 /** item 한 건에 mainCategory/audience를 채워 돌려준다(원본 불변). */
 export function normalizeItem(it) {
   const mainCategory = normalizeMain(it.mainCategory, it.category);
-  const audience = normalizeAudience(it.audience, it.tags, mainCategory, it.category);
-  return { ...it, mainCategory, audience };
+  const category = normalizeCategory(mainCategory, it.category);
+  const audience = normalizeAudience(it.audience, it.tags, mainCategory, category);
+  return { ...it, mainCategory, category, audience };
 }
 
 /** 공유 문구 — 대분류에 맞는 문구로 분기(색칠도안 문구는 기존과 동일). */
