@@ -275,7 +275,8 @@ test('홈: 링크 복사는 /p/<id> 정식 주소 하나만 복사한다', () =>
 test('홈: 카드·시리즈·모달 미리보기는 캔버스이고 도안 <img src>가 없다', () => {
   assert.match(INDEX, /function pvHTML\(/);
   assert.match(INDEX, /pvHTML\(it\.thumb,300,420/);                  // 카드
-  assert.match(INDEX, /pvHTML\(p\.small\|\|p\.preview,120,162/);      // 시리즈 썸네일(옛 w_900 노출 제거)
+  /* '이야기가 있는 시리즈' 3열 구역은 위 목록과 같은 도안이 중복이라 없앴다(시리즈는 목록에 'N장 세트'로 나온다) */
+  assert.ok(!/id="seriesSection"|function seriesHTML\(/.test(INDEX), '중복 시리즈 구역이 다시 생기면 안 된다');
   assert.match(INDEX, /pvHTML\(pg\.small\|\|pg\.preview,620,877/);    // 모달 미리보기
   assert.ok(!/'<img src="'\+it\.thumb/.test(INDEX), '카드 썸네일 <img> 금지');
   assert.ok(!/'<img src="'\+p\.preview/.test(INDEX), '시리즈 썸네일 <img> 금지');
