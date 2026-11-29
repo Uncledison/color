@@ -1,0 +1,114 @@
+{
+ "_comment": "색칠도안(정적 데이터) — 노션 빌드와 무관하게 저장소에 고정된 시리즈. build.mjs가 항상 함께 읽어 붙인다. 이미지·워터마크본은 assets/coloring/<id>/ 아래에 함께 커밋되어 있고 build.mjs가 public/coloring/ 으로 복사한다.",
+ "items": [
+  {
+   "id": "christmas-tiger-magpie",
+   "static": true,
+   "type": "series",
+   "mainCategory": "색칠도안",
+   "category": "계절",
+   "title": "까치와 호랑이의 크리스마스 대소동",
+   "desc": "크리스마스 이브, 눈 내리는 한옥 마을 마당에 산타 썰매가 불시착합니다. 호랑이와 까치가 선물 자루를 줍고 담장 밖 소나무를 트리로 세우며 벌어지는 유쾌한 8컷 명랑만화 색칠도안입니다.",
+   "tags": [
+    "계절",
+    "겨울",
+    "크리스마스",
+    "명랑만화",
+    "소동극",
+    "호랑이",
+    "까치"
+   ],
+   "difficulty": 1,
+   "pageCount": 8,
+   "cover": "/coloring/christmas-tiger-magpie/cover.jpg",
+   "thumb": "/coloring/christmas-tiger-magpie/cover.jpg",
+   "og": "/coloring/christmas-tiger-magpie/og.jpg",
+   "promo": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie-grid.jpg",
+   "blogText": "크리스마스 이브, 눈 내리는 한옥 마을 마당에 산타 썰매가 불시착합니다. 기와지붕 위 까치가 썰매를 알아보고, 마당에 나온 호랑이가 그 아래로 떨어진 선물 자루를 줍습니다.\n\n터진 자루에서 쏟아진 선물, 담장 밖에서 끌어온 소나무, 꼬리에 칭칭 감긴 전구 줄까지. 호랑이와 까치가 산타를 도와 크리스마스를 완성하는 8컷 이야기예요. 1980년대 한국 명랑만화 톤의 굵은 선으로 그려, 작은 칸은 비워 두어 색연필·크레파스로 편하게 칠할 수 있습니다.\n\nA4 한 장씩 인쇄해 8컷을 이어 붙이면 한 편의 만화가 됩니다. 오늘 밤, 아이와 함께 색칠해 보세요.",
+   "cafeText": "크리스마스 이브, 한옥 마을 마당에 산타 썰매가 불시착했습니다. 호랑이와 까치가 선물 자루를 줍고 담장 밖 소나무를 트리로 세우는 8컷 명랑만화 색칠도안이에요.\n\n1980년대 한국 명랑만화 스타일의 굵은 선화로, A4 세로 한 장에 한 컷씩 담았습니다. 색연필·크레파스로 칠하기 좋게 여백을 넉넉히 두었어요.\n\n8장을 모두 인쇄해 이어 붙이면 한 편의 크리스마스 이야기가 완성됩니다.",
+   "updated": "2026-11-29T14:50:00+09:00",
+   "pages": [
+    {
+     "n": 1,
+     "story": "눈 내리는 크리스마스 이브, 마당에 나온 호랑이가 하늘을 올려다봅니다. 기와지붕 위 까치가 날개를 펴고 달 위로 지나가는 산타 썰매를 가리킵니다.",
+     "preview": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_01-preview.jpg",
+     "small": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_01-small.jpg",
+     "print": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_01-print.png",
+     "social": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_01-social.jpg",
+     "download": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_01.png",
+     "downloadName": "christmas-tiger-magpie-01.png"
+    },
+    {
+     "n": 2,
+     "story": "썰매가 눈더미에 처박히고 루돌프는 빨랫줄에 뿔이 걸려 뒹굴고, 산타는 선물 자루를 안은 채 눈 위에 넘어집니다. 호랑이는 깜짝 놀라 발을 들고 엉덩방아를 찧습니다.",
+     "preview": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_02-preview.jpg",
+     "small": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_02-small.jpg",
+     "print": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_02-print.png",
+     "social": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_02-social.jpg",
+     "download": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_02.png",
+     "downloadName": "christmas-tiger-magpie-02.png"
+    },
+    {
+     "n": 3,
+     "story": "자루가 터져 선물 상자와 장난감 기차, 곰 인형이 마당에 쏟아집니다. 호랑이는 선물 더미에 파묻혀 어질어질하고, 까치는 리본에 칭칭 감긴 채 펄럭입니다.",
+     "preview": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_03-preview.jpg",
+     "small": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_03-small.jpg",
+     "print": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_03-print.png",
+     "social": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_03-social.jpg",
+     "download": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_03.png",
+     "downloadName": "christmas-tiger-magpie-03.png"
+    },
+    {
+     "n": 4,
+     "story": "트리가 없어 난감한 산타가 별 장식을 들고 수염을 긁적입니다. 호랑이가 담장 밖 눈 덮인 소나무를 가리키고, 까치는 호랑이 머리에 앉아 고개를 갸웃합니다.",
+     "preview": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_04-preview.jpg",
+     "small": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_04-small.jpg",
+     "print": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_04-print.png",
+     "social": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_04-social.jpg",
+     "download": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_04.png",
+     "downloadName": "christmas-tiger-magpie-04.png"
+    },
+    {
+     "n": 5,
+     "story": "호랑이가 소나무를 껴안고 산타가 등을 받쳐 함께 일으켜 세웁니다. 꼬리에 전구 줄이 칭칭 감긴 채 눈 위로 끌려가고, 까치는 줄 끝을 물고 하늘로 날아오릅니다.",
+     "preview": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_05-preview.jpg",
+     "small": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_05-small.jpg",
+     "print": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_05-print.png",
+     "social": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_05-social.jpg",
+     "download": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_05.png",
+     "downloadName": "christmas-tiger-magpie-05.png"
+    },
+    {
+     "n": 6,
+     "story": "소나무가 마당 한가운데 우뚝 서고, 꼬리를 흔드는 호랑이 덕분에 전구에 불이 들어옵니다. 까치는 꼭대기에 올라 별을 얹고, 산타는 발판 위에서 박수를 칩니다.",
+     "preview": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_06-preview.jpg",
+     "small": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_06-small.jpg",
+     "print": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_06-print.png",
+     "social": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_06-social.jpg",
+     "download": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_06.png",
+     "downloadName": "christmas-tiger-magpie-06.png"
+    },
+    {
+     "n": 7,
+     "story": "눈밭에 둘러앉아 선물을 나눕니다. 호랑이는 목도리와 꿀단지를, 까치는 작은 방울을, 산타는 마시멜로 핫초코를, 루돌프는 당근을 받았습니다.",
+     "preview": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_07-preview.jpg",
+     "small": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_07-small.jpg",
+     "print": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_07-print.png",
+     "social": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_07-social.jpg",
+     "download": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_07.png",
+     "downloadName": "christmas-tiger-magpie-07.png"
+    },
+    {
+     "n": 8,
+     "story": "새벽 하늘로 썰매가 떠오르고, 호랑이와 까치가 담장가에서 손을 흔듭니다. 트리 아래에는 작은 선물 상자 하나가 남아 있고, 눈 위에 발자국이 길게 이어집니다.",
+     "preview": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_08-preview.jpg",
+     "small": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_08-small.jpg",
+     "print": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_08-print.png",
+     "social": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_08-social.jpg",
+     "download": "/coloring/christmas-tiger-magpie/christmas-tiger-magpie_08.png",
+     "downloadName": "christmas-tiger-magpie-08.png"
+    }
+   ]
+  }
+ ]
+}

@@ -347,6 +347,7 @@ function askDownload(n){
     var s=unlockUrls()[idx];
     if(!s||!s.download){toast('저장할 장을 찾지 못했어요');return}
     var a=document.createElement('a');a.href=s.download;a.rel='noopener';
+    if(s.name)a.setAttribute('download',s.name);
     document.body.appendChild(a);a.click();a.remove();
     toast((idx+1)+'번째 장을 저장하고 있어요');
   });
@@ -410,6 +411,7 @@ export function richPage(it, { seo, related = [], site } = {}) {
   const reserved = pages.map((pg) => ({
     print: pg.print || pg.preview || '',
     download: pg.download || '',
+    name: pg.downloadName || '',
     ...(it.cardSet ? { set: it.setPdf || '', setName: it.downloadName || '', pages: pages.length } : {}),
   }));
   const RES_B64 = Buffer.from(JSON.stringify(reserved), 'utf8').toString('base64');

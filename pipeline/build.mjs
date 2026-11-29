@@ -70,6 +70,21 @@ async function loadStaticCards() {
   }
 }
 
+// 레포에 고정된 '색칠도안' 정적 데이터(노션과 무관). 파일이 없으면 조용히 넘긴다.
+// data/cards.json(카드·편지지)과 같은 방식 — 노션 빌드가 다시 돌아도 이 시리즈는 남는다.
+async function loadStaticColoring() {
+  const file = path.join(ROOT, 'data', 'coloring.json');
+  try {
+    const raw = await fs.readFile(file, 'utf8');
+    const list = JSON.parse(raw).items.map(normalizeItem);
+    console.log(`[build] 색칠도안 정적 데이터 ${list.length}건 (data/coloring.json)`);
+    return list;
+  } catch (e) {
+    if (e.code !== 'ENOENT') console.warn('[build] data/coloring.json 읽기 실패 —', e.message);
+    return [];
+  }
+}
+
 const copyOf = (it) => MAIN_COPY[it.mainCategory] || MAIN_COPY[MAIN.COLOR];
 
 // item에 Cloudinary URL과 공유문구를 입혀 사이트가 바로 쓰게 만듦
@@ -280,7 +295,7 @@ async function publishNewItemsToPinterest(items) {
 }
 
 async function main() {
-  const all = [...(await loadItems()), ...(await loadStaticCards())];
+  const all = [...(await loadItems()), ...(await loadStaticCards()), ...(await loadStaticColoring())];
   // 내리기로 한 도안(HIDDEN_IDS)은 어느 소스에 있든 여기서 빠진다 → data.json·홈·sitemap 모두 제외
   // 최신순 정렬: 홈의 카드 목록이 '오래된 카드 → 새 카드'가 아니라 '새 엽서·카드가 맨 위'로 오게 한다.
   const items = sortNewestFirst(
@@ -297,6 +312,13 @@ async function main() {
   const CARDS_SRC = path.join(ROOT, 'assets', 'cards');
   try {
     await fs.cp(CARDS_SRC, path.join(OUT, 'cards'), { recursive: true });
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+  }
+
+  // 색칠도안 정적 자산(미리보기·인쇄·다운로드·OG) — 레포 assets/coloring → public/coloring
+  try {
+    await fs.cp(path.join(ROOT, 'assets', 'coloring'), path.join(OUT, 'coloring'), { recursive: true });
   } catch (e) {
     if (e.code !== 'ENOENT') throw e;
   }

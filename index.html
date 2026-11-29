@@ -2370,7 +2370,7 @@ function openInter(){
 function triggerDownload(){
   if(!current)return;
   const url=current.pages[currentPage].download;
-  const name=current.downloadName||'';
+  const name=current.pages[currentPage].downloadName||current.downloadName||'';
   pendingAction={kind:'다운로드',head:current.mainCategory==='카드·편지지'?'A4 PDF 준비 중... 😊':'',run:()=>{
     const a=document.createElement('a');a.href=url;a.rel='noopener';
     if(name)a.setAttribute('download',name);
