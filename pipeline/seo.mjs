@@ -121,6 +121,8 @@ export function buildSeoDescription(it) {
   if (main === MAIN.CARD) {
     const tail = it.postcard
       ? 'A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 같은 엽서 2장이 되는 무료 엽서 도안이에요.'
+      : it.fold
+        ? 'A4 가로 한 장을 인쇄해 가운데를 반 접으면 앞표지와 뒷면이 있는 접이식 카드가 되는 무료 카드 도안이에요.'
       : it.type === 'single'
         ? '실선을 따라 오리고 붉은 점선을 뒤로 접으면 앞면·뒷면이 바뀌는 무료 플립카드예요.'
         : '카드·카드 봉투·편지지·편지 봉투를 A4 4장으로 바로 인쇄해 접고 붙이면 완성되는 무료 세트예요.';
@@ -179,7 +181,20 @@ export function buildSeoKeywords(it) {
   }
 
   if (main === MAIN.CARD) {
-    const flip = it.type === 'single';
+    const flip = it.type === 'single' && !it.fold;
+    if (it.fold) {
+      return unique([
+        ...base,
+        '크리스마스 카드 도안',
+        '크리스마스 카드 만들기',
+        '접이식 카드',
+        '폴딩 카드',
+        '카드 도안',
+        'A4 프린트',
+        '무료 카드 도안',
+        ...tags,
+      ]);
+    }
     if (it.postcard) {
       return unique([
         ...base,
