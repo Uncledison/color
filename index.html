@@ -868,34 +868,41 @@ footer{
 }
 .zoom-btn:hover{background:var(--coral)}
 #modalSvg{cursor:zoom-in}
-.zoom-view{
-  display:none;position:fixed;inset:0;z-index:700;flex-direction:column;
-  background:rgba(10,8,6,.97);color:#fff;touch-action:none;
+/* 확대 보기는 새 창이 아니라 이 모달 창 안에서 한다 — 제목 줄은 그대로 두고, 아래 내용(광고·버튼 등)을 확대 화면으로 바꾼다.
+   PC 에서는 창도 조금 넓고 높게 키워서 그림을 더 크게 본다. 확대를 끄면(← 원래 크기로) 예전 모습 그대로 돌아온다 */
+.zoom-view{display:none;flex-direction:column;flex:1 1 auto;min-height:0;background:var(--canvas);touch-action:none}
+.modal.zoomed{
+  display:flex;flex-direction:column;overflow:hidden;
+  max-width:min(980px,100%);height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:940px;
 }
-.zoom-view.open{display:flex}
-.zoom-top{flex:none;height:60px;display:flex;align-items:center;gap:10px;padding:0 12px 0 18px}
-.zoom-title{flex:1;min-width:0;font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.zoom-close{flex:none;height:44px;padding:0 18px;border-radius:100px;background:#fff;color:var(--ink);font-size:15px;font-weight:800}
+.modal.zoomed .modal-header{flex:none}
+.modal.zoomed .modal-body{display:none}
+.modal.zoomed .zoom-view{display:flex}
+@media(max-width:600px){.modal.zoomed{height:calc(100vh - 16px);height:calc(100dvh - 16px);max-height:none}}
+.zoom-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px}
+.zoom-back{height:44px;padding:0 18px;border-radius:100px;background:var(--warm);border:1.5px solid var(--border);color:var(--ink);font-size:15px;font-weight:800}
+.zoom-back:hover{background:var(--warm-2)}
+.zoom-pageno{font-size:15px;font-weight:700;color:var(--ink-2)}
 .zoom-stage{
-  flex:1;min-height:0;position:relative;overflow:hidden;
-  touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab;
+  flex:1;min-height:0;position:relative;overflow:hidden;margin:0 10px;border-radius:var(--r-lg);
+  background:var(--warm-2);touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab;
 }
 .zoom-stage:active{cursor:grabbing}
-.zoom-stage canvas{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;background:#fff;box-shadow:0 8px 40px rgba(0,0,0,.5);will-change:transform}
-.zoom-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:rgba(255,255,255,.7)}
+.zoom-stage canvas{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;background:#fff;box-shadow:0 4px 18px rgba(61,43,31,.22);will-change:transform}
+.zoom-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--ink-3)}
 .zoom-bar{
   flex:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;
   padding:10px 12px calc(10px + env(safe-area-inset-bottom));
 }
 .zoom-bar button{
   height:52px;min-width:52px;padding:0 14px;border-radius:100px;
-  background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.3);
-  color:#fff;font-size:21px;font-weight:800;
+  background:var(--warm);border:1.5px solid var(--border);
+  color:var(--ink);font-size:21px;font-weight:800;
 }
-.zoom-bar button:active{background:rgba(255,255,255,.32)}
+.zoom-bar button:active{background:var(--warm-2)}
 .zoom-bar button[hidden]{display:none}
-.zoom-bar .zlabel{min-width:78px;font-size:15px;color:#ffdb96}
-.zoom-hint{flex:1 0 100%;text-align:center;font-size:12.5px;color:rgba(255,255,255,.72);line-height:1.4}
+.zoom-bar .zlabel{min-width:78px;font-size:15px;color:var(--coral)}
+.zoom-hint{flex:1 0 100%;text-align:center;font-size:12.5px;color:var(--ink-3);line-height:1.4}
 
 .modal-artwork{
   width:100%;
@@ -948,6 +955,8 @@ footer{
 .modal-artwork .nav-next{right:10px}
 .pdot.active{background:var(--coral);width:20px;border-radius:4px}
 .pdot.done{background:var(--warm-2)}
+.pdot.got{background:#4a9d5b} /* 이미 받은 장 */
+.pdot.got.active{background:#4a9d5b;box-shadow:0 0 0 2px var(--coral)}
 /* 모달 한 줄/두 줄 설명 — PC에서는 전문을 그대로 보여주고, 모바일은 높이 확보를 위해 숨긴다 */
 .story-text{
   font-size:13.5px;color:var(--ink-2);line-height:1.55;
@@ -1532,23 +1541,6 @@ svg.coloring .no-fill{fill:none}
   <p>도안을 열고 <b>인쇄하기</b> 버튼을 누르면 그 장만 A4로 인쇄됩니다.</p>
 </div>
 
-<!-- 크게 보기: 모달 그림을 화면 가득 확대(손가락으로 벌리기·두 번 누르기·+/- 버튼·마우스 휠·끌어서 이동) -->
-<div class="zoom-view" id="zoomView" role="dialog" aria-modal="true" aria-label="도안 크게 보기">
-  <div class="zoom-top">
-    <div class="zoom-title" id="zoomTitle"></div>
-    <button class="zoom-close" type="button" onclick="closeZoom()" aria-label="크게 보기 닫기">닫기 ✕</button>
-  </div>
-  <div class="zoom-stage" id="zoomStage"></div>
-  <div class="zoom-bar">
-    <button type="button" id="zoomPrev" onclick="zoomPage(-1)" aria-label="이전 장">◀</button>
-    <button type="button" onclick="zoomStep(1/1.5)" aria-label="작게">−</button>
-    <button type="button" class="zlabel" id="zoomLabel" onclick="zoomFit()" aria-label="처음 크기로">100%</button>
-    <button type="button" onclick="zoomStep(1.5)" aria-label="크게">＋</button>
-    <button type="button" id="zoomNext" onclick="zoomPage(1)" aria-label="다음 장">▶</button>
-    <div class="zoom-hint" id="zoomHint"></div>
-  </div>
-</div>
-
 <!-- MODAL -->
 <div class="modal-wrap" id="modal" onclick="if(event.target===this)closeModal()">
   <div class="modal">
@@ -1593,6 +1585,23 @@ svg.coloring .no-fill{fill:none}
           <button class="btn-dl outline" onclick="printCurrent()">🖨 인쇄하기</button>
           <button class="btn-dl fill" id="dlBtn" onclick="triggerDownload()">⬇ 다운로드</button>
         </div>
+      </div>
+    </div>
+
+    <!-- 크게 보기: 새 창이 아니라 지금 이 창 안에서 도안만 확대 (손가락 벌리기·두 번 누르기·＋/− 버튼·휠·끌기) -->
+    <div class="zoom-view" id="zoomView" aria-label="도안 크게 보기">
+      <div class="zoom-top">
+        <button class="zoom-back" type="button" onclick="closeZoom()">← 원래 크기로</button>
+        <span class="zoom-pageno" id="zoomTitle"></span>
+      </div>
+      <div class="zoom-stage" id="zoomStage"></div>
+      <div class="zoom-bar">
+        <button type="button" id="zoomPrev" onclick="zoomPage(-1)" aria-label="이전 장">◀</button>
+        <button type="button" onclick="zoomStep(1/1.5)" aria-label="작게">−</button>
+        <button type="button" class="zlabel" id="zoomLabel" onclick="zoomFit()" aria-label="처음 크기로">100%</button>
+        <button type="button" onclick="zoomStep(1.5)" aria-label="크게">＋</button>
+        <button type="button" id="zoomNext" onclick="zoomPage(1)" aria-label="다음 장">▶</button>
+        <div class="zoom-hint" id="zoomHint"></div>
       </div>
     </div>
   </div>
@@ -2250,7 +2259,9 @@ function updateModal(){
     :current.type==='series'?('📄 '+(currentPage+1)+'번 도안 다운로드'):'📄 도안 다운로드';
   const dlBtn=document.getElementById('dlBtn');
   if(dlBtn)dlBtn.textContent=cardSet?(current.pages.length>1?'⬇ PDF '+current.pages.length+'장 받기':'⬇ A4 PDF 받기'):'⬇ 다운로드';
-  document.querySelectorAll('.pdot').forEach((d,i)=>{d.className='pdot'+(i<currentPage?' done':i===currentPage?' active':'')});
+  document.querySelectorAll('.pdot').forEach((d,i)=>{d.className='pdot'+(i<currentPage?' done':i===currentPage?' active':'')+(DL_DONE.has(current.id+'|'+i)?' got':'')});
+  /* 이 장을 이미 받았다면 제목 줄에 표시 — 어느 장을 받았는지 헷갈리지 않게 */
+  if(DL_DONE.has(current.id+'|'+currentPage)){const t=document.getElementById('dlTitle');if(t)t.textContent+='  ✓ 받았어요'}
   buildPageStrip();
 }
 /* ── 모달 주소: 도안을 열면 /p/<id> 로 (옛 /#<id> 링크는 그대로 열린다) ── */
@@ -2262,6 +2273,7 @@ function setModalUrl(id){
 function openModal(id,page){
   current=byId[id]||DATA[0];
   if(!current)return;
+  if(Z.on)closeZoom(); /* 다른 도안을 열면 확대 모드는 끄고 처음 모습으로 */
   currentPage=page||0;
   document.getElementById('modalTitle').textContent=current.title;
   buildDots(current.pages.length);updateModal();
@@ -2276,7 +2288,7 @@ function openModal(id,page){
   }
   setModalUrl(current.id);
 }
-function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';setModalUrl(null)}
+function closeModal(){if(Z.on)closeZoom();document.getElementById('modal').classList.remove('open');document.body.style.overflow='';setModalUrl(null)}
 function changePage(d){if(!current)return;const n=current.pages.length;currentPage=Math.max(0,Math.min(n-1,currentPage+d));updateModal()}
 
 /* ── 크게 보기(확대 보기) ──
@@ -2317,14 +2329,17 @@ function openZoom(){
   const url=pg.preview||pg.small;if(!url)return;
   const view=document.getElementById('zoomView'),st=zStage();if(!view||!st)return;
   const n=current.pages.length;
-  document.getElementById('zoomTitle').textContent=current.title+(n>1?'  ·  '+(currentPage+1)+' / '+n:'');
+  document.getElementById('zoomTitle').textContent=n>1?(currentPage+1)+' / '+n+'장':''; /* 제목은 위 모달 제목 줄에 그대로 있다 */
   document.getElementById('zoomPrev').hidden=n<2;
   document.getElementById('zoomNext').hidden=n<2;
   const touch=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;
   document.getElementById('zoomHint').textContent=touch
     ?'손가락 두 개로 벌리면 커지고, 두 번 톡톡 눌러도 커져요. 끌어서 옮겨 보세요'
-    :'마우스 휠로 크게·작게, 끌어서 이동, 두 번 클릭해도 커져요 (Esc: 닫기)';
-  view.classList.add('open');Z.on=true;Z.cv=null;Z.p.clear();Z.multi=false;
+    :'마우스 휠로 크게·작게, 끌어서 이동, 두 번 클릭해도 커져요 (Esc: 원래 크기로)';
+  /* 새 창을 띄우지 않고 지금 모달 창을 '확대 모드'로 바꾼다 */
+  const panel=document.querySelector('#modal .modal');
+  if(panel){panel.classList.add('zoomed');panel.scrollTop=0}
+  Z.on=true;Z.cv=null;Z.p.clear();Z.multi=false;
   st.innerHTML='<div class="zoom-loading">그림을 불러오는 중…</div>';
   const tk=++Z.token,im=new Image();
   im.onload=()=>{
@@ -2341,7 +2356,7 @@ function openZoom(){
 }
 function closeZoom(){
   Z.on=false;Z.token++;Z.cv=null;Z.p.clear();
-  const v=document.getElementById('zoomView');if(v)v.classList.remove('open');
+  const panel=document.querySelector('#modal .modal');if(panel)panel.classList.remove('zoomed');
   const st=zStage();if(st)st.innerHTML='';
 }
 function zoomPage(d){
@@ -2403,14 +2418,18 @@ function zoomPage(d){
   window.addEventListener('resize',()=>{if(Z.on&&Z.cv)zoomFit()});
   document.addEventListener('keydown',e=>{
     if(!Z.on)return;
-    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeZoom();return}
-    if(e.key==='+'||e.key==='='){zoomStep(1.5)}
+    /* 확대 중에 누른 키는 여기서 처리하고 끝낸다 — 아래쪽 전역 키 처리(모달 닫기·장 넘기기)와 겹치지 않게 */
+    let used=true;
+    if(e.key==='Escape'){closeZoom()}
+    else if(e.key==='+'||e.key==='='){zoomStep(1.5)}
     else if(e.key==='-'||e.key==='_'){zoomStep(1/1.5)}
     else if(e.key==='0'){zoomFit()}
     else if(e.key==='ArrowLeft'){if(Z.s>1){Z.x+=60;zApply()}else zoomPage(-1)}
     else if(e.key==='ArrowRight'){if(Z.s>1){Z.x-=60;zApply()}else zoomPage(1)}
     else if(e.key==='ArrowUp'&&Z.s>1){Z.y+=60;zApply()}
     else if(e.key==='ArrowDown'&&Z.s>1){Z.y-=60;zApply()}
+    else used=false;
+    if(used){e.preventDefault();e.stopPropagation()}
   },true);
 })();
 
@@ -2537,6 +2556,9 @@ function nextCoffeeMsg(){
   return msg;
 }
 
+/* 이번 방문에서 이미 받은 장 — 'id|장번호' */
+const DL_DONE=new Set();
+
 /* ── 후원 인터스티셜(3초) → 실제 다운로드/인쇄 ──
    다운로드와 인쇄가 같은 창을 거친다. pendingAction.kind 로 문구만 바뀐다. */
 let cdTimer=null,pendingAction=null;
@@ -2564,11 +2586,17 @@ function triggerDownload(){
   if(!current)return;
   const url=current.pages[currentPage].download;
   const name=current.pages[currentPage].downloadName||current.downloadName||'';
-  pendingAction={kind:'다운로드',head:current.mainCategory==='카드·편지지'?'A4 PDF 준비 중... 😊':'',run:()=>{
+  const item=current,pageNo=currentPage;
+  pendingAction={kind:'다운로드',head:item.mainCategory==='카드·편지지'?'A4 PDF 준비 중... 😊':'',run:()=>{
     const a=document.createElement('a');a.href=url;a.rel='noopener';
     if(name)a.setAttribute('download',name);
     document.body.appendChild(a);a.click();a.remove();
-    closeModal();
+    /* 받은 뒤에도 도안 창을 닫지 않는다 — 어느 도안을 받았는지 보이고, 다음 장도 이어서 받을 수 있게.
+       카드·편지지 세트는 PDF 한 파일에 모든 장이 들어 있으니 전체를 '받음'으로 표시한다 */
+    const whole=item.mainCategory==='카드·편지지'||item.type==='single';
+    (whole?item.pages.map((_,i)=>i):[pageNo]).forEach(i=>DL_DONE.add(item.id+'|'+i));
+    if(current===item)updateModal();
+    toast(whole?'다운로드를 시작했어요 ✓ 창은 그대로 두었어요':(pageNo+1)+'번 도안 다운로드를 시작했어요 ✓ 다음 장도 이어서 받을 수 있어요');
   }};
   openInter();
 }
