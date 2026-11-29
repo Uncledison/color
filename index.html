@@ -420,9 +420,13 @@ canvas.pv{pointer-events:none;-webkit-user-drag:none;user-select:none}
   border:4px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.4);
 }
 .season-shot canvas{width:100%;height:100%;object-fit:contain;background:#fff}
+.season-shot.wide{aspect-ratio:7/5;height:64%}
 .season-shot.s1{left:6%;top:26px;transform:rotate(-7deg);z-index:1}
 .season-shot.s2{left:36%;top:0;transform:rotate(1.5deg);z-index:3}
 .season-shot.s3{left:66%;top:30px;transform:rotate(7deg);z-index:2}
+/* 가로형(카드·플립카드)은 폭이 넓어 오른쪽 끝에 붙인다 — 안 그러면 바깥으로 잘림 */
+.season-shot.s3.wide{left:auto;right:1%}
+.season-shot.s1.wide{left:2%}
 /* 바로 아래: 새로 올린 엽서를 가로로 훑어보는 줄 */
 .season-rail-head{
   display:flex;align-items:baseline;justify-content:space-between;gap:12px;
@@ -445,6 +449,9 @@ canvas.pv{pointer-events:none;-webkit-user-drag:none;user-select:none}
   border:1px solid var(--border);background:#fff;
 }
 .season-item .shot canvas{width:100%;height:100%;object-fit:contain}
+/* 가로형 카드·플립카드: 폭 1.5배, 높이는 엽서 칸과 동일(1:1) */
+.season-item.wide{flex-basis:168px}
+.season-item.wide .shot{aspect-ratio:1/1;background:#faf6f0}
 .season-item .new{
   position:absolute;top:6px;left:6px;z-index:3;
   font-size:9.5px;font-weight:800;letter-spacing:.06em;
@@ -465,6 +472,7 @@ canvas.pv{pointer-events:none;-webkit-user-drag:none;user-select:none}
   .season-cta{height:42px;font-size:13.5px;padding:0 18px}
   .season-art{height:132px}
   .season-item{flex:0 0 96px}
+  .season-item.wide{flex-basis:144px}
   .season-item b{font-size:11.5px}
 }
 
@@ -622,6 +630,13 @@ canvas.pv{pointer-events:none;-webkit-user-drag:none;user-select:none}
 .fmt-head em{font-style:normal;font-size:12.5px;color:var(--ink-3)}
 .fmt-head button{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--ink);border-bottom:1px solid var(--border);padding-bottom:1px}
 .fmt-head button:hover{color:var(--coral);border-color:var(--coral)}
+.fmt-more{grid-column:1/-1;display:flex;justify-content:center;margin:2px 0 14px}
+.fmt-more button{
+  height:46px;padding:0 26px;border-radius:100px;border:1.5px solid var(--border);background:#fff;
+  font-size:14px;font-weight:700;color:var(--ink);transition:.15s;
+}
+.fmt-more button:hover{border-color:var(--coral);color:var(--coral);transform:translateY(-1px)}
+@media(max-width:700px){.fmt-more button{width:100%;justify-content:center}}
 /* 같은 줄 카드는 높이를 맞춘다(stretch). 제목은 1줄이든 2줄이든 항상 2줄 높이를 잡고(3줄 이상은 …),
    '장수·난이도' 줄은 카드 맨 아래에 붙여서 어느 카드든 썸네일·제목·하단 줄의 위치가 같다.
    제목을 줄여 한 줄로 맞추지 않는다 — 제목은 검색(SEO)·식별에 쓰이는 정보라 잘리면 손해. */
@@ -947,6 +962,8 @@ footer{
 .btn-dl.fill:hover{background:#b33a22}
 .btn-dl.outline{background:var(--warm);color:var(--ink);border:1.5px solid transparent}
 .btn-dl.outline:hover{background:var(--warm-2)}
+.btn-dl.kakao{background:#FEE500;color:#191919}
+.btn-dl.kakao:hover{background:#f5dc00}
 
 /* ── INTERSTITIAL ── */
 .inter{
@@ -1022,6 +1039,8 @@ svg.coloring .green-s{stroke:#3a6e2a}
 svg.coloring .light-s{stroke:#aaa;stroke-width:1px}
 svg.coloring .no-fill{fill:none}
 </style>
+<!-- 카카오톡 공유 (fun.uncledison.com 과 같은 SDK 버전) -->
+<script defer src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -1083,7 +1102,7 @@ svg.coloring .no-fill{fill:none}
       </div>
     </div>
     <div class="season-rail-head" id="seasonRailHead" style="display:none">
-      <div class="season-rail-title">이번 주 새 엽서 <span id="seasonRailCount"></span></div>
+      <div class="season-rail-title">이번 주 새 카드·엽서 <span id="seasonRailCount"></span></div>
       <button class="season-more" type="button" onclick="selectMain('카드·편지지')">카드·엽서 전체 보기 →</button>
     </div>
     <div class="season-rail" id="seasonRail"></div>
@@ -1650,7 +1669,7 @@ svg.coloring .no-fill{fill:none}
           <strong id="dlTitle">📄 1번 도안 다운로드</strong>
         </div>
         <div class="dl-btns">
-          <button class="btn-dl outline" onclick="shareItem()">🔗 링크 복사</button>
+          <button class="btn-dl kakao" onclick="shareKakao()">💬 공유하기</button>
           <button class="btn-dl outline" onclick="printCurrent()">🖨 인쇄하기</button>
           <button class="btn-dl fill" id="dlBtn" onclick="triggerDownload()">⬇ 다운로드</button>
         </div>
@@ -1843,8 +1862,11 @@ const MAIN_SUB={
 };
 let DATA=[], byId={}, current=null, currentPage=0;
 let TAB='색칠도안', SUB='전체', AUD='전체', FMT='전체';
-/* 카드·편지지 '형식' 순서 — 직사각 엽서 / 컷엽서(캐릭터 모양대로 오림) / 카드 세트 / 플립카드 (테마는 크리스마스 같은 category) */
-const FORMATS=['직사각 엽서','컷엽서','카드 세트','플립카드'];
+/* 카드·편지지 '형식' 순서 — 카드 세트 / 직사각 엽서 / 컷엽서(캐릭터 모양대로 오림) / 플립카드 (테마는 크리스마스 같은 category).
+   형식 수는 고정, 순서도 고정(방문자가 위치를 외우도록). 새로 올린 건 맨 위 배너·NEW 줄이 알려 준다 */
+const FORMATS=['카드 세트','직사각 엽서','컷엽서','플립카드'];
+/* '전체' 화면에서 형식마다 처음 보여 줄 개수 — 한 형식이 화면을 독차지하지 않게. 한 줄에 4칸(PC)=8종, 3칸·2칸(태블릿·모바일)=6종 */
+const FMT_PREVIEW=()=>window.innerWidth>1000?8:6;
 const FORMAT_DESC={'직사각 엽서':'A4 한 장에 100×150mm 엽서 2장','컷엽서':'그림 모양 그대로 오려 쓰는 엽서','카드 세트':'카드 · 봉투 · 편지지 · 편지 봉투 4장','플립카드':'접으면 앞뒤가 바뀌는 A4 1장 카드'};
 const isCutPostcard=it=>/^postcard-(shape|diecut)-/.test(it.id||'')||/모양 엽서/.test(it.sizes||'');
 const formatOf=it=>it.mainCategory!=='카드·편지지'?'':it.postcard?(isCutPostcard(it)?'컷엽서':'직사각 엽서'):it.type==='series'?'카드 세트':'플립카드';
@@ -1895,35 +1917,45 @@ function renderSeason(){
   if(!rail)return;
   const cards=DATA.filter(it=>it.mainCategory==='카드·편지지');
   const postcards=cards.filter(it=>it.postcard);
-  const newest=(postcards.length?postcards:cards).slice(0,10);
+  const sets=cards.filter(it=>it.type==='series');
+  const flips=cards.filter(it=>!it.postcard&&it.type==='single');
+  /* 대표 이미지·레일은 카드 세트 → 엽서 → 플립카드 순으로 번갈아, 각 형식의 '가장 최근에 올린 것'부터 (DATA 는 이미 최신순) */
+  const lanes=[sets,postcards,flips].filter(l=>l.length);
+  const newest=[];
+  for(let i=0;newest.length<10&&lanes.some(l=>i<l.length);i++)
+    lanes.forEach(l=>{if(i<l.length&&newest.length<10)newest.push(l[i])});
   if(!newest.length){
     const art=document.getElementById('seasonArt');
     if(art)art.style.display='none';
     return;
   }
-  /* 화보: 가장 눈에 띄는 엽서 3장을 살짝 기울여 */
-  [0,1,5].map(n=>newest[n]).filter(Boolean).forEach((it,n)=>{
-    const box=document.getElementById('seasonShot'+n);
-    if(box)box.innerHTML=pvHTML(it.thumb,300,450,'',it.title);
+  /* 화보: 카드 세트·엽서·플립카드 각 1장(최신)을 살짝 기울여 — 한눈에 '무슨 종류가 있는지' 보이게 */
+  lanes.slice(0,3).forEach((l,n)=>{
+    const it=l[0],box=document.getElementById('seasonShot'+n);
+    if(!box)return;
+    const wide=!it.postcard;
+    box.classList.toggle('wide',wide);
+    box.innerHTML=wide?pvHTML(it.thumb,420,298,'',it.title):pvHTML(it.thumb,300,450,'',it.title);
   });
   hydratePv(document.getElementById('seasonArt'));
 
   const cnt=document.getElementById('seasonCount');
-  if(cnt&&postcards.length){
-    const sets=cards.filter(it=>it.type==='series').length;
-    const flips=cards.filter(it=>!it.postcard&&it.type==='single').length;
-    cnt.textContent='엽서 '+postcards.length+'종'+(sets?' · 카드 세트 '+sets+'종':'')+(flips?' · 플립카드 '+flips+'종':'');
+  if(cnt){
+    cnt.textContent=(sets.length?'카드 세트 '+sets.length+'종':'')+(postcards.length?(sets.length?' · ':'')+'엽서 '+postcards.length+'종':'')+(flips.length?' · 플립카드 '+flips.length+'종':'');
   }
 
-  rail.innerHTML=newest.map(it=>
-    '<button class="season-item" type="button" onclick="openModal(\''+it.id+'\')">'
-    +'<span class="shot">'+pvHTML(it.thumb,300,450,'',it.title)+'<span class="new">NEW</span></span>'
-    +'<b>'+esc(it.title)+'</b></button>').join('');
+  /* 카드·플립카드는 가로형, 엽서는 세로형 — 가로형 칸은 폭을 넓히고 높이는 엽서 칸과 같게 둬 줄이 맞는다 */
+  rail.innerHTML=newest.map(it=>{
+    const wide=!it.postcard;
+    return '<button class="season-item'+(wide?' wide':'')+'" type="button" onclick="openModal(\''+it.id+'\')">'
+      +'<span class="shot">'+(wide?pvHTML(it.thumb,420,298,'',it.title):pvHTML(it.thumb,300,450,'',it.title))+'<span class="new">NEW</span></span>'
+      +'<b>'+esc(it.title)+'</b></button>';
+  }).join('');
   hydratePv(rail);
   const head=document.getElementById('seasonRailHead');
   if(head)head.style.display='flex';
   const rc=document.getElementById('seasonRailCount');
-  /* 레일에는 최신 10종만 보이므로 개수도 레일에 실제로 보이는 수를 적는다 (엽서 20종이어도 새 엽서는 10종) */
+  /* 레일에는 10종만 보이므로 개수도 레일에 실제로 보이는 수를 적는다 */
   if(rc)rc.textContent=newest.length+'종';
 }
 
@@ -1995,7 +2027,12 @@ function renderFilters(){
   }
 }
 function setSub(s){SUB=s;renderCatalog()}
-function setFmt(f){FMT=f;renderCatalog()}
+function setFmt(f){
+  FMT=f;renderCatalog();
+  /* 목록 아래쪽의 '더 보기'를 눌렀다면 새 목록의 맨 위로 올려 준다 */
+  const g=document.getElementById('gallery');
+  if(g&&g.getBoundingClientRect().top<0)window.scrollTo({top:Math.max(0,g.offsetTop-110),behavior:'smooth'});
+}
 function setAud(a){AUD=a;renderCatalog()}
 function selectMain(main){
   TAB=MAINS.indexOf(main)>=0?main:'색칠도안';
@@ -2061,13 +2098,16 @@ function renderCatalog(){
       let cards;
       if(TAB==='카드·편지지'&&FMT==='전체'){
         /* 형식별로 묶어 소제목을 단다 — 같은 줄에는 같은 비율(엽서끼리·카드끼리)만 놓여 높이가 맞는다 */
-        cards=[];let n=0;
+        cards=[];let n=0;const cap=FMT_PREVIEW();
         FORMATS.forEach(f=>{
           const g=list.filter(it=>it.format===f);
           if(!g.length)return;
+          const more=g.length>cap;
           cards.push('<div class="fmt-head"><b>'+esc(f)+' <span>'+g.length+'종</span></b><em>'+esc(FORMAT_DESC[f]||'')+'</em>'
-            +'<button type="button" onclick="setFmt(\''+f+'\')">'+esc(f)+'만 보기 →</button></div>');
-          g.forEach(it=>{cards.push(cardHTML(it));if(++n===3&&list.length>3)cards.push(INFEED_AD_HTML)});
+            +(more?'<button type="button" onclick="setFmt(\''+f+'\')">전체 보기 →</button>':'')+'</div>');
+          (more?g.slice(0,cap):g).forEach(it=>{cards.push(cardHTML(it));if(++n===3&&list.length>3)cards.push(INFEED_AD_HTML)});
+          /* 처음엔 일부만 — 아래 버튼을 눌러야 이 형식 전체가 열리고, 안 누르면 바로 다음 형식으로 넘어간다 */
+          if(more)cards.push('<div class="fmt-more"><button type="button" onclick="setFmt(\''+f+'\')">'+esc(f)+' '+(g.length-cap)+'종 더 보기 <span>→</span></button></div>');
         });
       }else{
         cards=list.map(cardHTML);
@@ -2270,7 +2310,7 @@ function toast(msg){
 async function shareItem(){
   if(!current)return;
   const url=shareUrlFor(current);
-  const done=()=>toast('링크를 복사했어요 · '+url);
+  const done=()=>toast('링크를 복사했어요 · 카톡·메신저에 붙여넣으세요');
   try{await navigator.clipboard.writeText(url);done()}
   catch(e){
     /* 클립보드 권한이 없는 환경(구버전·비보안 컨텍스트)은 직접 선택 복사 */
@@ -2280,6 +2320,42 @@ async function shareItem(){
     let ok=false;try{ok=document.execCommand('copy')}catch(err){}
     ta.remove();
     if(ok)done();else window.prompt('아래 주소를 복사하세요:',url);
+  }
+}
+
+/* ── 카카오톡 공유 ──
+   카카오 JavaScript 키(공개 키, 화면 코드에 노출되는 것이 정상)는 fun.uncledison.com 과 같은 앱의 것을 쓴다.
+   ※ 카카오 디벤로퍼스 > 해당 앱 > 플랫폼 > Web 에 이 사이트 주소(https://color.uncledison.com)가 등록돼 있어야 동작한다.
+   등록 전이거나 SDK 가 막힌 환경에서는 기기 공유창 → 링크 복사 순으로 대신한다. */
+const KAKAO_JS_KEY='8e68190d1ba932955a557fbf0ae0b659';
+/* 공유하기 버튼 하나로 합침 — 휴대폰: 카톡 공유창 / PC: 링크 복사(카톡 PC·카페·블로그 어디든 붙여넣기).
+   카톡 SDK 는 '카톡 앱이 깔렸는지'를 알려 주지 않는다. 앱이 없으면 카카오가 자체 웹 화면을 띄우고,
+   SDK 가 막혔거나 도메인이 미등록이면 오류가 나므로 그때만 기기 공유창 → 링크 복사로 대신한다. */
+const isMobileUA=()=>/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&innerWidth<1000);
+function shareKakao(){
+  if(!current)return;
+  if(!isMobileUA()){shareItem();return}
+  const url=shareUrlFor(current);
+  const img=current.og||current.thumb||'';
+  const imageUrl=/^https?:/.test(img)?img:SITE_URL+img;
+  const K=window.Kakao;
+  try{
+    if(!K)throw new Error('no-sdk');
+    if(!K.isInitialized())K.init(KAKAO_JS_KEY);
+    K.Share.sendDefault({
+      objectType:'feed',
+      content:{
+        title:current.title,
+        description:(current.desc||'A4에 뽑아 바로 쓰는 무료 프린트').slice(0,70),
+        imageUrl:imageUrl,
+        imageWidth:1200,imageHeight:630,
+        link:{mobileWebUrl:url,webUrl:url}
+      },
+      buttons:[{title:'무료로 받으러 가기',link:{mobileWebUrl:url,webUrl:url}}]
+    });
+  }catch(e){
+    if(navigator.share){navigator.share({title:current.title,url:url}).catch(()=>{})}
+    else shareItem();
   }
 }
 
