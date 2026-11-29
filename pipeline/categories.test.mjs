@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  normalizeMain, normalizeAudience, normalizeItem, normalizeCategory, buildShareText, MAIN, MAIN_ORDER, HIDDEN_IDS,
+  normalizeMain, normalizeAudience, normalizeItem, normalizeCategory, buildShareText, MAIN, MAIN_ORDER, HIDDEN_IDS, sortNewestFirst,
 } from './categories.mjs';
 
 const SITE = 'https://color.uncledison.com';
@@ -123,4 +123,14 @@ test("색칠도안 카테고리 통합: 전통·전래동화·동화·바다는 
 
 test('내리기로 한 도안: 크리스마스 눈사람 코 분실 대소동', () => {
   assert.ok(HIDDEN_IDS.has('christmas-snowman-nose'));
+});
+
+test('최신순 정렬은 올린 시각(added)이 우선 — 옛 도안을 고쳐도(updated) 위로 올라오지 않는다', () => {
+  const list = [
+    { id: 'old-edited', added: '2026-07-12T05:31:16Z', updated: '2026-11-28T19:54:00Z' }, // 7월에 만들고 어제 수정
+    { id: 'new-a', added: '2026-11-25T19:54:21Z', updated: '2026-11-25T19:54:00Z' },
+    { id: 'static', updated: '2026-11-29T14:50:00+09:00' }, // 정적 데이터는 added 없이 updated 만
+    { id: 'new-b', added: '2026-11-25T19:31:52Z', updated: '2026-11-25T19:31:00Z' },
+  ];
+  assert.deepEqual(sortNewestFirst(list).map((i) => i.id), ['static', 'new-a', 'new-b', 'old-edited']);
 });

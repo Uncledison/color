@@ -177,9 +177,12 @@ export function sortNewestFirst(list) {
     const t = Date.parse(v || '');
     return Number.isNaN(t) ? 0 : t;
   };
+  // 정렬 기준은 '올린 시각'(added: 노션 행 생성 시각)이 있으면 그것, 없으면 updated(정적 카드·엽서·색칠도안).
+  // 마지막 수정 시각으로 정렬하면 옛 도안을 고치거나 자동 기록(핀터레스트 체크)만 남겨도 맨 위로 올라온다.
+  const key = (it) => ts(it.added || it.updated);
   return list
     .map((it, i) => ({ it, i }))
-    .sort((a, b) => ts(b.it.updated) - ts(a.it.updated) || a.i - b.i)
+    .sort((a, b) => key(b.it) - key(a.it) || a.i - b.i)
     .map((o) => o.it);
 }
 

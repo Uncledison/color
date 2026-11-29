@@ -84,6 +84,9 @@ export async function fetchPublishedItems() {
       blogText: txt(p[P.blogText]),
       cafeText: txt(p[P.cafeText]),
       updated: row.last_edited_time || '', // sitemap.xml lastmod 용
+      // 목록 정렬용 '올린 시각' — 노션 행을 만든 시각. 수정 시각(updated)으로 정렬하면 옛 도안을 고치거나
+      // 핀터레스트 체크 같은 자동 기록만 남겨도 '새 도안'처럼 맨 위로 올라온다(2026-11-29 토끼의 지혜로운 재판 사례).
+      added: row.created_time || '',
     });
   }).filter((it) => it.id && it.title && it.pages.length);
 }

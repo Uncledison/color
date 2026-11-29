@@ -1790,7 +1790,7 @@ function prepareData(items){
   })
   /* 최신순 — 새로 올린 엽서·카드가 목록 탭 맨 위로 (pipeline/categories.mjs sortNewestFirst 와 같은 규칙) */
   .map((it,i)=>({it,i}))
-  .sort((a,b)=>updatedTs(b.it.updated)-updatedTs(a.it.updated)||a.i-b.i)
+  .sort((a,b)=>updatedTs(b.it.added||b.it.updated)-updatedTs(a.it.added||a.it.updated)||a.i-b.i) /* added = 올린 시각(노션 생성), 없으면 updated */
   .map(o=>o.it);
 }
 function updatedTs(v){const t=Date.parse(v||'');return isNaN(t)?0:t}
