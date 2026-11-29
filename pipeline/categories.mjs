@@ -38,7 +38,24 @@ export const MAIN_ICONS = {
 // build.mjs 가 읽은 뒤 걸러내고, 이미 만들어진 /p/<id> 페이지 파일도 지운다.
 // (2026-11-28) '접는 크리스마스 카드 만들기 — 산타와 트리' 삭제 요청
 // (2026-11-29) '크리스마스 눈사람 코 분실 대소동' 삭제 요청(그림이 조잡하다는 이유)
-export const HIDDEN_IDS = new Set(['card-christmas-fold-santa', 'christmas-snowman-nose']);
+// (2026-11-29) 전수 품질 감사에서 저해상도(A4 57·75dpi)로 판정된 전래동화 2종.
+//   원본 픽셀이 470×688·616×900 이라 A4 인쇄에서 선이 뭉개진다 — 재제작 전까지 내린다.
+//   (선락님이 노션에서 직접 비공개로 돌린 뒤 이 목록에서도 지우면 된다.)
+// (2026-11-29 늦은 밤, 지시 변경) '컷 몇 장만 빼기'가 아니라 아래 시리즈를
+//   사이트에서 통째로 내린다(목록·검색·/p·data.json·sitemap 모두).
+//   - christmas-tree-lighting (아기 펭귄들 트리 점등 대소동) — 8컷 중 3컷 여백 과다
+//   - winter-laundry-day (겨울 빨래 널기 대소동) — 4번째 컷 여백 과다
+//   - christmas-stocking-fireplace (벙난로 산타 양말 대소동) — 선락님 추가 지시
+//     (노션 pageId 426fa84c-93b1-810a-9023-e747377c7e20)
+export const HIDDEN_IDS = new Set([
+  'card-christmas-fold-santa',
+  'christmas-snowman-nose',
+  'honest-woodcutter-01',         // 정직한 나무꾼 — 470×688 (A4 57dpi)
+  'ondal-pyeonggang',             // 바보 온달과 평강공주 — 616×900 (A4 75dpi)
+  'christmas-tree-lighting',      // 아기 펭귄들 트리 점등 대소동
+  'winter-laundry-day',           // 겨울 빨래 널기 대소동
+  'christmas-stocking-fireplace', // 벙난로 산타 양말 대소동
+]);
 
 // 색칠도안 '카테고리' 통합 (2026-11-29): 전통·전래동화·동화·바다는 모두 '동화'로 본다.
 // 노션 '카테고리' 값이 예전 이름 그대로여도(새 행 포함) 사이트에는 '동화' 하나로 나온다.

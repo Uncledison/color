@@ -125,6 +125,15 @@ test('내리기로 한 도안: 크리스마스 눈사람 코 분실 대소동', 
   assert.ok(HIDDEN_IDS.has('christmas-snowman-nose'));
 });
 
+test('품질 미달 시리즈 5종은 통째로 내린다', () => {
+  // 2026-11-29 전수 품질 감사 → 선락님 지시로 5개 시리즈 전체를 사이트에서 내림.
+  const hide = ['honest-woodcutter-01', 'ondal-pyeonggang', 'christmas-tree-lighting', 'winter-laundry-day', 'christmas-stocking-fireplace'];
+  for (const id of hide) assert.equal(HIDDEN_IDS.has(id), true, id);
+  // build.mjs 의 걸러내기와 같은 식으로 확인
+  const items = [...hide, 'winter-gukbap-shop'].map((id) => ({ id })).filter((it) => !HIDDEN_IDS.has(it.id));
+  assert.deepEqual(items.map((i) => i.id), ['winter-gukbap-shop']);
+});
+
 test('최신순 정렬은 올린 시각(added)이 우선 — 옛 도안을 고쳐도(updated) 위로 올라오지 않는다', () => {
   const list = [
     { id: 'old-edited', added: '2026-07-12T05:31:16Z', updated: '2026-11-28T19:54:00Z' }, // 7월에 만들고 어제 수정

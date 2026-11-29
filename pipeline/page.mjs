@@ -321,11 +321,14 @@ function printSheet(src){
   if(!f){f=document.createElement('iframe');f.id='printFrame';f.setAttribute('aria-hidden','true');
     f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f)}
   var d=f.contentWindow.document;
-  /* 엽서(postcard)는 A4 가로 한 장을 그대로 쓰므로 용지 방향·그림 너비도 가로에 맞춘다 */
+  /* 엽서(postcard)·접는 카드는 A4 가로 한 장을 그대로 쓴다 */
   var land=(typeof A4LANDSCAPE!=='undefined')&&A4LANDSCAPE;
   d.open();
-  d.write('<!DOCTYPE html><html><head><meta charset="utf-8"><style>@page{size:A4 '+(land?'landscape':'portrait')+';margin:0}html,body{margin:0;padding:0}'+
-    'img{display:block;width:'+(land?'297mm':'210mm')+';height:auto}</style></head><body><img src="'+src+'" onload="setTimeout(function(){window.focus();window.print()},200)"></body></html>');
+  /* 용지 안에 그림을 비율 그대로 통째로 넣는다. width(210/297mm) 고정은 세로로 긴 원본(1500×2250 → 높이 315mm)의
+     하단 18mm 를 종이 밖으로 밀어내 워터마크까지 잘라 버린다 — max-width/max-height 로 묶는다. */
+  d.write('<!DOCTYPE html><html><head><meta charset="utf-8"><style>@page{size:A4 '+(land?'landscape':'portrait')+';margin:0}'
+    +'html,body{margin:0;padding:0;height:100%}body{display:flex;align-items:center;justify-content:center;overflow:hidden}'
+    +'img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}</style></head><body><img src="'+src+'" onload="setTimeout(function(){window.focus();window.print()},200)"></body></html>');
   d.close();
 }
 

@@ -154,6 +154,28 @@ test('/p: 전체 인쇄·화질 좋은 확대(라이트박스)가 없다', () =>
   assert.match(html, /askPrint\(\d\)/);
 });
 
+test('/p 인쇄: 용지 안에 그림 전체를 비율 그대로 넣는다(하단 잘림·워터마크 소실 방지)', () => {
+  // 1500×2250 처럼 세로로 긴 원본은 width:210mm 고정이면 높이 315mm 가 되어 A4(297mm) 밖으로 18mm가 잘렸다.
+  const portrait = render(makeItem());
+  assert.match(portrait, /img\{display:block;max-width:100%;max-height:100%;width:auto;height:auto\}/);
+  assert.ok(!/img\{display:block;width:210mm/.test(portrait), '폭 고정(210mm)이 남아 있으면 세로 긴 도안 하단이 잘린다');
+  assert.match(portrait, /@page\{size:A4 '\+\(land\?'landscape':'portrait'\)\+';margin:0\}/);
+  assert.match(portrait, /body\{display:flex;align-items:center;justify-content:center;overflow:hidden\}/);
+  assert.match(portrait, /const A4LANDSCAPE=false;/);
+
+  // 가로(엽서·플립카드)도 같은 규칙 — 용지 방향만 landscape
+  const land = render(makeItem({ id: 'postcard-x', type: 'single', pages: 1, postcard: true }));
+  assert.match(land, /const A4LANDSCAPE=true;/);
+  assert.match(land, /max-width:100%;max-height:100%/);
+  assert.ok(!/width:297mm/.test(land), '가로도 폭 고정을 쓰지 않는다');
+});
+
+test('홈(index.html) 인쇄도 /p 와 같은 규칙을 쓴다', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.match(html, /max-width:100%;max-height:100%;width:auto;height:auto/);
+  assert.ok(!/width:'\+\(land\?'297mm':'210mm'\)\+'/.test(html), '홈의 인쇄 iframe 에 폭 고정이 남아 있다');
+});
+
 test('/p: 미리보기 DOM에 고화질 이미지(<img src>)나 고화질 주소가 없다', () => {
   const html = render(makeItem());
   assert.equal((html.match(/<img[^>]+res\.cloudinary\.com/g) || []).length, 0, '도안 <img> 태그가 남아 있다');
