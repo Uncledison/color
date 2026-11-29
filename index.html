@@ -73,6 +73,19 @@ body{
 }
 img,canvas{display:block;max-width:100%;-webkit-user-drag:none;-khtml-user-drag:none;user-drag:none;user-select:none;-webkit-touch-callout:none}
 a{color:inherit;text-decoration:none}
+
+/* 스크롤바 — 네모난 기본 막대 대신 둥근 막대로 (페이지·도안 창·검색 결과 모두).
+   트랙은 투명하게 두고 위아래를 띄워, 둥근 모서리의 도안 창 가장자리에 막대가 걸려 각져 보이지 않게 한다.
+   (Chrome·Edge·Safari 는 ::-webkit-scrollbar, 그것을 모르는 Firefox 는 표준 속성으로) */
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:transparent;margin:14px 0}
+::-webkit-scrollbar-track:horizontal{margin:0 14px}
+::-webkit-scrollbar-thumb{background:rgba(61,43,31,.32);border-radius:100px;border:3px solid transparent;background-clip:content-box;min-height:44px;min-width:44px}
+::-webkit-scrollbar-thumb:hover{background:rgba(61,43,31,.55);border:3px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){
+  *{scrollbar-width:thin;scrollbar-color:rgba(61,43,31,.4) transparent}
+}
 button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 /* 검색창처럼 글자를 골라야 하는 곳은 선택을 다시 열어 둔다 */
 input,textarea{-webkit-user-select:text;user-select:text}
@@ -860,49 +873,20 @@ footer{
 .modal-close:hover{background:var(--warm-2)}
 .modal-body{padding:12px 18px 14px}
 
-/* ── 크게 보기(확대 보기) ── */
-.zoom-btn{
-  position:absolute;top:8px;right:8px;z-index:4;height:38px;padding:0 14px;border-radius:100px;
-  background:rgba(61,43,31,.9);color:#fff;font-size:13.5px;font-weight:700;
-  display:flex;align-items:center;gap:5px;box-shadow:0 2px 8px rgba(0,0,0,.25);
+/* ── 도안 확대(이 창 안에서 바로) ──
+   그림 칸(.modal-artwork) 자체가 확대 화면이다 — 새 창·확대 모드 없이 손가락 벌리기(폰) · 마우스 휠/끌기(PC) · ＋/− 버튼으로 그 자리에서 커진다.
+   확대해도 아래 다운로드·인쇄·공유 버튼은 그대로 보인다. */
+.zoom-ctl{
+  position:absolute;top:8px;right:8px;z-index:4;display:flex;align-items:center;gap:4px;
+  padding:4px;border-radius:100px;background:rgba(255,255,255,.95);border:1px solid var(--border);
+  box-shadow:0 2px 8px rgba(61,43,31,.18);
 }
-.zoom-btn:hover{background:var(--coral)}
-#modalSvg{cursor:zoom-in}
-/* 확대 보기는 새 창이 아니라 이 모달 창 안에서 한다 — 제목 줄은 그대로 두고, 아래 내용(광고·버튼 등)을 확대 화면으로 바꾼다.
-   PC 에서는 창도 조금 넓고 높게 키워서 그림을 더 크게 본다. 확대를 끄면(← 원래 크기로) 예전 모습 그대로 돌아온다 */
-.zoom-view{display:none;flex-direction:column;flex:1 1 auto;min-height:0;background:var(--canvas);touch-action:none}
-.modal.zoomed{
-  display:flex;flex-direction:column;overflow:hidden;
-  max-width:min(980px,100%);height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:940px;
-}
-.modal.zoomed .modal-header{flex:none}
-.modal.zoomed .modal-body{display:none}
-.modal.zoomed .zoom-view{display:flex}
-@media(max-width:600px){.modal.zoomed{height:calc(100vh - 16px);height:calc(100dvh - 16px);max-height:none}}
-.zoom-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px}
-.zoom-back{height:44px;padding:0 18px;border-radius:100px;background:var(--warm);border:1.5px solid var(--border);color:var(--ink);font-size:15px;font-weight:800}
-.zoom-back:hover{background:var(--warm-2)}
-.zoom-pageno{font-size:15px;font-weight:700;color:var(--ink-2)}
-.zoom-stage{
-  flex:1;min-height:0;position:relative;overflow:hidden;margin:0 10px;border-radius:var(--r-lg);
-  background:var(--warm-2);touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab;
-}
-.zoom-stage:active{cursor:grabbing}
-.zoom-stage canvas{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;background:#fff;box-shadow:0 4px 18px rgba(61,43,31,.22);will-change:transform}
-.zoom-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--ink-3)}
-.zoom-bar{
-  flex:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;
-  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-}
-.zoom-bar button{
-  height:52px;min-width:52px;padding:0 14px;border-radius:100px;
-  background:var(--warm);border:1.5px solid var(--border);
-  color:var(--ink);font-size:21px;font-weight:800;
-}
-.zoom-bar button:active{background:var(--warm-2)}
-.zoom-bar button[hidden]{display:none}
-.zoom-bar .zlabel{min-width:78px;font-size:15px;color:var(--coral)}
-.zoom-hint{flex:1 0 100%;text-align:center;font-size:12.5px;color:var(--ink-3);line-height:1.4}
+.zoom-ctl button{height:38px;min-width:38px;padding:0 10px;border-radius:100px;background:var(--warm);color:var(--ink);font-size:20px;font-weight:800;line-height:1}
+.zoom-ctl button:hover{background:var(--warm-2)}
+.zoom-ctl .zlabel{min-width:58px;font-size:13px;color:var(--coral)}
+#modalSvg{transform-origin:0 0;will-change:transform}
+.modal-artwork.zoomed{cursor:grab}
+.modal-artwork.zoomed:active{cursor:grabbing}
 
 .modal-artwork{
   width:100%;
@@ -911,7 +895,7 @@ footer{
   margin-bottom:10px;border:1px solid var(--border);
   overflow:hidden;position:relative;
   padding:6px;
-  touch-action:pan-y;
+  touch-action:none; /* 핀치(두 손가락)·끌기를 이 칸이 직접 처리 */
 }
 .modal-artwork svg{width:72%;height:auto;opacity:.85}
 .modal-artwork .wm{
@@ -1555,9 +1539,13 @@ svg.coloring .no-fill{fill:none}
         <div class="page-dots" id="pageDots"></div>
       </div>
       <div class="modal-artwork" id="modalArtwork">
-        <button class="zoom-btn" type="button" onclick="event.stopPropagation();openZoom()">🔍 크게 보기</button>
+        <div class="zoom-ctl" id="zoomCtl">
+          <button type="button" onclick="event.stopPropagation();zoomStep(1/1.5)" aria-label="작게">−</button>
+          <button type="button" class="zlabel" id="zoomLabel" onclick="event.stopPropagation();zoomFit()" aria-label="처음 크기로" title="처음 크기로">100%</button>
+          <button type="button" onclick="event.stopPropagation();zoomStep(1.5)" aria-label="크게">＋</button>
+        </div>
         <button class="page-nav-btn nav-prev" onclick="event.stopPropagation();changePage(-1)">◀</button>
-        <div id="modalSvg" onclick="openZoom()"></div>
+        <div id="modalSvg"></div>
         <button class="page-nav-btn nav-next" onclick="event.stopPropagation();changePage(1)">▶</button>
         <div class="wm">
           <span>© COLOR.UNCLE</span>
@@ -1585,23 +1573,6 @@ svg.coloring .no-fill{fill:none}
           <button class="btn-dl outline" onclick="printCurrent()">🖨 인쇄하기</button>
           <button class="btn-dl fill" id="dlBtn" onclick="triggerDownload()">⬇ 다운로드</button>
         </div>
-      </div>
-    </div>
-
-    <!-- 크게 보기: 새 창이 아니라 지금 이 창 안에서 도안만 확대 (손가락 벌리기·두 번 누르기·＋/− 버튼·휠·끌기) -->
-    <div class="zoom-view" id="zoomView" aria-label="도안 크게 보기">
-      <div class="zoom-top">
-        <button class="zoom-back" type="button" onclick="closeZoom()">← 원래 크기로</button>
-        <span class="zoom-pageno" id="zoomTitle"></span>
-      </div>
-      <div class="zoom-stage" id="zoomStage"></div>
-      <div class="zoom-bar">
-        <button type="button" id="zoomPrev" onclick="zoomPage(-1)" aria-label="이전 장">◀</button>
-        <button type="button" onclick="zoomStep(1/1.5)" aria-label="작게">−</button>
-        <button type="button" class="zlabel" id="zoomLabel" onclick="zoomFit()" aria-label="처음 크기로">100%</button>
-        <button type="button" onclick="zoomStep(1.5)" aria-label="크게">＋</button>
-        <button type="button" id="zoomNext" onclick="zoomPage(1)" aria-label="다음 장">▶</button>
-        <div class="zoom-hint" id="zoomHint"></div>
       </div>
     </div>
   </div>
@@ -2229,6 +2200,7 @@ function goPage(i){
 }
 function updateModal(){
   if(!current)return;
+  zReset(); /* 장을 넘기거나 새로 열면 확대는 처음 크기로 */
   const pg=current.pages[currentPage];
   const single=current.type==='single';
   const art=document.getElementById('modalArtwork');
@@ -2273,7 +2245,6 @@ function setModalUrl(id){
 function openModal(id,page){
   current=byId[id]||DATA[0];
   if(!current)return;
-  if(Z.on)closeZoom(); /* 다른 도안을 열면 확대 모드는 끄고 처음 모습으로 */
   currentPage=page||0;
   document.getElementById('modalTitle').textContent=current.title;
   buildDots(current.pages.length);updateModal();
@@ -2287,150 +2258,131 @@ function openModal(id,page){
     try{(adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}
   }
   setModalUrl(current.id);
+  /* 확대할 수 있다는 걸 처음 한 번만 알려 준다 */
+  if(!Z.hinted){
+    Z.hinted=true;
+    const touch=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;
+    setTimeout(()=>toast(touch?'🔍 그림을 손가락 두 개로 벌리면 커져요':'🔍 그림 위에서 마우스 휠을 굴리면 커져요'),700);
+  }
 }
-function closeModal(){if(Z.on)closeZoom();document.getElementById('modal').classList.remove('open');document.body.style.overflow='';setModalUrl(null)}
+function closeModal(){zReset();document.getElementById('modal').classList.remove('open');document.body.style.overflow='';setModalUrl(null)}
 function changePage(d){if(!current)return;const n=current.pages.length;currentPage=Math.max(0,Math.min(n-1,currentPage+d));updateModal()}
 
-/* ── 크게 보기(확대 보기) ──
-   모달 그림이 작아 잘 안 보인다는 의견 → 화면 가득 확대해 볼 수 있게 한다.
-   · 손가락 두 개로 벌리기/오므리기, 두 번 누르기(2.5배↔처음), 끌어서 이동 (폰)
-   · 마우스 휠, 끌어서 이동, 두 번 클릭 (PC) · 큰 ＋/− 버튼, 방향키·+/− 키
-   그림은 모달과 같이 <canvas> 로만 그리고 워터마크도 그대로 넣는다(미리보기 해상도 w_900 이하 — 인쇄용 원본은 쓰지 않는다). */
-const Z={on:false,s:1,x:0,y:0,bw:0,bh:0,cv:null,p:new Map(),pd:0,ps:1,pcx:0,pcy:0,multi:false,lastT:0,lastX:0,lastY:0,token:0};
-const Z_MAX=6;
-function zStage(){return document.getElementById('zoomStage')}
+/* ── 도안 확대(이 창 안에서 바로) ──
+   모달 그림이 작아 잘 안 보인다는 의견 → 새 창을 띄우지 않고 지금 그림 칸에서 그 자리에서 확대한다.
+   · 폰: 손가락 두 개로 벌리기/오므리기, 두 번 톡톡(2.5배↔처음), 확대한 뒤 한 손가락으로 끌어서 이동
+   · PC: 그림 위에서 마우스 휠, 끌어서 이동, 두 번 클릭 · 트랙패드 핀치
+   · 그림 칸 위 −/＋ 버튼(큰 버튼), 키보드 +/−/0·방향키(확대 중엔 이동)
+   그림은 캔버스+워터마크 그대로이고, 확대하면 미리보기 해상도(w_900 이하)로 한 번 더 그려 덜 흐리게 한다(인쇄용 원본은 쓰지 않는다). */
+const Z={s:1,x:0,y:0,bx:0,by:0,bw:0,bh:0,aw:0,ah:0,p:new Map(),pd:0,ps:1,pcx:0,pcy:0,multi:false,lastT:0,lastX:0,lastY:0,hi:false,hinted:false};
+const Z_MAX=5;
+const zArt=()=>document.getElementById('modalArtwork'),zEl=()=>document.getElementById('modalSvg');
+/* 확대 전(변형 없음) 그림의 자리와 그림 칸 크기를 잰다 */
+function zMeasure(){
+  const art=zArt(),el=zEl();if(!art||!el)return false;
+  const t=el.style.transform;el.style.transform='none';
+  const a=art.getBoundingClientRect(),b=el.getBoundingClientRect();
+  el.style.transform=t;
+  Z.bx=b.left-a.left-art.clientLeft;Z.by=b.top-a.top-art.clientTop;Z.bw=b.width;Z.bh=b.height;
+  Z.aw=art.clientWidth;Z.ah=art.clientHeight;
+  return Z.bw>0&&Z.bh>0;
+}
 function zApply(){
-  const st=zStage(),cv=Z.cv;if(!st||!cv)return;
-  const sw=st.clientWidth,sh=st.clientHeight,w=Z.bw*Z.s,h=Z.bh*Z.s;
-  /* 그림이 화면보다 작으면 가운데, 크면 가장자리 밖으로 못 밀게 */
-  Z.x=w<=sw?(sw-w)/2:Math.min(0,Math.max(sw-w,Z.x));
-  Z.y=h<=sh?(sh-h)/2:Math.min(0,Math.max(sh-h,Z.y));
-  cv.style.transform='translate('+Z.x+'px,'+Z.y+'px) scale('+Z.s+')';
+  const el=zEl(),art=zArt();if(!el||!art)return;
+  if(Z.s<=1.001){Z.s=1;Z.x=0;Z.y=0}
+  else{
+    const w=Z.bw*Z.s,h=Z.bh*Z.s;
+    /* 그림이 칸보다 작으면 가운데, 크면 가장자리 밖으로 못 밀게 */
+    Z.x=w<=Z.aw?(Z.aw-w)/2-Z.bx:Math.min(-Z.bx,Math.max(Z.aw-w-Z.bx,Z.x));
+    Z.y=h<=Z.ah?(Z.ah-h)/2-Z.by:Math.min(-Z.by,Math.max(Z.ah-h-Z.by,Z.y));
+  }
+  el.style.transform=Z.s===1?'':'translate('+Z.x+'px,'+Z.y+'px) scale('+Z.s+')';
+  art.classList.toggle('zoomed',Z.s>1);
   const lb=document.getElementById('zoomLabel');if(lb)lb.textContent=Math.round(Z.s*100)+'%';
 }
-/* (cx,cy) 화면 지점이 제자리에 있도록 배율을 바꾼다 */
+/* (cx,cy) 그림 칸 안의 지점이 제자리에 있도록 배율을 바꾼다 */
 function zZoomAt(cx,cy,ns){
   ns=Math.min(Z_MAX,Math.max(1,ns));
-  const r=ns/Z.s;
-  Z.x=cx-(cx-Z.x)*r;Z.y=cy-(cy-Z.y)*r;Z.s=ns;
+  if(Z.s<=1.001){if(!zMeasure())return;Z.s=1;Z.x=0;Z.y=0}
+  const k=ns/Z.s;
+  Z.x=cx-Z.bx-k*(cx-Z.bx-Z.x);Z.y=cy-Z.by-k*(cy-Z.by-Z.y);Z.s=ns;
+  if(ns>1.15)zHiRes();
   zApply();
 }
-function zoomStep(f){const st=zStage();if(st)zZoomAt(st.clientWidth/2,st.clientHeight/2,Z.s*f)}
-function zoomFit(){
-  const st=zStage(),cv=Z.cv;if(!st||!cv)return;
-  const sw=st.clientWidth,sh=st.clientHeight,k=Math.min(sw/cv.width,sh/cv.height);
-  Z.bw=cv.width*k;Z.bh=cv.height*k;Z.s=1;Z.x=0;Z.y=0;
-  cv.style.width=Z.bw+'px';cv.style.height=Z.bh+'px';
-  zApply();
-}
-function openZoom(){
-  if(!current)return;
-  const pg=current.pages[currentPage]||{};
-  const url=pg.preview||pg.small;if(!url)return;
-  const view=document.getElementById('zoomView'),st=zStage();if(!view||!st)return;
-  const n=current.pages.length;
-  document.getElementById('zoomTitle').textContent=n>1?(currentPage+1)+' / '+n+'장':''; /* 제목은 위 모달 제목 줄에 그대로 있다 */
-  document.getElementById('zoomPrev').hidden=n<2;
-  document.getElementById('zoomNext').hidden=n<2;
-  const touch=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;
-  document.getElementById('zoomHint').textContent=touch
-    ?'손가락 두 개로 벌리면 커지고, 두 번 톡톡 눌러도 커져요. 끌어서 옮겨 보세요'
-    :'마우스 휠로 크게·작게, 끌어서 이동, 두 번 클릭해도 커져요 (Esc: 원래 크기로)';
-  /* 새 창을 띄우지 않고 지금 모달 창을 '확대 모드'로 바꾼다 */
-  const panel=document.querySelector('#modal .modal');
-  if(panel){panel.classList.add('zoomed');panel.scrollTop=0}
-  Z.on=true;Z.cv=null;Z.p.clear();Z.multi=false;
-  st.innerHTML='<div class="zoom-loading">그림을 불러오는 중…</div>';
-  const tk=++Z.token,im=new Image();
+function zoomStep(f){const art=zArt();if(art)zZoomAt(art.clientWidth/2,art.clientHeight/2,Z.s*f)}
+function zoomFit(){Z.s=1;Z.x=0;Z.y=0;zApply()}
+/* 장을 넘기거나 창을 새로 열 때 확대 상태를 처음으로 */
+function zReset(){Z.s=1;Z.x=0;Z.y=0;Z.hi=false;Z.p.clear();Z.multi=false;zApply()}
+/* 확대할 때 한 번만, 미리보기(w_900)로 캔버스를 더 촘촘하게 다시 그린다 — 칸 안에서의 크기(CSS)는 그대로 */
+function zHiRes(){
+  if(Z.hi||!current)return;Z.hi=true;
+  const pg=current.pages[currentPage]||{},url=pg.preview,cv=document.querySelector('#modalSvg canvas.pv');
+  if(!cv||!url||url===(pg.small||pg.preview))return; /* 카드 세트는 원래 같은 파일 */
+  const id=current.id,pn=currentPage,im=new Image();
   im.onload=()=>{
-    if(tk!==Z.token||!Z.on)return; /* 그사이 닫았거나 다른 장으로 넘긴 경우 */
-    const cv=document.createElement('canvas');
-    cv.className=current.cardSet?'crop':''; /* 카드 세트는 모달처럼 여백을 잘라 카드 위주로 */
-    cv.width=im.width;cv.height=im.height;
-    st.innerHTML='';st.appendChild(cv);
-    paintPv(cv,im); /* 워터마크 포함. crop 이면 cv 크기가 잘린 크기로 바뀐다 */
-    Z.cv=cv;zoomFit();
+    if(!current||current.id!==id||currentPage!==pn)return; /* 그사이 다른 장으로 넘김 */
+    const c=document.querySelector('#modalSvg canvas.pv');if(!c)return;
+    const ratio=c.height/c.width;c.width=im.width;c.height=Math.round(im.width*ratio);
+    paintPv(c,im);
   };
-  im.onerror=()=>{if(tk===Z.token)st.innerHTML='<div class="zoom-loading">그림을 불러오지 못했어요</div>'};
   im.src=url;
 }
-function closeZoom(){
-  Z.on=false;Z.token++;Z.cv=null;Z.p.clear();
-  const panel=document.querySelector('#modal .modal');if(panel)panel.classList.remove('zoomed');
-  const st=zStage();if(st)st.innerHTML='';
-}
-function zoomPage(d){
-  if(!current)return;
-  const n=current.pages.length,np=Math.max(0,Math.min(n-1,currentPage+d));
-  if(np===currentPage)return;
-  changePage(d);openZoom();
-}
 (function initZoom(){
-  const st=zStage();if(!st)return;
-  const rel=e=>{const r=st.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
-  st.addEventListener('contextmenu',e=>e.preventDefault());
-  st.addEventListener('wheel',e=>{
-    if(!Z.cv)return;e.preventDefault();
-    const [cx,cy]=rel(e);zZoomAt(cx,cy,Z.s*(e.deltaY<0?1.2:1/1.2));
+  const art=zArt();if(!art)return;
+  const rel=e=>{const r=art.getBoundingClientRect();return [e.clientX-r.left-art.clientLeft,e.clientY-r.top-art.clientTop]};
+  /* 마우스 휠·트랙패드 핀치: 위로 굴리면 확대, 확대 중엔 아래로 굴리면 축소(확대 전 아래로 굴리면 모달이 평소처럼 스크롤) */
+  art.addEventListener('wheel',e=>{
+    if(!(e.ctrlKey||e.deltaY<0||Z.s>1.001))return;
+    e.preventDefault();
+    const [cx,cy]=rel(e),d=Math.max(-300,Math.min(300,e.deltaY));
+    zZoomAt(cx,cy,Z.s*Math.exp(-d*(e.ctrlKey?0.012:0.0016)));
   },{passive:false});
-  st.addEventListener('pointerdown',e=>{
-    if(!Z.cv)return;
-    try{st.setPointerCapture(e.pointerId)}catch(err){}
+  art.addEventListener('contextmenu',e=>{if(e.target.closest('#modalSvg'))e.preventDefault()});
+  art.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button'))return; /* −/＋/◀/▶ 버튼은 제 할 일 */
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    try{art.setPointerCapture(e.pointerId)}catch(err){}
     Z.p.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now()});
     if(Z.p.size>=2){
       Z.multi=true;
-      const [a,b]=[...Z.p.values()],r=st.getBoundingClientRect();
+      const [a,b]=[...Z.p.values()],r=art.getBoundingClientRect();
       Z.pd=Math.hypot(a.x-b.x,a.y-b.y)||1;Z.ps=Z.s;
-      Z.pcx=(a.x+b.x)/2-r.left;Z.pcy=(a.y+b.y)/2-r.top;
+      Z.pcx=(a.x+b.x)/2-r.left-art.clientLeft;Z.pcy=(a.y+b.y)/2-r.top-art.clientTop;
     }
   });
-  st.addEventListener('pointermove',e=>{
-    const p=Z.p.get(e.pointerId);if(!p||!Z.cv)return;
+  art.addEventListener('pointermove',e=>{
+    const p=Z.p.get(e.pointerId);if(!p)return;
     const px=p.x,py=p.y;p.x=e.clientX;p.y=e.clientY;
     if(Z.p.size>=2){
-      const [a,b]=[...Z.p.values()],r=st.getBoundingClientRect();
-      const d=Math.hypot(a.x-b.x,a.y-b.y)||1,cx=(a.x+b.x)/2-r.left,cy=(a.y+b.y)/2-r.top;
-      Z.x+=cx-Z.pcx;Z.y+=cy-Z.pcy;Z.pcx=cx;Z.pcy=cy; /* 두 손가락을 함께 옮기면 이동 */
+      const [a,b]=[...Z.p.values()],r=art.getBoundingClientRect();
+      const d=Math.hypot(a.x-b.x,a.y-b.y)||1,cx=(a.x+b.x)/2-r.left-art.clientLeft,cy=(a.y+b.y)/2-r.top-art.clientTop;
+      if(Z.s>1.001){Z.x+=cx-Z.pcx;Z.y+=cy-Z.pcy} /* 두 손가락을 함께 옮기면 이동 */
+      Z.pcx=cx;Z.pcy=cy;
       zZoomAt(cx,cy,Z.ps*d/Z.pd);
-    }else{
-      Z.x+=e.clientX-px;Z.y+=e.clientY-py;zApply();
+    }else if(Z.s>1.001){
+      Z.x+=e.clientX-px;Z.y+=e.clientY-py;zApply(); /* 확대 중에만 한 손가락(마우스)으로 끌어서 이동 */
     }
   });
   const up=e=>{
     const p=Z.p.get(e.pointerId);if(!p)return;
     Z.p.delete(e.pointerId);
-    try{st.releasePointerCapture(e.pointerId)}catch(err){}
+    try{art.releasePointerCapture(e.pointerId)}catch(err){}
     const now=performance.now();
     /* 거의 안 움직이고 짧게 눌렀다 뗐으면 '탭' — 두 번 연속이면 확대/원래대로 */
     const tap=!Z.multi&&e.type==='pointerup'&&Math.hypot(e.clientX-p.x0,e.clientY-p.y0)<10&&now-p.t<350;
     if(tap){
       if(now-Z.lastT<350&&Math.hypot(e.clientX-Z.lastX,e.clientY-Z.lastY)<40){
         const [cx,cy]=rel(e);
-        if(Z.s>1.05){Z.s=1;Z.x=0;Z.y=0;zApply()}else zZoomAt(cx,cy,2.5);
+        if(Z.s>1.05)zoomFit();else zZoomAt(cx,cy,2.5);
         Z.lastT=0;
       }else{Z.lastT=now;Z.lastX=e.clientX;Z.lastY=e.clientY}
     }
     if(Z.p.size===0)Z.multi=false;
     else if(Z.p.size===1){const q=[...Z.p.values()][0];q.x0=q.x;q.y0=q.y} /* 한 손가락만 남으면 거기서부터 이동 계속 */
   };
-  st.addEventListener('pointerup',up);
-  st.addEventListener('pointercancel',up);
-  window.addEventListener('resize',()=>{if(Z.on&&Z.cv)zoomFit()});
-  document.addEventListener('keydown',e=>{
-    if(!Z.on)return;
-    /* 확대 중에 누른 키는 여기서 처리하고 끝낸다 — 아래쪽 전역 키 처리(모달 닫기·장 넘기기)와 겹치지 않게 */
-    let used=true;
-    if(e.key==='Escape'){closeZoom()}
-    else if(e.key==='+'||e.key==='='){zoomStep(1.5)}
-    else if(e.key==='-'||e.key==='_'){zoomStep(1/1.5)}
-    else if(e.key==='0'){zoomFit()}
-    else if(e.key==='ArrowLeft'){if(Z.s>1){Z.x+=60;zApply()}else zoomPage(-1)}
-    else if(e.key==='ArrowRight'){if(Z.s>1){Z.x-=60;zApply()}else zoomPage(1)}
-    else if(e.key==='ArrowUp'&&Z.s>1){Z.y+=60;zApply()}
-    else if(e.key==='ArrowDown'&&Z.s>1){Z.y-=60;zApply()}
-    else used=false;
-    if(used){e.preventDefault();e.stopPropagation()}
-  },true);
+  art.addEventListener('pointerup',up);
+  art.addEventListener('pointercancel',up);
+  window.addEventListener('resize',()=>{if(Z.s>1)zoomFit()});
 })();
 
 /* ── A4 인쇄: 숨은 iframe에 인쇄 전용 문서를 써서 바로 인쇄 대화상자를 띄운다 ── */
@@ -2618,7 +2570,25 @@ function execDownload(){
 loadCatalog();
 
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){document.getElementById('inter').classList.contains('open')?closeInter():closeModal()}
+  const modalOpen=document.getElementById('modal').classList.contains('open');
+  const interOpen=document.getElementById('inter').classList.contains('open');
+  const typing=/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'');
+  if(e.key==='Escape'){
+    if(interOpen)closeInter();
+    else if(modalOpen&&Z.s>1)zoomFit(); /* 확대 중이면 먼저 원래 크기로, 한 번 더 누르면 창 닫기 */
+    else closeModal();
+    return;
+  }
+  if(modalOpen&&!interOpen&&!typing){
+    if(e.key==='+'||e.key==='='){e.preventDefault();zoomStep(1.5);return}
+    if(e.key==='-'||e.key==='_'){e.preventDefault();zoomStep(1/1.5);return}
+    if(e.key==='0'){e.preventDefault();zoomFit();return}
+    if(Z.s>1&&e.key.startsWith('Arrow')){ /* 확대 중엔 방향키로 이동 */
+      e.preventDefault();
+      if(e.key==='ArrowLeft')Z.x+=60;else if(e.key==='ArrowRight')Z.x-=60;else if(e.key==='ArrowUp')Z.y+=60;else Z.y-=60;
+      zApply();return;
+    }
+  }
   if(e.key==='ArrowLeft')changePage(-1);
   if(e.key==='ArrowRight')changePage(1);
 });
@@ -2627,9 +2597,13 @@ document.addEventListener('keydown',e=>{
 (function(){
   const art=document.querySelector('.modal-artwork');
   if(!art)return;
-  let sx=0,sy=0;
-  art.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  let sx=0,sy=0,multi=false;
+  art.addEventListener('touchstart',e=>{
+    if(e.touches.length>1)multi=true; /* 두 손가락(확대 동작)이 한 번이라도 닿으면 이번 터치는 장 넘기기가 아니다 */
+    if(e.touches.length===1){multi=false;sx=e.touches[0].clientX;sy=e.touches[0].clientY}
+  },{passive:true});
   art.addEventListener('touchend',e=>{
+    if(multi||Z.s>1||e.touches.length>0)return; /* 확대 중·핀치 중에는 장 넘기지 않는다 */
     const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
     if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))changePage(dx<0?1:-1);
   },{passive:true});
