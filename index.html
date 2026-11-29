@@ -607,7 +607,12 @@ canvas.pv{pointer-events:none;-webkit-user-drag:none;user-select:none}
 }
 @media(max-width:1000px){.card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-@media(max-width:420px){.card-grid{grid-template-columns:minmax(0,1fr)}}
+/* 작은 폰: 세로형 도안(색칠도안·두뇌놀이·스티커판·엽서)은 한 줄에 2장, 가로형 카드 세트·플립카드만 한 줄에 1장(크게).
+   세로형을 1장씩 놓으면 한 장이 화면을 다 채우고 가로형 카드보다 2배 가까이 커 보여서, 높이가 비슷해지게 2칸으로 맞춘다 */
+@media(max-width:420px){
+  .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card-grid>.coloring-card.is-card:not(.is-postcard){grid-column:1/-1}
+}
 
 .coloring-card{
   background:var(--canvas);
@@ -1731,8 +1736,18 @@ const FORMATS=['카드 세트','직사각 엽서','컷엽서','플립카드'];
 /* '전체' 화면에서 형식마다 처음 보여 줄 개수 = 열 수 × 줄 수 (줄 단위로 끊어야 마지막 줄에 빈칸이 안 생긴다).
    주력인 카드 세트는 한 줄 더 길게, 화면이 좁아 한 줄에 적게 들어갈수록 줄을 더 둔다.
    → PC(4칸) 세트 12·나머지 8 / 태블릿(3칸) 9·6 / 폰(2칸) 8·6 / 작은 폰(1칸) 5·4 */
-const rowsFor=f=>{const c=gridCols();return (f==='카드 세트'?3:2)+(c===1?2:c===2?1:0)};
-const fmtCap=f=>gridCols()*rowsFor(f);
+const isPostFmt=f=>f==='직사각 엽서'||f==='컷엽서';
+/* 작은 폰(1칸)에서도 세로형 엽서는 2칸 — 그림 높이를 가로형 카드와 비슷하게 맞춘다 */
+const colsFor=f=>{const c=gridCols();return c===1&&isPostFmt(f)?2:c};
+/* 카드·편지지 밖의 분류(세로형 도안)는 작은 폰에서도 2칸. 지금 목록이 한 줄에 몇 장인지 */
+const colsMain=m=>{const c=gridCols();return m!=='카드·편지지'&&c===1?2:c};
+const tabCols=()=>TAB==='카드·편지지'?colsFor(FMT):colsMain(TAB);
+const rowsFor=f=>{
+  const c=gridCols();
+  if(c===1)return f==='카드 세트'?5:isPostFmt(f)?3:4; /* 5장 / 엽서 3줄×2=6장 / 플립카드 4장 */
+  return (f==='카드 세트'?3:2)+(c===2?1:0);
+};
+const fmtCap=f=>colsFor(f)*rowsFor(f);
 const FORMAT_DESC={'직사각 엽서':'A4 한 장에 100×150mm 엽서 2장','컷엽서':'그림 모양 그대로 오려 쓰는 엽서','카드 세트':'카드 · 봉투 · 편지지 · 편지 봉투 4장','플립카드':'접으면 앞뒤가 바뀌는 A4 1장 카드'};
 const isCutPostcard=it=>/^postcard-(shape|diecut)-/.test(it.id||'')||/모양 엽서/.test(it.sizes||'');
 const formatOf=it=>it.mainCategory!=='카드·편지지'?'':it.postcard?(isCutPostcard(it)?'컷엽서':'직사각 엽서'):it.type==='series'?'카드 세트':'플립카드';
@@ -1961,20 +1976,23 @@ function overviewCards(main){
        주력인 카드 세트는 3줄, 엽서·플립카드는 1줄씩 */
     const out=[];
     OVERVIEW_FORMATS.forEach(f=>{
-      const row=items.filter(it=>it.format===f).slice(0,c*(f==='카드 세트'?3:1));
+      const k=colsFor(f); /* 이 형식이 한 줄에 놓이는 장수 (작은 폰의 엽서는 2) */
+      const row=items.filter(it=>it.format===f).slice(0,k*(f==='카드 세트'?3:1));
       if(!row.length)return;
       row.forEach(it=>out.push(cardHTML(it)));
-      for(let i=(c-row.length%c)%c;i>0;i--)out.push('<div class="grid-fill" aria-hidden="true"></div>');
+      for(let i=(k-row.length%k)%k;i>0;i--)out.push('<div class="grid-fill" aria-hidden="true"></div>');
     });
     return {html:out,shown:out.filter(h=>h.indexOf('grid-fill')<0).length,total:items.length};
   }
-  const part=items.slice(0,c*(c===1?4:3)); /* 3줄 (한 줄에 1장인 작은 폰은 카드가 커서 4장) */
+  const k=colsMain(main);
+  const part=items.slice(0,k*3); /* 3줄 (작은 폰은 2칸이라 6장) */
   return {html:part.map(cardHTML),shown:part.length,total:items.length};
 }
 function renderOverview(){
   const grid=document.getElementById('cardGrid');
   if(!grid)return;
-  const parts=[];let n=0,first=true;const adAt=gridCols();
+  const parts=[];let n=0,first=true;
+  const adAt=colsMain(MAINS.find(m=>DATA.some(it=>it.mainCategory===m))); /* 첫 구역의 한 줄 장수 */
   MAINS.forEach(m=>{
     if(!DATA.some(it=>it.mainCategory===m))return;
     const o=overviewCards(m);
@@ -2035,20 +2053,21 @@ function renderCatalog(){
       let cards;
       if(TAB==='카드·편지지'&&FMT==='전체'){
         /* 형식별로 묶어 소제목을 단다 — 같은 줄에는 같은 비율(엽서끼리·카드끼리)만 놓여 높이가 맞는다 */
-        cards=[];let n=0;const adAt=gridCols();
+        cards=[];let n=0,adDone=false;
         FORMATS.forEach(f=>{
           const g=list.filter(it=>it.format===f);
           if(!g.length)return;
           const cap=fmtCap(f),more=g.length>cap;
           cards.push('<div class="fmt-head"><b>'+esc(f)+' <span>'+g.length+'종</span></b><em>'+esc(FORMAT_DESC[f]||'')+'</em>'
             +(more?'<button type="button" onclick="setFmt(\''+f+'\')">전체 보기 →</button>':'')+'</div>');
-          (more?g.slice(0,cap):g).forEach(it=>{cards.push(cardHTML(it));if(++n===adAt&&list.length>adAt)cards.push(INFEED_AD_HTML)}); /* 광고는 '한 줄을 다 채운 뒤'에 — 줄 중간에 끼면 그 줄에 빈칸이 생긴다 */
+          const k=colsFor(f);
+          (more?g.slice(0,cap):g).forEach(it=>{cards.push(cardHTML(it));if(!adDone&&++n>=k&&list.length>k){cards.push(INFEED_AD_HTML);adDone=true}}); /* 광고는 '한 줄을 다 채운 뒤'에 — 줄 중간에 끼면 그 줄에 빈칸이 생긴다 */
           /* 처음엔 일부만 — 아래 버튼을 눌러야 이 형식 전체가 열리고, 안 누르면 바로 다음 형식으로 넘어간다 */
           if(more)cards.push('<div class="fmt-more"><button type="button" onclick="setFmt(\''+f+'\')">'+esc(f)+' '+(g.length-cap)+'종 더 보기 <span>→</span></button></div>');
         });
       }else{
         cards=list.map(cardHTML);
-        const adAt=gridCols();
+        const adAt=tabCols(); /* 한 줄 장수 — 세로형 도안·엽서는 작은 폰도 2칸 */
         if(cards.length>adAt)cards.splice(adAt,0,INFEED_AD_HTML);
       }
       grid.innerHTML=cards.join('');
