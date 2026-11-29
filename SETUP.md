@@ -35,6 +35,14 @@ single/<도안ID>.png                 ← 낱장 도안
   (`pipeline/categories.mjs` 의 `MAIN_ORDER` 와 `index.html` 의 `MAINS` — `npm test` 가 두 순서가 어긋나면 잠급니다).
 - 4번째 대분류 **`카드·편지지`** 는 노션이 아니라 레포에 커밋된 `data/cards.json` + `assets/cards/` 에서 읽습니다.
   노션 빌드가 다시 돌아도 카드 세트는 그대로 남습니다(`pipeline/build.mjs`).
+- 색칠도안도 같은 방식으로 레포에 고정할 수 있습니다 — `data/coloring.json` + `assets/coloring/<ID>/`.
+  이미지 변환(워터마크·미리보기·OG·그리드)을 Cloudinary가 아니라 로컬에서 미리 구워 두고,
+  `build.mjs` 가 `assets/coloring` → `public/coloring` 으로 복사합니다(노션·Cloudinary 자격증명 불필요).
+  첫 사례: `christmas-tiger-magpie`(까치와 호랑이의 크리스마스 대소동 8컷, 2026-11-29).
+  파일 규칙 — `<ID>_NN.png`(다운로드·워터마크 30), `<ID>_NN-print.png`(인쇄·워터마크 22),
+  `<ID>_NN-preview.jpg`(w900), `<ID>_NN-small.jpg`(w560), `<ID>_NN-social.jpg`(w600),
+  `cover.jpg`(500×700), `og.jpg`(1200×630), `<ID>-grid.jpg`(4×2 그리드).
+  항목의 각 장에 `downloadName` 을 넣으면 저장 파일명이 그 값이 됩니다(`index.html`·`page.mjs`).
 - `대분류` 값이 비어 있으면 사이트가 **카테고리를 보고 자동 판별**하고, 판단이 안 되면 `색칠도안`으로 둡니다.
   (`미로·선잇기·점잇기…` → 두뇌놀이, `칭찬·스티커·체크표…` → 스티커판, 그 외 → 색칠도안)
 - `대분류` 컬럼을 아직 만들지 않아도 빌드·화면은 그대로 동작합니다(기존 색칠도안 행은 전부 `색칠도안`).
