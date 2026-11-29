@@ -295,6 +295,18 @@ test('홈: 주소가 /p/<id> 여도 상대 링크가 홈 기준으로 풀린다(
   assert.match(INDEX, /<base href="\/">/);
 });
 
+test('홈: 공유 카드는 사이트가 직접 서빙하는 1200×630 OG 이미지', () => {
+  // 카톡·검색이 읽는 값은 홈 메타태그 하나뿐이라, 이미지 경로와 크기가 어깃나면 미리보기가 깨진다.
+  assert.ok(INDEX.includes('<meta property="og:title" content="color.uncle — 무료 A4 프린트 놀이터">'));
+  const m = INDEX.match(/<meta property="og:image" content="(https:\/\/color\.uncledison\.com\/og-image\.png\?v=\d+)">/);
+  assert.ok(m, '홈 og:image 는 https://color.uncledison.com/og-image.png?v=… 여야 한다');
+  assert.ok(INDEX.includes(`<meta name="twitter:image" content="${m[1]}">`), 'twitter:image 는 og:image 와 같은 주소여야 한다');
+  assert.ok(INDEX.includes('<meta property="og:image:width" content="1200">'));
+  assert.ok(INDEX.includes('<meta property="og:image:height" content="630">'));
+  // build.mjs 가 public/ 로 복사하는 실제 파일이 있어야 배포 뒤 404 가 나지 않는다
+  assert.ok(fs.existsSync(path.join(ROOT, 'og-image.png')), 'og-image.png 파일이 없다');
+});
+
 test('Service Worker: 캐시를 쓰지 않아 배포 후 옛 /p/ 페이지가 남지 않는다', () => {
   assert.ok(!/caches\.open/.test(SW));
   assert.ok(!/cache\.put/.test(SW));
