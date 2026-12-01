@@ -7091,6 +7091,98 @@
      "download": "/cards/postcard-mini-06-postoffice/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-mini-07-toyshop",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "페이퍼컷 눈 내리는 장난감 가게 엽서",
+   "desc": "눈 내리는 골목의 장난감 가게 진열창을 종이를 겹겹이 오려 만든 엽서예요. 일반(100×150mm)과 미니(70×105mm) 두 크기로 한 부에 두 장씩 들어 있습니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "페이퍼컷",
+    "장난감가게",
+    "겨울",
+    "일반엽서",
+    "미니엽서"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-mini-07-toyshop/cover.jpg",
+   "thumb": "/cards/postcard-mini-07-toyshop/cover.jpg",
+   "og": "/cards/postcard-mini-07-toyshop/og.jpg",
+   "promo": "/cards/postcard-mini-07-toyshop/p1.jpg",
+   "setPdf": "/cards/postcard-mini-07-toyshop/set.pdf",
+   "downloadName": "postcard-mini-07-toyshop-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-02T04:25:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 눈이 소복이 쌓인 좁은 골목의 작은 장난감 가게 앞 풍경입니다. 창가에는 나무 목마와 리본을 단 곰 인형, 땋은 머리 인형, 깡통 로봇, 나무 블록과 장난감 북, 곡선 레일 위의 작은 기차가 계단식으로 놓여 있고, 안쪽에서 따뜻한 노란 불이 비칩니다. 창 위로는 크림색과 크랜베리색이 번갈아 든 차양이 물결처럼 늘어져 있고 그 위에 눈이 두껍게 쌓였습니다. 문 위에는 글자 없는 나무 간판이 매달려 있고, 문 양쪽에는 빨간 옷을 입은 장난감 병정이 하나씩 서 있습니다. 차양에서 가로등까지 별 모양 깃발이 실처럼 이어지고, 오른쪽 가로등의 등불이 눈밭에 노란 빛을 내립니다. 가게 앞 눈 위에는 리본을 묶은 선물 상자 몇 개와 굴러나온 빨간 공 하나가 놓여 있고, 문 앞에는 작은 발자국이 찍혀 있습니다. 뒤편에는 겹겹이 쌓인 전나무 숲과 큰 달, 종이를 오려 붙인 듯한 눈송이가 밤하늘에 떠 있습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-mini-07-toyshop/p1.jpg",
+     "small": "/cards/postcard-mini-07-toyshop/p1.jpg",
+     "print": "/cards/postcard-mini-07-toyshop/p1-print.jpg",
+     "social": "/cards/postcard-mini-07-toyshop/p1.jpg",
+     "download": "/cards/postcard-mini-07-toyshop/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. 같은 눈 내리는 장난감 가게 풍경을 작은 크기에 그대로 담았습니다. 불 켜진 진열창과 장난감 병정, 줄무늬 차양과 가로등 불빛, 눈 위의 선물 상자가 한눈에 들어옵니다. 작은 크기라 짧은 안부를 적어 건네기 좋고, A7 봉투에 쏙 들어갑니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-mini-07-toyshop/p2.jpg",
+     "small": "/cards/postcard-mini-07-toyshop/p2.jpg",
+     "print": "/cards/postcard-mini-07-toyshop/p2-print.jpg",
+     "social": "/cards/postcard-mini-07-toyshop/p2.jpg",
+     "download": "/cards/postcard-mini-07-toyshop/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "xmas-flip-15-carousel",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "페이퍼컷 눈 내리는 회전목마 플립카드",
+   "desc": "눈 내리는 마을 광장의 회전목마를 종이로 겹겹이 오린 앞면이 성탄 인사 뒷면으로 바뀌는 플립카드예요. A4 한 장을 오려 접으면 지름 116mm 카드가 됩니다.",
+   "tags": [
+    "크리스마스",
+    "플립카드",
+    "페이퍼컷",
+    "회전목마",
+    "겨울"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/xmas-flip-15-carousel/card.jpg",
+   "thumb": "/cards/xmas-flip-15-carousel/card.jpg",
+   "og": "/cards/xmas-flip-15-carousel/og.jpg",
+   "promo": "/cards/xmas-flip-15-carousel/p1.jpg",
+   "setPdf": "/cards/xmas-flip-15-carousel/set.pdf",
+   "downloadName": "xmas-flip-15-carousel-a4-1p.pdf",
+   "sizes": "A4 1장 · 완성 지름 116mm",
+   "updated": "2026-12-02T04:28:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "플립카드",
+     "spec": "A4 1장 · 완성 지름 116mm",
+     "story": "실선을 따라 오린 뒤 띠 가운데 점선을 뒤로 접어 위쪽 원을 아래 원 뒤로 넘기면 앞면은 눈 내리는 회전목마, 뒷면은 성탄 인사 카드가 됩니다. 앞면에는 눈 덮인 마을 광장 한가운데 선 회전목마가 종이 레이어로 겹겹이 서 있습니다. 크림색과 크랜베리색이 번갈아 든 지붕 아래로 네 필의 목마와 작은 썰매가 금빛 기둥에 매달려 있고, 지붕 테두리에는 작은 등불이 둥글게 걸려 있습니다. 둥근 무대 아래로 크림색 물결 장식이 이어지고 발치에는 눈이 소복합니다. 왼쪽에는 등불을 켠 가로등이, 오른쪽에는 금빛 열매를 단 전나무가 서 있고, 뒤편으로는 눈 덮인 지붕과 연기 오르는 굴뚝, 겹겹이 쌓인 눈 언덕과 전나무 숲이 이어집니다. 하늘에는 큰 달과 별, 눈송이가 떠 있습니다. 뒷면에는 금빛 서체로 MERRY CHRISTMAS와 짧은 인사 한 줄이 놓여 있어요. 위쪽 원은 접은 뒤 바르게 보이도록 미리 180° 돌려 인쇄했습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 접었을 때 모양이 잘 섭니다.",
+     "preview": "/cards/xmas-flip-15-carousel/p1.jpg",
+     "small": "/cards/xmas-flip-15-carousel/p1.jpg",
+     "print": "/cards/xmas-flip-15-carousel/p1-print.jpg",
+     "social": "/cards/xmas-flip-15-carousel/p1.jpg",
+     "download": "/cards/xmas-flip-15-carousel/set.pdf"
+    }
+   ]
   }
  ]
 }
