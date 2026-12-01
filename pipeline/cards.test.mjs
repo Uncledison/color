@@ -24,16 +24,18 @@ const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cards.json'), '
 const raw = DATA.items;
 const ids = raw.map((it) => it.id);
 
-test('카드·편지지 정적 데이터: 114종(4장 세트 68 · 1장 뒤집기 14 · 접이식 4 · 엽서 28), 모두 카드·편지지 대분류', () => {
+test('카드·편지지 정적 데이터: 114종(4장 세트 68 · 엽서 28[그중 일반+미니 2장 세트 2] · 1장 뒤집기 14 · 접이식 4), 모두 카드·편지지 대분류', () => {
   assert.equal(raw.length, 114);
-  const sets = raw.filter((it) => it.type === 'series');
+  const sets = raw.filter((it) => it.type === 'series' && !it.postcard);
   const flips = raw.filter((it) => it.type === 'single' && !it.postcard && !it.fold);
   const folds = raw.filter((it) => it.fold);
   const postcards = raw.filter((it) => it.postcard);
+  const postSets = postcards.filter((it) => it.type === 'series');
   assert.equal(sets.length, 68);
   assert.equal(flips.length, 14);
   assert.equal(folds.length, 4);
   assert.equal(postcards.length, 28);
+  assert.equal(postSets.length, 2);
   for (const it of raw) {
     const norm = normalizeItem(it);
     assert.equal(norm.mainCategory, MAIN.CARD, it.id);
@@ -67,12 +69,13 @@ test('카드·편지지 정적 데이터: 114종(4장 세트 68 · 1장 뒤집�
     assert.equal(norm.type, 'single', it.id);
     assert.equal(norm.pageCount, 1, it.id);
     assert.equal(norm.pages.length, 1, it.id);
-    assert.match(it.sizes, /A4 1장/);
+    // 접는 카드는 'A4 1장' 또는 세로로 접는 'A4 세로 1장' 두 가지 표기를 쓴다
+    assert.match(it.sizes, /A4 (가로 |세로 )?1장/);
     assert.match(it.sizes, /반 접어/);
     assert.match(it.title, /카드/);
     assert.match(it.pages[0].spec, /카드/);
   }
-  for (const it of postcards) {
+  for (const it of postcards.filter((x) => x.type !== 'series')) {
     const norm = normalizeItem(it);
     assert.equal(it.id.startsWith('postcard-'), true, `${it.id}: 엽서 id 는 postcard-*`);
     assert.equal(norm.type, 'single');
@@ -82,6 +85,25 @@ test('카드·편지지 정적 데이터: 114종(4장 세트 68 · 1장 뒤집�
     assert.match(it.sizes, /엽서 2장/);
     assert.match(it.title, /엽서/);
     assert.match(it.pages[0].spec, /엽서/);
+  }
+  // 일반(100×150mm) + 미니(70×105mm) 2페이지 엽서 세트
+  for (const it of postSets) {
+    const norm = normalizeItem(it);
+    assert.equal(it.id.startsWith('postcard-'), true, `${it.id}: 엽서 id 는 postcard-*`);
+    assert.equal(norm.type, 'series');
+    assert.equal(norm.pageCount, 2, it.id);
+    assert.equal(norm.pages.length, 2, it.id);
+    assert.deepEqual(norm.pages.map((p) => p.name), ['일반 엽서', '미니 엽서']);
+    assert.match(it.sizes, /A4 2장/);
+    assert.match(it.sizes, /100×150mm/);
+    assert.match(it.sizes, /70×105mm/);
+    assert.match(it.title, /엽서/);
+    assert.match(norm.pages[0].spec, /100×150mm/);
+    assert.match(norm.pages[1].spec, /70×105mm/);
+    assert.equal(norm.pages[0].preview, `/cards/${it.id}/p1.jpg`);
+    assert.equal(norm.pages[1].preview, `/cards/${it.id}/p2.jpg`);
+    assert.equal(norm.pages[1].print, `/cards/${it.id}/p2-print.jpg`);
+    assert.match(it.downloadName, /-a4-2p\.pdf$/);
   }
   assert.equal(new Set(ids).size, ids.length, 'id 중복');
   // 성탄 성경 이야기 20종(xmas-40~59)과 빈티지 수채화 10종(xmas-60~69)이 모두 4장 세트로 들어 있다
@@ -121,15 +143,15 @@ test('카드·편지지 정적 데이터: 114종(4장 세트 68 · 1장 뒤집�
   }
 });
 
-test('최신순 정렬: 새로 올린 아기 북극곰 플립카드·스케이트장 미니 엽서가 맨 위, 그다음 빈티지 수채화 10종(xmas-60~69)·성탄 성경 2부 10종·새 엽서·플립카드 6종 순', () => {
+test('최신순 정렬: 일반+미니로 갱신한 엽서 2종이 맨 위, 그다음 2027-01-15·01-14 카드·플립 4종 → 빈티지 수채화 10종(xmas-60~69) 순', () => {
   const sorted = sortNewestFirst(raw.map(normalizeItem));
   assert.equal(sorted.length, raw.length);
-  // 0) 2027-01-15 새 카드 2종 → 2027-01-14 카드 2종 → 2027-01-13 카드 2종 → 2027-01-12 카드 2종 → 2027-01-11 카드 2종
+  // 0) 오늘 일반+미니 2페이지로 갱신한 엽서 2종 → 2027-01-15 접는 카드·01-14 접는 카드 → 01-13 · 01-12 · 01-11 카드
   assert.deepEqual(sorted.slice(0, 2).map((it) => it.id), [
-    'xmas-flip-14-bridge', 'postcard-mini-05-belltower',
+    'postcard-mini-05-belltower', 'postcard-mini-04-stargazing',
   ]);
   assert.deepEqual(sorted.slice(2, 4).map((it) => it.id), [
-    'xmas-fold-04-rooftop-santa', 'postcard-mini-04-stargazing',
+    'xmas-flip-14-bridge', 'xmas-fold-04-rooftop-santa',
   ]);
   assert.deepEqual(sorted.slice(4, 6).map((it) => it.id), [
     'xmas-fold-03-white-ornament', 'postcard-mini-03-christmas-morning',
@@ -414,4 +436,52 @@ test('/p 엽서: SEO 가 엽서 도안으로 분기', () => {
   assert.match(seo.description, /엽서/);
   assert.ok(!/뒤집기|플립/.test(seo.description), '엽서 설명에 뒤집기 문구가 남아 있다');
   assert.ok(seo.keywords.includes('크리스마스 엽서 도안'));
+});
+
+/* ── 일반(100×150mm) + 미니(70×105mm) 2페이지 엽서 세트 ─────────────── */
+const post2p = raw.find((it) => it.id === 'postcard-mini-04-stargazing');
+
+test('/p 2페이지 엽서: 1페이지 일반 · 2페이지 미니, 장별 인쇄 + 2장 PDF', () => {
+  const it = postItem(post2p);
+  const html = render(it);
+  // 두 장을 각각 A4 가로 비율 칸으로 보여 준다(찌그러짐 없이)
+  assert.equal((html.match(/<canvas class="pv" data-pv="\d+"/g) || []).length, 2);
+  assert.equal((html.match(/width="520" height="368"/g) || []).length, 2);
+  assert.equal((html.match(/class="sheet"/g) || []).length, 2);
+  for (const pg of it.pages) {
+    assert.ok(html.includes(pg.small), `${pg.n}장 미리보기 주소 누락`);
+    assert.ok(html.includes(pg.story), `${pg.n}장 설명 누락`);
+    assert.ok(html.includes(pg.name), `${pg.n}장 이름 누락`);
+    assert.ok(html.includes(pg.spec), `${pg.n}장 규격 누락`);
+  }
+  assert.match(html, /askPrint\(\d\)/);
+  assert.match(html, /askSetPdf\(\)/);
+  assert.match(html, /A4 PDF 2장 한 번에 받기/);
+  assert.ok(html.includes('2장 · 일반 100×150mm · 미니 70×105mm'), '장수·규격 안내 누락');
+  assert.ok(html.includes('일반 엽서 2장(100×150mm)'), '일반 엽서 안내 누락');
+  assert.ok(html.includes('미니 엽서 2장(70×105mm)'), '미니 엽서 안내 누락');
+  assert.ok(!/엽서 2장<\/b>이 나란히/.test(html), '1장짜리 엽서 문구가 남아 있다');
+  assert.ok(!/4칸|카드 봉투/.test(html), '4장 카드 세트 문구가 섞였다');
+  assert.ok(!/askDownload\(\d/.test(html), '2페이지 세트에 장별 저장 버튼이 남아 있다');
+  assert.ok(html.includes('const A4LANDSCAPE=true;'), '엽서 인쇄 방향(가로) 플래그 누락');
+  const res = resOf(html);
+  assert.equal(res.length, 2);
+  for (const entry of res) {
+    assert.equal(entry.set, it.setPdf);
+    assert.equal(entry.setName, it.downloadName);
+  }
+  assert.equal(res[1].print, it.pages[1].print);
+  assert.ok(!html.includes(it.pages[0].print), '인쇄용 주소가 HTML 에 노출됨');
+  assert.ok(!html.includes('href="' + it.setPdf + '"'), 'PDF 직접 링크 금지');
+});
+
+test('/p 2페이지 엽서: SEO 설명이 두 장 세트로 분기', () => {
+  const it = postItem(post2p);
+  const seo = buildSeo(it, { site: SITE });
+  assert.match(seo.title, /엽서/);
+  assert.ok(seo.title.length <= 62, `제목 길이 초과: ${seo.title.length}`);
+  assert.ok(seo.description.length <= 155, `설명 길이 초과: ${seo.description.length}`);
+  assert.match(seo.description, /100×150mm/);
+  assert.match(seo.description, /70×105mm/);
+  assert.ok(!/같은 엽서 2장이 되는/.test(seo.description), '1장짜리 엽서 설명이 남아 있다');
 });

@@ -162,9 +162,11 @@ function promoCopyPage(it, { text, label }) {
     .join('\n    <p class="spacer">&nbsp;</p>\n    <p class="spacer">&nbsp;</p>\n\n    ');
 
   const pagesLine =
-    it.type === 'series'
-      ? `${copy.pageNoun} ${it.pageCount}장 무료로 받으러 가기`
-      : `${copy.pageNoun} 무료로 받으러 가기`;
+    it.postcard
+      ? '엽서 세트 무료로 받으러 가기'
+      : it.type === 'series'
+        ? `${copy.pageNoun} ${it.pageCount}장 무료로 받으러 가기`
+        : `${copy.pageNoun} 무료로 받으러 가기`;
 
   return `<!DOCTYPE html><html lang="ko"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -210,6 +212,20 @@ function promoCopyPage(it, { text, label }) {
 function promoFallbackText(it) {
   if (!it.cardSet) return '';
   const n = (it.pages || []).length;
+  // 엽서 — 1페이지(일반 100×150mm) + 2페이지(미니 70×105mm) 세트
+  if (it.postcard) {
+    if (n > 1) {
+      return [
+        it.desc,
+        'A4 가로 두 장으로 되어 있어요. 1페이지에는 일반 크기 100×150mm 엽서 2장, 2페이지에는 미니 크기 70×105mm 엽서 2장이 나란히 들어 있습니다. 인쇄한 뒤 가운데 점선을 따라 자르면 엽서 네 장이 되고, 잘라 낸 뒤쪽 빈 면에 메시지를 적어 보내면 됩니다.',
+        '작은 인사에는 미니 엽서, 여유 있는 인사에는 일반 엽서로 골라 쓰기 좋아요.',
+      ].join('\n\n');
+    }
+    return [
+      it.desc,
+      'A4 가로 한 장에 엽서 2장이 나란히 들어 있어요. 인쇄한 뒤 가운데 점선을 따라 자르면 같은 엽서 2장이 되고, 잘라 낸 뒤쪽 빈 면에 메시지를 적어 보내면 됩니다.',
+    ].join('\n\n');
+  }
   if (n < 2) {
     return [
       it.desc,

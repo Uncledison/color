@@ -1972,7 +1972,7 @@ function selectMain(main){
 function goHome(){window.scrollTo({top:0,behavior:'smooth'});return false}
 
 function cardHTML(it){
-  const pages=it.mainCategory==='카드·편지지'&&it.type!=='series'?(it.postcard?'📄 A4 1장 · 엽서 2장':'📄 A4 1장'):(it.type==='series'?('📄 '+it.pageCount+'장 세트'):'📄 1장');
+  const pages=it.mainCategory==='카드·편지지'?(it.postcard?(it.type==='series'?('📄 A4 '+it.pageCount+'장 · 엽서 '+(it.pageCount*2)+'장'):'📄 A4 1장 · 엽서 2장'):(it.type==='series'?('📄 '+it.pageCount+'장 세트'):'📄 A4 1장')):(it.type==='series'?('📄 '+it.pageCount+'장 세트'):'📄 1장');
   const kind=it.categoryLabel||it.category||'';
   const card=it.mainCategory==='카드·편지지';
   /* 카드·편지지 세트는 카드 실물 비율(가로), 엽서는 엽서 실물 비율(세로) 캔버스로 보여준다 */
@@ -2211,7 +2211,10 @@ function updateModal(){
   document.getElementById('modalSvg').innerHTML=single
     ?'<div class="a4-frame'+(current.postcard?' landscape':'')+'">'+pvHTML(pg.small||pg.preview,620,current.postcard?438:877,'',current.title)+'</div>'
     :current.cardSet
-      ?'<div class="card-frame">'+pvHTML(pg.small||pg.preview,620,877,'crop',current.title)+'</div>'
+      ?(current.postcard
+        /* 엽서 세트의 장은 A4 가로 시트 — 잘라 내지 말고 A4 가로 비율 그대로 보여준다(재단 점선까지 보임) */
+        ?'<div class="a4-frame landscape">'+pvHTML(pg.small||pg.preview,620,438,'',current.title)+'</div>'
+        :'<div class="card-frame">'+pvHTML(pg.small||pg.preview,620,877,'crop',current.title)+'</div>')
       :pvHTML(pg.small||pg.preview,620,877,'',current.title);
   /* 모달 그림은 바로 보여야 하므로 관찰자를 기다리지 않고 즉시 그린다 */
   const mc=document.querySelector('#modalSvg canvas.pv');

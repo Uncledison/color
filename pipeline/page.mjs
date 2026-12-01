@@ -65,9 +65,11 @@ function difficultyDots(n) {
 function sheetHtml(it, pg, index) {
   const label = `${it.title} ${pg.n}번째 장`;
   const story = String(pg.story || '').trim();
+  // 엽서 세트는 한 장이 A4 가로(297×210)라 세로 칸에 넣으면 그림이 작아진다 — 칸도 가로 비율로.
+  const h = it.postcard ? 368 : 735;
   return `      <li class="sheet">
         <div class="thumb">
-          <canvas class="pv" data-pv="${index}" width="520" height="735" role="img" aria-label="${esc(label)}"></canvas>
+          <canvas class="pv" data-pv="${index}" width="520" height="${h}" role="img" aria-label="${esc(label)}"></canvas>
           <span class="shield" aria-hidden="true"></span>
         </div>
         <div class="sheet-body">
@@ -424,7 +426,9 @@ export function richPage(it, { seo, related = [], site } = {}) {
   const RES_B64 = Buffer.from(JSON.stringify(reserved), 'utf8').toString('base64');
 
   const facts = [
-    `<li><b>${series ? `${pages.length}장` : it.postcard ? '1장 · 엽서 2장' : fold ? '1장 · 반 접어 카드' : '1장'}</b> A4 인쇄</li>`,
+    `<li><b>${series
+      ? (it.postcard ? `${pages.length}장 · 일반 100×150mm · 미니 70×105mm` : `${pages.length}장`)
+      : it.postcard ? '1장 · 엽서 2장' : fold ? '1장 · 반 접어 카드' : '1장'}</b> A4 인쇄</li>`,
     it.category ? `<li><b>${esc(it.category)}</b></li>` : '',
     it.audience ? `<li><b>${esc(it.audience)}</b></li>` : '',
     it.difficulty ? `<li>난이도 ${difficultyDots(it.difficulty)}</li>` : '',
@@ -441,7 +445,9 @@ export function richPage(it, { seo, related = [], site } = {}) {
 
   const actsNote = it.cardSet
     ? it.postcard
-      ? 'PDF 한 장에 <b>엽서 2장</b>이 나란히 들어 있어요. A4 <b>가로</b>로 인쇄해 가운데 점선을 따라 자르면 엽서 2장이 됩니다. (버튼을 누르면 3초 후원 안내가 먼저 나옵니다)'
+      ? pages.length > 1
+        ? `PDF <b>${pages.length}장</b>에 <b>일반 엽서 2장(100×150mm)</b>과 <b>미니 엽서 2장(70×105mm)</b>이 담겨 있어요. A4 <b>가로</b>로 인쇄해 장마다 가운데 점선을 따라 자르면 엽서가 됩니다. (버튼을 누르면 3초 후원 안내가 먼저 나옵니다)`
+        : 'PDF 한 장에 <b>엽서 2장</b>이 나란히 들어 있어요. A4 <b>가로</b>로 인쇄해 가운데 점선을 따라 자르면 엽서 2장이 됩니다. (버튼을 누르면 3초 후원 안내가 먼저 나옵니다)'
       : fold
       ? `PDF 한 장에 <b>앞표지와 뒷면</b>이 함께 들어 있어요. A4 <b>${foldPortrait ? '세로' : '가로'}</b>로 인쇄해 가운데 표시를 따라 반 접으면 ${foldCardSize} mm 카드가 되고, 안쪽 흰 면에 인사말을 적어 넣을 수 있습니다. (버튼을 누르면 3초 후원 안내가 먼저 나옵니다)`
       : pages.length > 1
@@ -522,8 +528,11 @@ ${pages.map((pg, i) => sheetHtml(it, pg, i)).join('\n')}
       <li>인쇄: 용지 <b>A4 · ${land ? '가로' : '세로'}</b>, 여백 <b>없음</b>으로 뽑으면 한 장에 꼭 맞습니다.</li>
       ${it.cardSet
         ? (pages.length > 1
-          ? `<li>저장: <b>A4 PDF ${pages.length}장 한 번에 받기</b> 버튼을 누르면 PDF 한 부(4칸)를 받아요. 1=카드, 2=카드 봉투, 3=편지지, 4=편지 봉투 순서입니다.</li>
-      <li>4장 모두 <b>실선은 자르는 선</b>, <b>점선은 접는 선</b>이에요. 봉투는 점선을 따라 접어 양 날개 안쪽에 풀칠해 붙이면 됩니다.</li>`
+          ? (it.postcard
+            ? `<li>저장: <b>A4 PDF ${pages.length}장 한 번에 받기</b> 버튼을 누르면 PDF 한 부를 받아요. 1페이지가 일반 엽서, 2페이지가 미니 엽서 순서입니다.</li>
+      <li>두 장 모두 <b>가운데 점선을 따라 자르면</b> 엽서가 됩니다. 잘라 낸 엽서는 뒤쪽 빈 면에 메시지를 적어 보내면 됩니다.</li>`
+            : `<li>저장: <b>A4 PDF ${pages.length}장 한 번에 받기</b> 버튼을 누르면 PDF 한 부(4칸)를 받아요. 1=카드, 2=카드 봉투, 3=편지지, 4=편지 봉투 순서입니다.</li>
+      <li>4장 모두 <b>실선은 자르는 선</b>, <b>점선은 접는 선</b>이에요. 봉투는 점선을 따라 접어 양 날개 안쪽에 풀칠해 붙이면 됩니다.</li>`)
           : `<li>저장: <b>A4 PDF 1장 받기</b> 버튼을 누르면 A4 한 장 PDF를 받아요. ${it.postcard ? '가운데 점선을 따라 자르면 엽서 2장이 됩니다.' : fold ? '가운데 표시를 따라 반 접으면 카드가 됩니다.' : '실선을 따라 오린 뒤 붉은 점선을 뒤로 접으면 됩니다.'}</li>
       <li>${it.postcard ? 'A4 가로 한 장에 엽서 2장이 나란히 들어 있어요. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 잘 나옵니다.' : fold ? `${foldPortrait ? '위쪽 면이 카드 앞표지, 아래쪽 면이 뒷면이에요.' : '오른쪽 면이 카드 앞표지, 왼쪽 면이 뒷면이에요.'} 앞표지가 겉으로 오도록 반 접고, 안쪽은 흰 면에 손으로 인사말을 적어 보세요. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 접었을 때 모양이 잘 섭니다.` : '접는 선이 <b>뒤로 산 접기</b>라 위·아래 원이 가운데 띠로 이어져 있어요. <b>실선은 자르는 선</b>, <b>붉은 점선은 접는 선</b>입니다. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 모양이 잘 섭니다.'}</li>`)
         : `<li>저장: <b>저장</b> 버튼을 누르면 그 장만 고화질 PNG로 내려받아요. 스마트폰은 사진첩에 저장됩니다.</li>
