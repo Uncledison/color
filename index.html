@@ -1836,7 +1836,7 @@ function renderSeason(){
   if(!rail)return;
   const cards=DATA.filter(it=>it.mainCategory==='카드·편지지');
   const postcards=cards.filter(it=>it.postcard);
-  const sets=cards.filter(it=>it.type==='series');
+  const sets=cards.filter(it=>it.type==='series'&&!it.postcard);
   const flips=cards.filter(it=>!it.postcard&&it.type==='single');
   /* 대표 이미지·레일은 카드 세트 → 엽서 → 플립카드 순으로 번갈아, 각 형식의 '가장 최근에 올린 것'부터 (DATA 는 이미 최신순) */
   const lanes=[sets,postcards,flips].filter(l=>l.length);
