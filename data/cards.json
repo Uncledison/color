@@ -7183,6 +7183,99 @@
      "download": "/cards/xmas-flip-15-carousel/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-mini-08-chapel",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "페이퍼컷 눈 내리는 촛불 예배당 엽서",
+   "desc": "눈 내리는 골목 끝 작은 예배당의 불 켜진 창을 종이를 겹겹이 오려 만든 엽서예요. 일반(100×150mm)과 미니(70×105mm) 두 크기로 한 부에 두 장씩 들어 있습니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "페이퍼컷",
+    "예배당",
+    "겨울",
+    "일반엽서",
+    "미니엽서"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-mini-08-chapel/cover.jpg",
+   "thumb": "/cards/postcard-mini-08-chapel/cover.jpg",
+   "og": "/cards/postcard-mini-08-chapel/og.jpg",
+   "promo": "/cards/postcard-mini-08-chapel/p1.jpg",
+   "setPdf": "/cards/postcard-mini-08-chapel/set.pdf",
+   "downloadName": "postcard-mini-08-chapel-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-02T04:50:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 눈이 소복이 쌓인 조용한 골목 끝, 작은 예배당 앞 풍경입니다. 아이보리빛 돌벽에 눈을 머리까지 인 뾰족한 지붕, 그 위로 솟은 종탑과 작은 십자가 서 있고, 긴 아치 창마다 따뜻한 노란 불빛이 새어 나옵니다. 문 위 둥근 장미창도 같은 빛을 머금고 있고, 나뭇결이 살아 있는 두 짝 문에는 홀리 열매 리스가 하나씩 걸려 있습니다. 문틈으로 노란 빛이 눈 위로 길게 흘러내리고, 눈을 털어 낸 돌계단과 발자국이 문 앞까지 이어집니다. 길 양옆으로는 크고 작은 전나무 세 그루가 눈을 이고 서 있고, 낮은 등불이 길을 밝힙니다. 뒤편에는 눈 언덕과 어두운 전나무 숲, 불 하나만 켜진 먼 집의 지붕과 연기 오르는 굴뚝이 겹겹이 이어집니다. 짙은 남색 종이 하늘에는 큰 달과 별, 크고 작은 눈송이가 떠 있고, 앞쪽 눈더미에는 홀리 가지 하나가 놓여 있습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-mini-08-chapel/p1.jpg",
+     "small": "/cards/postcard-mini-08-chapel/p1.jpg",
+     "print": "/cards/postcard-mini-08-chapel/p1-print.jpg",
+     "social": "/cards/postcard-mini-08-chapel/p1.jpg",
+     "download": "/cards/postcard-mini-08-chapel/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. 같은 눈 내리는 예배당 풍경을 작은 크기에 그대로 담았습니다. 불 켜진 아치 창과 종탑, 문 앞 리스와 등불, 눈을 인 전나무와 발자국이 한눈에 들어옵니다. 작은 크기라 짧은 안부를 적어 건네기 좋고, A7 봉투에 쏙 들어갑니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-mini-08-chapel/p2.jpg",
+     "small": "/cards/postcard-mini-08-chapel/p2.jpg",
+     "print": "/cards/postcard-mini-08-chapel/p2-print.jpg",
+     "social": "/cards/postcard-mini-08-chapel/p2.jpg",
+     "download": "/cards/postcard-mini-08-chapel/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "xmas-fold-06-windmill",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "fold": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "페이퍼컷 눈 내리는 마을 풍차 접는 카드",
+   "desc": "눈 내리는 언덕 위 오래된 풍차와 돌집을 종이를 겹겹이 오려 담은 접는 카드예요. A4 세로 한 장을 반 접어 189×134mm 카드로 씁니다.",
+   "tags": [
+    "크리스마스",
+    "접는카드",
+    "페이퍼컷",
+    "풍차",
+    "겨울"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/xmas-fold-06-windmill/cover.jpg",
+   "thumb": "/cards/xmas-fold-06-windmill/cover.jpg",
+   "og": "/cards/xmas-fold-06-windmill/og.jpg",
+   "promo": "/cards/xmas-fold-06-windmill/p1.jpg",
+   "setPdf": "/cards/xmas-fold-06-windmill/set.pdf",
+   "downloadName": "xmas-fold-06-windmill-a4-1p.pdf",
+   "sizes": "A4 세로 1장 · 반 접어 189×134mm 카드",
+   "updated": "2026-12-02T04:52:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "A4 세로 1장 · 반 접어 189×134mm 카드",
+     "story": "A4 세로 한 장을 가운데 점선을 따라 반 접으면 189×134mm 카드 한 장이 됩니다. 위쪽 면이 앞표지, 아래쪽 면이 뒷면이라 접었을 때 그림이 겉으로 나오고, 안쪽은 흰 면 그대로 남아 손으로 인사말을 적을 수 있어요. 앞표지에는 눈 내리는 언덕 위 오래된 풍차가 종이 레이어로 겹겹이 서 있습니다. 회갈색 돌로 쌓은 둥근 몸통에 나무 난간과 짙은 나무 뾰족 지붕이 얹혀 있고, 크림색 천을 댄 네 날개가 비스듬히 멈춰 서 있습니다. 몸통 가운데 작은 창에는 노란 불이 켜져 있고 지붕 옆 굴뚝에서는 연기가 가늘게 오릅니다. 풍차 발치에는 눈을 머리에 인 낮은 돌집이 붙어 있고, 불 켜진 창과 문가 리스, 벽에 쌓아 둔 장작더미가 보입니다. 눈밭을 지나는 발자국이 집 문 앞까지 이어지고, 눈에 반쯤 묻힌 나무 울타리와 눈을 인 벤치가 길을 따라 놓여 있습니다. 왼쪽에는 별과 하트 오너먼트를 매단 앙상한 나무가, 오른쪽에는 별을 단 작은 전나무가 서 있습니다. 뒤편으로는 눈 언덕과 어두운 전나무 숲, 불 하나 켜진 먼 집의 굴뚝 연기가 겹겹이 이어지고, 하늘에는 달과 별, 눈송이가 떠 있습니다. 앞표지 아래 짧은 띠에는 MERRY CHRISTMAS가 놓입니다. 뒷면에는 눈 언덕 위 작은 전나무 세 그루와 달, 그리고 MERRY CHRISTMAS와 짧은 인사 한 줄만 두어 여백을 살렸어요. 위쪽 면은 접은 뒤 바르게 보이도록 미리 180° 돌려 인쇄했습니다. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 접었을 때 모양이 잘 섭니다.",
+     "preview": "/cards/xmas-fold-06-windmill/p1.jpg",
+     "small": "/cards/xmas-fold-06-windmill/p1.jpg",
+     "print": "/cards/xmas-fold-06-windmill/p1-print.jpg",
+     "social": "/cards/xmas-fold-06-windmill/p1.jpg",
+     "download": "/cards/xmas-fold-06-windmill/set.pdf"
+    }
+   ]
   }
  ]
 }
