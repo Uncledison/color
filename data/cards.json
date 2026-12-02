@@ -2,6 +2,61 @@
  "_comment": "카드·편지지(크리스마스 카드 세트) — Notion 빌드와 무관하게 저장소에 고정된 정적 데이터. build.mjs가 항상 함께 읽어 붙인다. 미리보기·인쇄·PDF 파일은 assets/cards/ 아래에 함께 커밋되어 있다.",
  "items": [
   {
+   "id": "postcard-hwatu-01-xmas",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "전통 민화 패러디 크리스마스 엽서 — 별빛 산타와 루돌프",
+   "desc": "조선 민화의 먹선과 붉은 색을 닮은 크리스마스 엽서 두 장을 일반(100×150mm)과 미니(70×105mm) 두 크기로 담았어요. 우산을 든 산타와 눈 덮인 산 위 루돌프 썰매를 한 부에 모았습니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "전통민화",
+    "민화",
+    "산타",
+    "루돌프",
+    "패러디",
+    "겨울",
+    "세로엽서"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-hwatu-01-xmas/cover.jpg",
+   "thumb": "/cards/postcard-hwatu-01-xmas/cover.jpg",
+   "og": "/cards/postcard-hwatu-01-xmas/og.jpg",
+   "promo": "/cards/postcard-hwatu-01-xmas/p1.jpg",
+   "setPdf": "/cards/postcard-hwatu-01-xmas/set.pdf",
+   "downloadName": "postcard-hwatu-01-xmas-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-02T22:30:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 점선을 따라 자르면 100×150mm 세로 엽서 2장이 됩니다. 왼쪽은 눈 내리는 밤, 우산을 든 붉은 도포의 산타가 보따리와 선물 상자를 곁에 두고 서 있는 모습입니다. 조선 민화의 먹선과 붉은 색, 금빛 별과 눈송이를 살려 그렸어요. 오른쪽은 붉은 달을 등진 눈 덮인 산과 소나무 위로 썰매를 끄는 루돌프 떼로, 전통 산수화의 여백과 먹의 번짐을 닮았습니다. 서로 다른 두 도안을 한 장에 나란히 담아 두 사람에게 건네기 좋아요. 180g 도톰한 종이에 실제 크기(100%)·여백 없음으로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-hwatu-01-xmas/p1.jpg",
+     "small": "/cards/postcard-hwatu-01-xmas/p1.jpg",
+     "print": "/cards/postcard-hwatu-01-xmas/p1-print.jpg",
+     "social": "/cards/postcard-hwatu-01-xmas/p1.jpg",
+     "download": "/cards/postcard-hwatu-01-xmas/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm 엽서 2장",
+     "story": "같은 두 도안을 70×105mm 미니 크기로 담았습니다. A4 가로 한 장을 인쇄해 점선을 따라 자르면 미니 엽서 2장이 되고, A7 봉투에 쏙 들어가 짧은 안부를 적어 건네기 좋아요. 작은 크기에도 산타의 붉은 도포와 금빛 별, 붉은 달 위 루돌프 썰매의 윤곽이 또렷하게 살아 있습니다. 작은 카드 여러 장을 나눠 주거나 선물에 끼워 넣을 때 알맞아요. 180g 도톰한 종이에 실제 크기(100%)·여백 없음으로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-hwatu-01-xmas/p2.jpg",
+     "small": "/cards/postcard-hwatu-01-xmas/p2.jpg",
+     "print": "/cards/postcard-hwatu-01-xmas/p2-print.jpg",
+     "social": "/cards/postcard-hwatu-01-xmas/p2.jpg",
+     "download": "/cards/postcard-hwatu-01-xmas/set.pdf"
+    }
+   ]
+  },
+  {
    "id": "xmas-01-hiphop-santa",
    "static": true,
    "type": "series",
