@@ -7276,6 +7276,139 @@
      "download": "/cards/xmas-fold-06-windmill/set.pdf"
     }
    ]
+  },
+  {
+   "id": "xmas-fold-07-sledding",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "fold": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "볼드 라인 눈 내리는 언덕 썰매 타는 날 접는 카드",
+   "desc": "눈 내리는 겨울 오후, 언덕을 썰매로 내려오는 두 아이와 마을 풍경을 굵은 선과 차분한 파스텔 색으로 담은 접는 카드예요. A4 세로 한 장을 반 접어 189×134mm 카드로 씁니다.",
+   "tags": [
+    "크리스마스",
+    "접는카드",
+    "썰매",
+    "아이",
+    "겨울",
+    "볼드라인"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/xmas-fold-07-sledding/cover.jpg",
+   "thumb": "/cards/xmas-fold-07-sledding/cover.jpg",
+   "og": "/cards/xmas-fold-07-sledding/og.jpg",
+   "promo": "/cards/xmas-fold-07-sledding/p1.jpg",
+   "setPdf": "/cards/xmas-fold-07-sledding/set.pdf",
+   "downloadName": "xmas-fold-07-sledding-a4-1p.pdf",
+   "sizes": "A4 세로 1장 · 반 접어 189×134mm 카드",
+   "updated": "2026-12-02T15:05:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "A4 세로 1장 · 반 접어 189×134mm 카드",
+     "story": "A4 세로 한 장을 가운데 점선을 따라 반 접으면 189×134mm 카드 한 장이 됩니다. 아래쪽 면이 앞표지, 위쪽 면이 뒷면이라 반 접었을 때 앞표지가 겉으로 나오고, 안쪽은 흰 면 그대로 남아 손으로 인사말을 적을 수 있어요. 앞표지에는 눈이 소복이 쌓인 언덕을 나무 썰매로 내려오는 두 아이가 담겨 있습니다. 앞에 탄 아이는 겨자색 패딩 점퍼에 초록 비니를 쓰고 두 팔을 번쩍 들었고, 뒤에 탄 동생은 분홍 코트에 파란 털모자를 쓰고 오빠 허리를 꼭 붙잡고 있어요. 썰매 날이 눈을 밀어 올린 자국이 길게 이어지고, 언덕 아래로는 눈을 인 지붕의 작은 마을과 노란 불이 켜진 창, 교회 종탑, 눈 내린 전나무가 겹겹이 펼쳐집니다. 분홍빛으로 물든 저녁 하늘에는 해와 눈송이가 떠 있고, 왼쪽 언덕에는 잎을 다 떨군 나무 한 그루가 서 있습니다. 앞표지 아래 짧은 띠에는 MERRY CHRISTMAS가 놓입니다. 뒷면에는 눈 언덕 위 전나무 네 그루와 달, 별, 눈송이를 두고 가운데에 MERRY CHRISTMAS와 짧은 인사 한 줄을 적어 여백을 살렸어요. 위쪽(뒷면)은 반 접었을 때 바르게 서도록 미리 180° 돌려 인쇄했습니다. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 접었을 때 모양이 잘 섭니다.",
+     "preview": "/cards/xmas-fold-07-sledding/p1.jpg",
+     "small": "/cards/xmas-fold-07-sledding/p1.jpg",
+     "print": "/cards/xmas-fold-07-sledding/p1-print.jpg",
+     "social": "/cards/xmas-fold-07-sledding/p1.jpg",
+     "download": "/cards/xmas-fold-07-sledding/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-mini-09-cookie-kitchen",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "볼드 라인 쿠키 굽는 크리스마스 부엌 엽서",
+   "desc": "창밖에 눈이 내리는 크리스마스 이브, 부엌에서 엄마와 아이가 진저브레드 쿠키를 만드는 모습을 굵은 선과 파스텔 색으로 담은 엽서예요. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "쿠키",
+    "부엌",
+    "아이",
+    "볼드라인"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-mini-09-cookie-kitchen/cover.jpg",
+   "thumb": "/cards/postcard-mini-09-cookie-kitchen/cover.jpg",
+   "og": "/cards/postcard-mini-09-cookie-kitchen/og.jpg",
+   "promo": "/cards/postcard-mini-09-cookie-kitchen/p1.jpg",
+   "setPdf": "/cards/postcard-mini-09-cookie-kitchen/set.pdf",
+   "downloadName": "postcard-mini-09-cookie-kitchen-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-02T15:06:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 크리스마스 이브 저녁, 창밖에 눈이 내리는 부엌에서 엄마와 아이가 나란히 서서 쿠키를 만듭니다. 엄마는 겨자색 줄무늬 셔츠 소매를 걷어 올리고 반죽 위에 쿠키 틀을 찍고, 옆에 선 아이는 세이지색 앞치마를 두르고 작은 손으로 별과 하트 모양을 하나씩 찍어 냅니다. 나무 탁자에는 밀대와 밀가루 자국, 나무 쟁반에 구운 진저브레드, 크림색 볼과 분홍 머그컵, 화분이 놓여 있어요. 창가 선반에는 유리병과 머그컵이, 벽 선반에는 티포트와 도구가 가지런하고, 창밖으로는 눈을 인 지붕과 별을 단 작은 전나무가 보입니다. 여백을 넉넉히 두어 잘라도 그림이 상하지 않습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-mini-09-cookie-kitchen/p1.jpg",
+     "small": "/cards/postcard-mini-09-cookie-kitchen/p1.jpg",
+     "print": "/cards/postcard-mini-09-cookie-kitchen/p1-print.jpg",
+     "social": "/cards/postcard-mini-09-cookie-kitchen/p1.jpg",
+     "download": "/cards/postcard-mini-09-cookie-kitchen/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. 같은 부엌 풍경을 작은 크기에 그대로 담았습니다. 창가에서 쿠키를 찍는 엄마와 아이, 쟁반에 담긴 진저브레드와 머그컵, 눈 내리는 창밖 풍경이 한눈에 들어옵니다. 작은 크기라 짧은 안부를 적어 건네기 좋고, A7 봉투에 쏙 들어갑니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-mini-09-cookie-kitchen/p2.jpg",
+     "small": "/cards/postcard-mini-09-cookie-kitchen/p2.jpg",
+     "print": "/cards/postcard-mini-09-cookie-kitchen/p2-print.jpg",
+     "social": "/cards/postcard-mini-09-cookie-kitchen/p2.jpg",
+     "download": "/cards/postcard-mini-09-cookie-kitchen/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "xmas-flip-16-puppy-gift",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "볼드 라인 산타 모자 쓴 아기 강아지 플립카드",
+   "desc": "산타 모자를 쓴 아기 강아지가 선물 상자에서 얼굴을 내미는 앞면이, 새해 인사 뒷면으로 바뀌는 플립카드예요. 굵은 선과 차분한 파스텔 색으로 그렸습니다.",
+   "tags": [
+    "크리스마스",
+    "강아지",
+    "플립카드",
+    "뒤집기",
+    "카드",
+    "볼드라인"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/xmas-flip-16-puppy-gift/card.jpg",
+   "thumb": "/cards/xmas-flip-16-puppy-gift/card.jpg",
+   "og": "/cards/xmas-flip-16-puppy-gift/og.jpg",
+   "promo": "/cards/xmas-flip-16-puppy-gift/p1.jpg",
+   "setPdf": "/cards/xmas-flip-16-puppy-gift/set.pdf",
+   "downloadName": "xmas-flip-16-puppy-gift-a4-1p.pdf",
+   "sizes": "A4 1장 · 완성 지름 116mm",
+   "updated": "2026-12-02T15:07:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "플립카드",
+     "spec": "A4 1장 · 완성 지름 116mm",
+     "story": "실선을 따라 오린 뒤 띠 가운데 붉은 점선을 뒤로 접어 위쪽 원을 아래 원 뒤로 넘기면 앞면이 MERRY CHRISTMAS · 뒷면이 HAPPY NEW YEAR 2027 카드가 됩니다. 앞면에는 산타 모자를 쓰고 볼을 붉힌 아기 강아지가 크라프트색 선물 상자에서 앞발을 얹은 채 얼굴을 내밀고 있습니다. 상자에는 세이지색 리본이 묶여 있고, 둘레로는 전나무 가지와 색색의 선물 상자, 눈송이가 놓여 있어요. 뒷면에는 크림색 바탕에 새해 인사와 2027이 놓여 있습니다. 위쪽 원은 접은 뒤 바르게 보이도록 미리 180° 돌려 인쇄했습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 접었을 때 모양이 잘 섭니다.",
+     "preview": "/cards/xmas-flip-16-puppy-gift/p1.jpg",
+     "small": "/cards/xmas-flip-16-puppy-gift/p1.jpg",
+     "print": "/cards/xmas-flip-16-puppy-gift/p1-print.jpg",
+     "social": "/cards/xmas-flip-16-puppy-gift/p1.jpg",
+     "download": "/cards/xmas-flip-16-puppy-gift/set.pdf"
+    }
+   ]
   }
  ]
 }
