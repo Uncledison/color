@@ -90,7 +90,7 @@ export function buildSeoTitle(it) {
 
   if (main === MAIN.CARD) {
     // 카드·편지지 세트는 '크리스마스 카드 도안 / 편지지 도안', 엽서는 '크리스마스 엽서 도안' 검색어로 들어온다.
-    return fitTitle(t, [`| ${it.postcard ? '크리스마스 엽서 도안' : '크리스마스 카드 도안'}`, 'A4 무료 인쇄']);
+    return fitTitle(t, [`| ${it.postcard && !it.boarding ? '크리스마스 엽서 도안' : '크리스마스 카드 도안'}`, 'A4 무료 인쇄']);
   }
 
   const count = it.type === 'series' && pages > 1 ? `${pages}장` : '';
@@ -122,7 +122,9 @@ export function buildSeoDescription(it) {
     const foldSpec = it.fold ? [it.pages?.[0]?.spec, it.sizes, it.desc].filter(Boolean).join(' ') : '';
     const foldSize = (foldSpec.match(/(\d+)\s*×\s*(\d+)\s*mm/) || [, '', '']).slice(1, 3).join('×');
     const sheetCount = Number(it.pageCount) || (it.pages || []).length || 1;
-    const tail = it.postcard
+    const tail = it.boarding
+      ? 'A4 세로 한 장에 보딩패스 카드 3장이 담긴 무료 카드 도안이에요. 점선을 따라 오려 이름과 한마디를 적어 건네는 티켓 카드입니다.'
+      : it.postcard
       ? (sheetCount > 1
         ? 'A4 두 장에 일반 100×150mm 엽서 2장과 미니 70×105mm 엽서 2장이 들어 있는 무료 엽서 세트예요.'
         : 'A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 같은 엽서 2장이 되는 무료 엽서 도안이에요.')

@@ -2025,7 +2025,7 @@ function selectMain(main){
 function goHome(){window.scrollTo({top:0,behavior:'smooth'});return false}
 
 function cardHTML(it){
-  const pages=it.mainCategory==='카드·편지지'?(it.postcard?(it.type==='series'?('📄 A4 '+it.pageCount+'장 · 엽서 '+(it.pageCount*2)+'장'):'📄 A4 1장 · 엽서 2장'):(it.type==='series'?('📄 '+it.pageCount+'장 세트'):'📄 A4 1장')):(it.type==='series'?('📄 '+it.pageCount+'장 세트'):'📄 1장');
+  const pages=it.mainCategory==='카드·편지지'?(it.boarding?('📄 A4 세로 1장 · 보딩패스 '+(it.pageCount*3)+'장'):it.postcard?(it.type==='series'?('📄 A4 '+it.pageCount+'장 · 엽서 '+(it.pageCount*2)+'장'):'📄 A4 1장 · 엽서 2장'):(it.type==='series'?('📄 '+it.pageCount+'장 세트'):'📄 A4 1장')):(it.type==='series'?('📄 '+it.pageCount+'장 세트'):'📄 1장');
   const kind=it.categoryLabel||it.category||'';
   const card=it.mainCategory==='카드·편지지';
   /* 카드·편지지 세트는 카드 실물 비율(가로), 엽서는 엽서 실물 비율(세로) 캔버스로 보여준다 */
@@ -2286,7 +2286,7 @@ function updateModal(){
   }
   const cardSet=current.mainCategory==='카드·편지지';
   document.getElementById('dlTitle').textContent=cardSet
-    ?(current.pages.length>1?('📄 A4 PDF '+current.pages.length+'장 세트 다운로드'):(current.postcard?'📄 A4 가로 PDF 다운로드 (엽서 2장)':'📄 A4 PDF 1장 다운로드'))
+    ?(current.pages.length>1?('📄 A4 PDF '+current.pages.length+'장 세트 다운로드'):(current.boarding?'📄 A4 세로 PDF 다운로드 (보딩패스 3장)':current.postcard?'📄 A4 가로 PDF 다운로드 (엽서 2장)':'📄 A4 PDF 1장 다운로드'))
     :current.type==='series'?('📄 '+(currentPage+1)+'번 도안 다운로드'):'📄 도안 다운로드';
   const dlBtn=document.getElementById('dlBtn');
   if(dlBtn)dlBtn.textContent=cardSet?(current.pages.length>1?'⬇ PDF '+current.pages.length+'장 받기':'⬇ A4 PDF 받기'):'⬇ 다운로드';
