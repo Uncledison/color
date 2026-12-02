@@ -26,6 +26,22 @@ export const MAIN = {
 // (index.html 의 MAINS 배열과 반드시 같은 순서를 유지한다 — categories.test.mjs 가 확인)
 export const MAIN_ORDER = [MAIN.COLOR, MAIN.CARD, MAIN.BRAIN, MAIN.LIFE];
 
+// 카드·편지지 형식 순서(영구 고정): 직사각 엽서 → 컷엽서 → 카드 세트 → 플립카드
+export const CARD_FORMAT_ORDER = ['직사각 엽서', '컷엽서', '카드 세트', '플립카드'];
+
+export const isCutPostcard = (it) =>
+  /^postcard-(shape|diecut)-/.test(it?.id || '') || /모양 엽서/.test(it?.sizes || '');
+
+export function formatOf(it) {
+  if (it?.mainCategory !== MAIN.CARD) return '';
+  if (it.postcard) return isCutPostcard(it) ? '컷엽서' : '직사각 엽서';
+  return it.type === 'series' ? '카드 세트' : '플립카드';
+}
+
+export function groupOf(it) {
+  return it?.mainCategory === MAIN.CARD ? formatOf(it) : (it?.mainCategory || MAIN.COLOR);
+}
+
 // 상단 네비·히어로·탭에서 쓰는 아이콘(투명 WebP). build.mjs가 public/icons/로 복사한다.
 export const MAIN_ICONS = {
   [MAIN.COLOR]: '/icons/color.webp',
@@ -200,6 +216,38 @@ export function sortNewestFirst(list) {
   return list
     .map((it, i) => ({ it, i }))
     .sort((a, b) => key(b.it) - key(a.it) || a.i - b.i)
+    .map((o) => o.it);
+}
+
+export function emptyLayout() {
+  return { heroPins: [], pins: {}, demotedIds: [], hiddenIds: [] };
+}
+
+/**
+ * 레이아웃(고정·뒤로 밀기·숨김) 반영 정렬:
+ * 1) 그룹별 즐겨찾기 고정(pins[group]) 순서대로 최상단
+ * 2) 일반 항목 최신순(sortNewestFirst)
+ * 3) 뒤로 민 항목(demotedIds) 최하단
+ * hiddenIds 에 포함된 항목은 제외한다.
+ */
+export function sortWithLayout(list, layout = emptyLayout()) {
+  const hidden = new Set(layout?.hiddenIds || []);
+  const demoted = new Set(layout?.demotedIds || []);
+  const pins = layout?.pins || {};
+  const newest = sortNewestFirst((list || []).filter((it) => !hidden.has(it.id)));
+
+  const rankOf = (it) => {
+    const grp = groupOf(it);
+    const arr = Array.isArray(pins[grp]) ? pins[grp] : [];
+    const pinIdx = arr.indexOf(it.id);
+    if (pinIdx >= 0) return { bucket: 0, pinIdx };
+    if (demoted.has(it.id)) return { bucket: 2, pinIdx: 0 };
+    return { bucket: 1, pinIdx: 0 };
+  };
+
+  return newest
+    .map((it, i) => ({ it, i, ...rankOf(it) }))
+    .sort((a, b) => a.bucket - b.bucket || a.pinIdx - b.pinIdx || a.i - b.i)
     .map((o) => o.it);
 }
 

@@ -23,7 +23,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as CL from './cloudinary.mjs';
-import { MAIN, MAIN_COPY, HIDDEN_IDS, buildShareText, categoryLabel, normalizeItem, sortNewestFirst } from './categories.mjs';
+import { MAIN, MAIN_COPY, HIDDEN_IDS, buildShareText, categoryLabel, normalizeItem, sortWithLayout, emptyLayout } from './categories.mjs';
 import { buildSeo } from './seo.mjs';
 import { richPage, relatedFor, esc } from './page.mjs';
 import { INDEXNOW_KEY, keyFileName, pingIndexNow, shouldPingIndexNow } from './indexnow.mjs';
@@ -82,6 +82,18 @@ async function loadStaticColoring() {
   } catch (e) {
     if (e.code !== 'ENOENT') console.warn('[build] data/coloring.json 읽기 실패 —', e.message);
     return [];
+  }
+}
+
+// 즐겨찾기·화보 고정 설정(data/layout.json). 없으면 빈 설정으로 통과.
+async function loadLayout() {
+  const file = path.join(ROOT, 'data', 'layout.json');
+  try {
+    const raw = await fs.readFile(file, 'utf8');
+    return { ...emptyLayout(), ...JSON.parse(raw) };
+  } catch (e) {
+    if (e.code !== 'ENOENT') console.warn('[build] data/layout.json 읽기 실패 —', e.message);
+    return emptyLayout();
   }
 }
 
@@ -311,14 +323,17 @@ async function publishNewItemsToPinterest(items) {
 }
 
 async function main() {
+  const layout = await loadLayout();
+  const hiddenAll = new Set([...HIDDEN_IDS, ...(layout.hiddenIds || [])]);
   const all = [...(await loadItems()), ...(await loadStaticCards()), ...(await loadStaticColoring())];
-  // 내리기로 한 도안(HIDDEN_IDS)은 어느 소스에 있든 여기서 빠진다 → data.json·홈·sitemap 모두 제외
-  // 최신순 정렬: 홈의 카드 목록이 '오래된 카드 → 새 카드'가 아니라 '새 엽서·카드가 맨 위'로 오게 한다.
-  const items = sortNewestFirst(
-    all.filter((it) => !HIDDEN_IDS.has(it.id)).map((it) => normalizeItem(it))
+  // 내리기로 한 도안(HIDDEN_IDS + layout.hiddenIds)은 어느 소스에 있든 여기서 빠진다 → data.json·홈·sitemap 모두 제외
+  // 정렬: 그룹별 즐겨찾기 고정(pins) → 최신순 → 뒤로 밀기(demotedIds)
+  const items = sortWithLayout(
+    all.filter((it) => !hiddenAll.has(it.id)).map((it) => normalizeItem(it)),
+    layout
   ).map(enrich);
   const dropped = all.length - items.length;
-  if (dropped > 0) console.log(`[build] 숨김 처리 ${dropped}건 (${[...HIDDEN_IDS].join(', ')})`);
+  if (dropped > 0) console.log(`[build] 숨김 처리 ${dropped}건 (${[...hiddenAll].join(', ')})`);
 
   await publishNewItemsToPinterest(items);
 
@@ -339,11 +354,17 @@ async function main() {
     if (e.code !== 'ENOENT') throw e;
   }
 
-  // data.json
+  // data.json & layout.json (정적 기본 레이아웃 + 관리자 모드 스크립트)
   await fs.writeFile(
     path.join(OUT, 'data.json'),
     JSON.stringify({ generatedAt: new Date().toISOString(), cloud: CLOUD, site: SITE, items }, null, 2)
   );
+  await fs.writeFile(path.join(OUT, 'layout.json'), JSON.stringify(layout, null, 2));
+  try {
+    await fs.copyFile(path.join(ROOT, 'admin.js'), path.join(OUT, 'admin.js'));
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+  }
 
   // index.html 및 정적 페이지 복사 (소스는 레포 루트, 출력은 public/)
   await fs.copyFile(path.join(ROOT, 'index.html'), path.join(OUT, 'index.html'));
@@ -377,7 +398,7 @@ async function main() {
   await fs.mkdir(path.join(OUT, 'blog'), { recursive: true });
   await fs.mkdir(path.join(OUT, 'cafe'), { recursive: true });
   // 내리기로 한 도안의 예전 결과물이 public/ 에 남아 있으면 지운다(빌드 폴더를 비우지 않고 다시 돌리는 경우 대비)
-  for (const id of HIDDEN_IDS) {
+  for (const id of hiddenAll) {
     for (const sub of ['p', 'blog', 'cafe']) {
       try {
         await fs.unlink(path.join(OUT, sub, `${id}.html`));

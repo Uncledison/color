@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  normalizeMain, normalizeAudience, normalizeItem, normalizeCategory, buildShareText, MAIN, MAIN_ORDER, HIDDEN_IDS, sortNewestFirst,
+  normalizeMain, normalizeAudience, normalizeItem, normalizeCategory, buildShareText, MAIN, MAIN_ORDER, CARD_FORMAT_ORDER, HIDDEN_IDS, sortNewestFirst, sortWithLayout,
 } from './categories.mjs';
 
 const SITE = 'https://color.uncledison.com';
@@ -142,4 +142,32 @@ test('최신순 정렬은 올린 시각(added)이 우선 — 옛 도안을 고�
     { id: 'new-b', added: '2026-11-25T19:31:52Z', updated: '2026-11-25T19:31:00Z' },
   ];
   assert.deepEqual(sortNewestFirst(list).map((i) => i.id), ['static', 'new-a', 'new-b', 'old-edited']);
+});
+
+test('카드·편지지 형식 순서 고정: 직사각 엽서 → 컷엽서 → 카드 세트 → 플립카드 (홈·탭 일치)', () => {
+  assert.deepEqual(CARD_FORMAT_ORDER, ['직사각 엽서', '컷엽서', '카드 세트', '플립카드']);
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const parseArr = (re) => {
+    const m = html.match(re);
+    assert.ok(m, `배열 누락: ${re}`);
+    return m[1].split(',').map((s) => s.trim().replace(/^['"]|['"]$/g, ''));
+  };
+  assert.deepEqual(parseArr(/const FORMATS=\[([^\]]+)\]/), CARD_FORMAT_ORDER);
+  assert.deepEqual(parseArr(/const OVERVIEW_FORMATS=\[([^\]]+)\]/), CARD_FORMAT_ORDER);
+});
+
+test('sortWithLayout: 그룹별 즐겨찾기 고정(pins) → 최신순 → 뒤로 밀기(demotedIds), hiddenIds 제외', () => {
+  const list = [
+    { id: 'r1', mainCategory: MAIN.CARD, postcard: true, updated: '2026-11-01' },
+    { id: 'r2', mainCategory: MAIN.CARD, postcard: true, updated: '2026-11-29' }, // 최신이지만 뒤로 밀기 대상
+    { id: 'r3', mainCategory: MAIN.CARD, postcard: true, updated: '2026-11-10' },
+    { id: 'r4', mainCategory: MAIN.CARD, postcard: true, updated: '2026-11-20' },
+    { id: 'r5', mainCategory: MAIN.CARD, postcard: true, updated: '2026-11-25' }, // 숨김 대상
+  ];
+  const out = sortWithLayout(list, {
+    pins: { '직사각 엽서': ['r1', 'r3'] },
+    demotedIds: ['r2'],
+    hiddenIds: ['r5'],
+  });
+  assert.deepEqual(out.map((x) => x.id), ['r1', 'r3', 'r4', 'r2']);
 });
