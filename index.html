@@ -1763,14 +1763,12 @@ const MAIN_SUB={
   '스티커판':'칭찬스티커판 · 체크표 — 프린트해서 붙이는 칭찬·습관 스티커판',
   '카드·편지지':'크리스마스 엽서 · 카드 세트 · 봉투 · 편지지 · 플립카드 — A4로 인쇄해 바로 쓰는 무료 도안'
 };
-let DATA=[], byId={}, current=null, currentPage=0;
+let RAW_ITEMS=[], DATA=[], byId={}, current=null, currentPage=0;
+let LAYOUT={heroPins:[],pins:{},demotedIds:[],hiddenIds:[]};
 let TAB='전체', SUB='전체', AUD='전체', FMT='전체'; /* TAB '전체' = 홈 화면(모든 분류를 이어서 보여 줌) */
-/* 카드·편지지 '형식' 순서 — 카드 세트 / 직사각 엽서 / 컷엽서(캐릭터 모양대로 오림) / 플립카드 (테마는 크리스마스 같은 category).
-   형식 수는 고정, 순서도 고정(방문자가 위치를 외우도록). 새로 올린 건 맨 위 배너·NEW 줄이 알려 준다 */
-const FORMATS=['카드 세트','직사각 엽서','컷엽서','플립카드'];
-/* '전체' 화면에서 형식마다 처음 보여 줄 개수 = 열 수 × 줄 수 (줄 단위로 끊어야 마지막 줄에 빈칸이 안 생긴다).
-   주력인 카드 세트는 한 줄 더 길게, 화면이 좁아 한 줄에 적게 들어갈수록 줄을 더 둔다.
-   → PC(4칸) 세트 12·나머지 8 / 태블릿(3칸) 9·6 / 폰(2칸) 8·6 / 작은 폰(1칸) 5·4 */
+/* 카드·편지지 '형식' 순서(영구 고정): 직사각 엽서 → 컷엽서 → 카드 세트 → 플립카드 */
+const FORMATS=['직사각 엽서','컷엽서','카드 세트','플립카드'];
+/* '카드·편지지' 탭에서 형식마다 처음 보여 줄 개수 = 열 수 × 줄 수 (모든 형식 2줄 통일 — PC 8장 · 태블릿 6장 · 폰 4장) */
 const isPostFmt=f=>f==='직사각 엽서'||f==='컷엽서';
 /* 작은 폰(1칸)에서도 세로형 엽서는 2칸 — 그림 높이를 가로형 카드와 비슷하게 맞춘다 */
 const colsFor=f=>{const c=gridCols();return c===1&&isPostFmt(f)?2:c};
@@ -1779,13 +1777,14 @@ const colsMain=m=>{const c=gridCols();return m!=='카드·편지지'&&c===1?2:c}
 const tabCols=()=>TAB==='카드·편지지'?colsFor(FMT):colsMain(TAB);
 const rowsFor=f=>{
   const c=gridCols();
-  if(c===1)return f==='카드 세트'?5:isPostFmt(f)?3:4; /* 5장 / 엽서 3줄×2=6장 / 플립카드 4장 */
-  return (f==='카드 세트'?3:2)+(c===2?1:0);
+  if(c===1)return isPostFmt(f)?2:4; /* 작은 폰: 엽서 2줄×2=4장, 가로형 4줄×1=4장 */
+  return 2; /* PC 8장 · 태블릿 6장 · 폰 4장 — 모든 형식 2줄 통일 */
 };
 const fmtCap=f=>colsFor(f)*rowsFor(f);
 const FORMAT_DESC={'직사각 엽서':'A4 한 장에 100×150mm 엽서 2장','컷엽서':'그림 모양 그대로 오려 쓰는 엽서','카드 세트':'카드 · 봉투 · 편지지 · 편지 봉투 4장','플립카드':'접으면 앞뒤가 바뀌는 A4 1장 카드'};
 const isCutPostcard=it=>/^postcard-(shape|diecut)-/.test(it.id||'')||/모양 엽서/.test(it.sizes||'');
 const formatOf=it=>it.mainCategory!=='카드·편지지'?'':it.postcard?(isCutPostcard(it)?'컷엽서':'직사각 엽서'):it.type==='series'?'카드 세트':'플립카드';
+const groupOf=it=>it.mainCategory==='카드·편지지'?it.format:it.mainCategory;
 /* 공유·모달 주소에 쓰는 정식 사이트 주소(data.json의 site, 없으면 현재 도메인) */
 let SITE_URL=location.origin;
 
@@ -1830,33 +1829,62 @@ function prepareData(items){
 }
 function updatedTs(v){const t=Date.parse(v||'');return isNaN(t)?0:t}
 
-/* ── 홈 맨 위 시즌 배너: 이번에 올린 엽서를 바로 보여 준다 ── */
+/* 즐겨찾기 고정(pins)·뒤로 밀기(demotedIds)·숨김(hiddenIds) 반영 */
+function applyLayout(){
+  const hidden=new Set(LAYOUT.hiddenIds||[]);
+  const demoted=new Set(LAYOUT.demotedIds||[]);
+  const pins=LAYOUT.pins||{};
+  const rankOf=it=>{
+    const arr=Array.isArray(pins[groupOf(it)])?pins[groupOf(it)]:[];
+    const p=arr.indexOf(it.id);
+    if(p>=0)return {b:0,p};
+    if(demoted.has(it.id))return {b:2,p:0};
+    return {b:1,p:0};
+  };
+  DATA=RAW_ITEMS.filter(it=>!hidden.has(it.id))
+    .map((it,i)=>({it,i,...rankOf(it)}))
+    .sort((a,b)=>a.b-b.b||a.p-b.p||a.i-b.i)
+    .map(o=>o.it);
+  byId=Object.fromEntries(DATA.map(it=>[it.id,it]));
+}
+
+/* ── 홈 맨 위 시즌 배너: 이번에 올린 엽서·카드를 바로 보여 준다 ── */
 function renderSeason(){
   const rail=document.getElementById('seasonRail');
   if(!rail)return;
   const cards=DATA.filter(it=>it.mainCategory==='카드·편지지');
+  const rectPosts=cards.filter(it=>it.format==='직사각 엽서');
+  const cutPosts=cards.filter(it=>it.format==='컷엽서');
+  const sets=cards.filter(it=>it.format==='카드 세트');
+  const flips=cards.filter(it=>it.format==='플립카드');
   const postcards=cards.filter(it=>it.postcard);
-  const sets=cards.filter(it=>it.type==='series'&&!it.postcard);
-  const flips=cards.filter(it=>!it.postcard&&it.type==='single');
-  /* 대표 이미지·레일은 카드 세트 → 엽서 → 플립카드 순으로 번갈아, 각 형식의 '가장 최근에 올린 것'부터 (DATA 는 이미 최신순) */
-  const lanes=[sets,postcards,flips].filter(l=>l.length);
+  /* 레일은 직사각 엽서 → 컷엽서 → 카드 세트 → 플립카드 순으로 번갈아 최대 10종 (뒤로 민 항목 제외) */
+  const demoted=new Set(LAYOUT.demotedIds||[]);
+  const lanes=[rectPosts,cutPosts,sets,flips].map(l=>l.filter(it=>!demoted.has(it.id))).filter(l=>l.length);
   const newest=[];
   for(let i=0;newest.length<10&&lanes.some(l=>i<l.length);i++)
     lanes.forEach(l=>{if(i<l.length&&newest.length<10)newest.push(l[i])});
-  if(!newest.length){
+  if(!newest.length&&!(LAYOUT.heroPins||[]).some(id=>byId[id])){
     const art=document.getElementById('seasonArt');
     if(art)art.style.display='none';
     return;
   }
-  /* 화보: 카드 세트·엽서·플립카드 각 1장(최신)을 살짝 기울여 — 한눈에 '무슨 종류가 있는지' 보이게 */
-  lanes.slice(0,3).forEach((l,n)=>{
-    const it=l[0],box=document.getElementById('seasonShot'+n);
-    if(!box)return;
+  const art=document.getElementById('seasonArt');
+  if(art)art.style.display='';
+  /* 화보 3장: 관리자 모드에서 지정한 heroPins 우선, 빈 칸은 기본(직사각 엽서·카드 세트·플립카드 각 1장) */
+  const defaultHero=[rectPosts[0]||cutPosts[0],sets[0],flips[0]].filter(Boolean);
+  const hPins=Array.isArray(LAYOUT.heroPins)?LAYOUT.heroPins:[];
+  [0,1,2].forEach(n=>{
+    const it=byId[hPins[n]]||defaultHero[n]||newest[n];
+    const box=document.getElementById('seasonShot'+n);
+    if(!box||!it)return;
+    box.dataset.heroSlot=String(n);
+    box.dataset.itemId=it.id;
     const wide=!it.postcard;
     box.classList.toggle('wide',wide);
     box.innerHTML=wide?pvHTML(it.thumb,420,298,'',it.title):pvHTML(it.thumb,300,450,'',it.title);
   });
-  hydratePv(document.getElementById('seasonArt'));
+  hydratePv(art);
 
   const cnt=document.getElementById('seasonCount');
   if(cnt){
@@ -1876,21 +1904,39 @@ function renderSeason(){
   const rc=document.getElementById('seasonRailCount');
   /* 레일에는 10종만 보이므로 개수도 레일에 실제로 보이는 수를 적는다 */
   if(rc)rc.textContent=newest.length+'종';
+  if(typeof window.__CU_ADMIN_RENDER==='function')window.__CU_ADMIN_RENDER();
+}
+
+async function fetchLayout(){
+  for(const url of ['/api/layout','/layout.json']){
+    try{
+      const r=await fetch(url,{cache:'no-store'});
+      if(r.ok){
+        const j=await r.json();
+        if(j&&typeof j==='object'&&!j.empty)return j;
+      }
+    }catch(e){}
+  }
+  return {};
 }
 
 async function loadCatalog(){
   try{
-    const res=await fetch('/data.json',{cache:'no-store'});
+    const [res,lay]=await Promise.all([fetch('/data.json',{cache:'no-store'}),fetchLayout()]);
     const payload=await res.json();
     if(payload&&payload.site)SITE_URL=String(payload.site).replace(/\/$/,'');
-    DATA=prepareData(payload.items);
-  }catch(e){DATA=[]}
-  byId=Object.fromEntries(DATA.map(it=>[it.id,it]));
+    RAW_ITEMS=prepareData(payload.items);
+    LAYOUT={heroPins:[],pins:{},demotedIds:[],hiddenIds:[],...lay};
+  }catch(e){RAW_ITEMS=[];DATA=[]}
+  applyLayout();
   const h=decodeURIComponent(location.hash.slice(1));
   if(h&&byId[h]){TAB=byId[h].mainCategory;SUB='전체';AUD='전체';FMT='전체'}
   renderSeason();
   renderCatalog();
   if(h&&byId[h]) openModal(h);
+  if(h==='admin'||new URLSearchParams(location.search).has('admin')||localStorage.getItem('cu_admin_pin')){
+    loadAdminScript(h==='admin'||new URLSearchParams(location.search).has('admin'));
+  }
 }
 
 function diffDots(n){let s='';for(let i=0;i<3;i++)s+='<div class="diff-dot'+(i<n?' on':'')+'"></div>';return s}
@@ -1960,6 +2006,13 @@ function setFmt(f){
   const g=document.getElementById('gallery');
   if(g&&g.getBoundingClientRect().top<0)window.scrollTo({top:Math.max(0,g.offsetTop-110),behavior:'smooth'});
 }
+function openFmt(f){
+  TAB='카드·편지지';SUB='전체';AUD='전체';FMT=f;
+  renderCatalog();
+  const g=document.getElementById('gallery');
+  if(g)window.scrollTo({top:Math.max(0,g.offsetTop-110),behavior:'smooth'});
+  return false;
+}
 function setAud(a){AUD=a;renderCatalog()}
 function selectMain(main){
   TAB=(main==='전체'||MAINS.indexOf(main)>=0)?main:'색칠도안';
@@ -1972,12 +2025,12 @@ function selectMain(main){
 function goHome(){window.scrollTo({top:0,behavior:'smooth'});return false}
 
 function cardHTML(it){
-  const pages=it.mainCategory==='카드·편지지'?(it.postcard?(it.type==='series'?('📄 A4 '+it.pageCount+'장 · 엽서 '+(it.pageCount*2)+'장'):'📄 A4 1장 · 엽서 2장'):(it.type==='series'?('📄 '+it.pageCount+'장 세트'):'📄 A4 1장')):(it.type==='series'?('📄 '+it.pageCount+'장 세트'):'📄 1장');
+  const pages=it.mainCategory==='카드·편지지'?(it.boarding?('📄 A4 세로 1장 · 보딩패스 '+(it.pageCount*3)+'장'):it.postcard?(it.type==='series'?('📄 A4 '+it.pageCount+'장 · 엽서 '+(it.pageCount*2)+'장'):'📄 A4 1장 · 엽서 2장'):(it.type==='series'?('📄 '+it.pageCount+'장 세트'):'📄 A4 1장')):(it.type==='series'?('📄 '+it.pageCount+'장 세트'):'📄 1장');
   const kind=it.categoryLabel||it.category||'';
   const card=it.mainCategory==='카드·편지지';
   /* 카드·편지지 세트는 카드 실물 비율(가로), 엽서는 엽서 실물 비율(세로) 캔버스로 보여준다 */
   const thumbPv=card?(it.postcard?pvHTML(it.thumb,300,450,'',it.title):pvHTML(it.thumb,420,298,'',it.title)):pvHTML(it.thumb,300,420,'',it.title);
-  return '<div class="coloring-card'+(card?' is-card':'')+(it.postcard?' is-postcard':'')+'" onclick="openModal(\''+it.id+'\')">'
+  return '<div class="coloring-card'+(card?' is-card':'')+(it.postcard?' is-postcard':'')+'" data-id="'+esc(it.id)+'" onclick="openModal(\''+it.id+'\')">'
     +'<button class="heart-btn" onclick="event.stopPropagation();toggleHeart(this)">🤍</button>'
     +'<div class="card-img coloring-img">'+thumbPv+'<span class="shield"></span></div>'
     +'<div class="card-foot"><div class="card-category">'+esc(kind)+'</div>'
@@ -1998,9 +2051,9 @@ function visibleItems(){
 
 /* ── 홈(전체): 모든 분류를 위에서 아래로 이어서 보여 준다 ──
    위 메뉴를 못 보고 지나치는 분이 많아서, 스크롤만 내려도 색칠도안 → 카드·편지지 → 두뇌놀이 → 스티커판이 차례로 나온다.
-   분류마다 3줄(카드·편지지는 카드 세트 3줄 + 엽서·플립카드 1줄씩)만 보이고, '전체 보기'로 그 분류의 전체 목록으로 들어간다. */
+   색칠도안·두뇌놀이·스티커판은 2줄(PC 8개), 카드·편지지는 형식별(직사각 엽서·컷엽서·카드 세트·플립카드) 구분 라벨 + 1줄(PC 4개)씩 보이고, '전체 보기'로 전체 목록으로 들어간다. */
 const gridCols=()=>innerWidth>1000?4:innerWidth>700?3:innerWidth>420?2:1; /* .card-grid 의 열 수와 같게 */
-const OVERVIEW_FORMATS=['카드 세트','직사각 엽서','플립카드'];
+const OVERVIEW_FORMATS=['직사각 엽서','컷엽서','카드 세트','플립카드'];
 /* 창 폭이 바뀌어 열 수가 달라지면(폰 가로 돌리기 등) 보여 주는 개수도 다시 맞춘다 */
 let colBand=gridCols(),resizeT=null;
 window.addEventListener('resize',()=>{
@@ -2008,22 +2061,23 @@ window.addEventListener('resize',()=>{
   resizeT=setTimeout(()=>{const b=gridCols();if(b!==colBand){colBand=b;if(DATA.length)renderCatalog()}},200);
 });
 function overviewCards(main){
-  const items=DATA.filter(it=>it.mainCategory===main),c=gridCols();
+  const items=DATA.filter(it=>it.mainCategory===main);
   if(main==='카드·편지지'){
-    /* 카드·엽서·플립카드는 그림 비율이 달라 한 줄에 섞으면 높이가 안 맞는다 → 형식별로 줄을 나누고, 모자라면 빈칸으로 채워 줄을 맞춘다.
-       주력인 카드 세트는 3줄, 엽서·플립카드는 1줄씩 */
-    const out=[];
+    /* 형식별 구분 라벨(.fmt-head) + 각 1줄(PC 4개)씩 — 직사각 엽서 → 컷엽서 → 카드 세트 → 플립카드 */
+    const out=[];let shown=0;
     OVERVIEW_FORMATS.forEach(f=>{
-      const k=colsFor(f); /* 이 형식이 한 줄에 놓이는 장수 (작은 폰의 엽서는 2) */
-      const row=items.filter(it=>it.format===f).slice(0,k*(f==='카드 세트'?3:1));
-      if(!row.length)return;
-      row.forEach(it=>out.push(cardHTML(it)));
-      for(let i=(k-row.length%k)%k;i>0;i--)out.push('<div class="grid-fill" aria-hidden="true"></div>');
+      const g=items.filter(it=>it.format===f);
+      if(!g.length)return;
+      const k=colsFor(f);
+      const row=g.slice(0,k);
+      out.push('<div class="fmt-head"><b>'+esc(f)+' <span>'+g.length+'종</span></b><em>'+esc(FORMAT_DESC[f]||'')+'</em>'
+        +(g.length>row.length?'<button type="button" onclick="openFmt(\''+f+'\')">전체 보기 →</button>':'')+'</div>');
+      row.forEach(it=>{out.push(cardHTML(it));shown++});
     });
-    return {html:out,shown:out.filter(h=>h.indexOf('grid-fill')<0).length,total:items.length};
+    return {html:out,shown,total:items.length};
   }
   const k=colsMain(main);
-  const part=items.slice(0,k*3); /* 3줄 (작은 폰은 2칸이라 6장) */
+  const part=items.slice(0,k*2); /* 2줄 (PC 8개 · 태블릿 6개 · 폰 4개) */
   return {html:part.map(cardHTML),shown:part.length,total:items.length};
 }
 function renderOverview(){
@@ -2038,12 +2092,13 @@ function renderOverview(){
       +'<em>'+esc(MAIN_SUB[m]||'')+'</em>'
       +'<button type="button" onclick="selectMain(\''+m+'\')">전체 보기 →</button></div>');
     first=false;
-    o.html.forEach(h=>{parts.push(h);if(h.indexOf('grid-fill')<0&&++n===adAt)parts.push(INFEED_AD_HTML)}); /* 광고는 첫 줄을 다 채운 뒤에 */
+    o.html.forEach(h=>{parts.push(h);if(h.indexOf('coloring-card')>=0&&++n===adAt)parts.push(INFEED_AD_HTML)}); /* 광고는 첫 줄을 다 채운 뒤에 */
     if(o.total>o.shown)parts.push('<div class="fmt-more"><button type="button" onclick="selectMain(\''+m+'\')">'+esc(m)+' '+o.total+'종 모두 보기 <span>→</span></button></div>');
   });
   grid.innerHTML=parts.length?parts.join(''):'<p style="grid-column:1/-1;color:var(--ink-3);padding:28px 4px;line-height:1.8">자료를 준비하고 있어요. 곧 올라옵니다!</p>';
   hydratePv(grid);
   try{(adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}
+  if(typeof window.__CU_ADMIN_RENDER==='function')window.__CU_ADMIN_RENDER();
 }
 
 /* 홈(전체)에서 스크롤해 다음 분류로 넘어가면 위쪽 탭의 '선택' 표시도 따라 바뀐다 —
@@ -2111,6 +2166,7 @@ function renderCatalog(){
       grid.innerHTML=cards.join('');
       hydratePv(grid);
       try{(adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}
+      if(typeof window.__CU_ADMIN_RENDER==='function')window.__CU_ADMIN_RENDER();
     }else{
       grid.innerHTML='<p style="grid-column:1/-1;color:var(--ink-3);padding:28px 4px;line-height:1.8">'
         +(TAB==='색칠도안'
@@ -2230,7 +2286,7 @@ function updateModal(){
   }
   const cardSet=current.mainCategory==='카드·편지지';
   document.getElementById('dlTitle').textContent=cardSet
-    ?(current.pages.length>1?('📄 A4 PDF '+current.pages.length+'장 세트 다운로드'):(current.postcard?'📄 A4 가로 PDF 다운로드 (엽서 2장)':'📄 A4 PDF 1장 다운로드'))
+    ?(current.pages.length>1?('📄 A4 PDF '+current.pages.length+'장 세트 다운로드'):(current.boarding?'📄 A4 세로 PDF 다운로드 (보딩패스 3장)':current.postcard?'📄 A4 가로 PDF 다운로드 (엽서 2장)':'📄 A4 PDF 1장 다운로드'))
     :current.type==='series'?('📄 '+(currentPage+1)+'번 도안 다운로드'):'📄 도안 다운로드';
   const dlBtn=document.getElementById('dlBtn');
   if(dlBtn)dlBtn.textContent=cardSet?(current.pages.length>1?'⬇ PDF '+current.pages.length+'장 받기':'⬇ A4 PDF 받기'):'⬇ 다운로드';
@@ -2616,6 +2672,38 @@ document.addEventListener('keydown',e=>{
     const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
     if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))changePage(dx<0?1:-1);
   },{passive:true});
+})();
+
+/* ── 관리자 즐겨찾기 모드 (일반 방문자는 스크립트를 내려받지 않는다) ── */
+let adminLoaded=false;
+window.__CU_ADMIN_API={
+  getLayout:()=>LAYOUT,
+  setLayout:l=>{LAYOUT={heroPins:[],pins:{},demotedIds:[],hiddenIds:[],...l}},
+  getRawItems:()=>RAW_ITEMS,
+  getItems:()=>DATA,
+  getById:id=>byId[id]||RAW_ITEMS.find(x=>x.id===id)||null,
+  groupOf,
+  toast,
+  refresh:()=>{applyLayout();renderSeason();renderCatalog()}
+};
+function loadAdminScript(promptIfMissing){
+  if(promptIfMissing)window.__CU_ADMIN_PROMPT=true;
+  if(adminLoaded){if(typeof window.__CU_ADMIN_OPEN==='function')window.__CU_ADMIN_OPEN(promptIfMissing);return}
+  adminLoaded=true;
+  const s=document.createElement('script');
+  s.src='/admin.js?v=1';
+  document.body.appendChild(s);
+}
+(function(){
+  const el=document.querySelector('.footer-legal');
+  if(!el)return;
+  let taps=0,t0=0;
+  el.addEventListener('click',()=>{
+    const now=Date.now();
+    if(now-t0>2000)taps=0;
+    t0=now;
+    if(++taps>=5){taps=0;loadAdminScript(true)}
+  });
 })();
 
 if('serviceWorker' in navigator){
