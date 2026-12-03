@@ -24,8 +24,8 @@ const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cards.json'), '
 const raw = DATA.items;
 const ids = raw.map((it) => it.id);
 
-test('카드·편지지 정적 데이터: 131종(4장 세트 68 · 엽서 36[그중 일반+미니 2장 세트 9 · 보딩패스 1] · 1장 뒤집기 18 · 접이식 9), 모두 카드·편지지 대분류', () => {
-  assert.equal(raw.length, 131);
+test('카드·편지지 정적 데이터: 132종(4장 세트 68 · 엽서 37[그중 일반+미니 2장 세트 10 · 보딩패스 1] · 1장 뒤집기 18 · 접이식 9), 모두 카드·편지지 대분류', () => {
+  assert.equal(raw.length, 132);
   const sets = raw.filter((it) => it.type === 'series' && !it.postcard);
   const flips = raw.filter((it) => it.type === 'single' && !it.postcard && !it.fold);
   const folds = raw.filter((it) => it.fold);
@@ -34,8 +34,8 @@ test('카드·편지지 정적 데이터: 131종(4장 세트 68 · 엽서 36[그
   assert.equal(sets.length, 68);
   assert.equal(flips.length, 18);
   assert.equal(folds.length, 9);
-  assert.equal(postcards.length, 36);
-  assert.equal(postSets.length, 9);
+  assert.equal(postcards.length, 37);
+  assert.equal(postSets.length, 10);
   for (const it of raw) {
     const norm = normalizeItem(it);
     assert.equal(norm.mainCategory, MAIN.CARD, it.id);
@@ -153,50 +153,54 @@ test('카드·편지지 정적 데이터: 131종(4장 세트 68 · 엽서 36[그
   }
 });
 
-test('최신순 정렬: 2027-01-20 볼드 라인 3종이 맨 위, 그다음 2027-01-19 볼드 라인 4종 → 화투 민화 엽서 세트 → 2027-01-18 볼드 라인 3종 → 빈티지 수채화 10종(xmas-60~69) 순', () => {
+test('최신순 정렬: 12-03 21:40 송학 엽서 세트가 맨 위, 그다음 2027-01-20 볼드 라인 3종 → 2027-01-19 볼드 라인 4종 → 화투 민화 엽서 세트 → 2027-01-18 볼드 라인 3종 → 빈티지 수채화 10종(xmas-60~69) 순', () => {
   const sorted = sortNewestFirst(raw.map(normalizeItem));
   assert.equal(sorted.length, raw.length);
+  // 0) 12-03 21:40 에 올린 전통 민화(송학) 엽서 세트
+  assert.deepEqual(sorted.slice(0, 1).map((it) => it.id), ['postcard-songhak-01-xmas']);
+  // 아래는 새 세트를 뺀 나머지 순서
+  const rest = sorted.slice(1);
   // 0) 2027-01-20 볼드 라인 3종(플립·접는 카드·엽서) → 2027-01-19 볼드 라인 4종(플립·접는 카드·엽서·보딩패스)
-  assert.deepEqual(sorted.slice(0, 3).map((it) => it.id), [
+  assert.deepEqual(rest.slice(0, 3).map((it) => it.id), [
     'xmas-flip-18-rabbit-wreath', 'xmas-fold-09-village-square', 'postcard-mini-11-letter-kids',
   ]);
-  assert.deepEqual(sorted.slice(3, 7).map((it) => it.id), [
+  assert.deepEqual(rest.slice(3, 7).map((it) => it.id), [
     'xmas-flip-17-mouse-cake', 'xmas-fold-08-star-night',
     'postcard-mini-10-lighthouse', 'postcard-rect-06-boarding-pass',
   ]);
   // 0-1) 12-02 22:30 에 올린 전통 민화(화투) 엽서 세트 → 2027-01-18 볼드 라인 3종
-  assert.deepEqual(sorted.slice(7, 8).map((it) => it.id), ['postcard-hwatu-01-xmas']);
-  assert.deepEqual(sorted.slice(8, 11).map((it) => it.id), [
+  assert.deepEqual(rest.slice(7, 8).map((it) => it.id), ['postcard-hwatu-01-xmas']);
+  assert.deepEqual(rest.slice(8, 11).map((it) => it.id), [
     'xmas-flip-16-puppy-gift', 'postcard-mini-09-cookie-kitchen', 'xmas-fold-07-sledding',
   ]);
-  assert.deepEqual(sorted.slice(11, 16).map((it) => it.id), [
+  assert.deepEqual(rest.slice(11, 16).map((it) => it.id), [
     'xmas-fold-02-star-deer', 'xmas-fold-03-white-ornament',
     'xmas-fold-04-rooftop-santa', 'xmas-fold-05-bookshop', 'xmas-fold-06-windmill',
   ]);
-  assert.deepEqual(sorted.slice(16, 18).map((it) => it.id), [
+  assert.deepEqual(rest.slice(16, 18).map((it) => it.id), [
     'postcard-mini-08-chapel', 'xmas-flip-15-carousel',
   ]);
-  assert.deepEqual(sorted.slice(18, 20).map((it) => it.id), [
+  assert.deepEqual(rest.slice(18, 20).map((it) => it.id), [
     'postcard-mini-07-toyshop', 'postcard-mini-06-postoffice',
   ]);
-  assert.deepEqual(sorted.slice(20, 22).map((it) => it.id), [
+  assert.deepEqual(rest.slice(20, 22).map((it) => it.id), [
     'postcard-mini-05-belltower', 'postcard-mini-04-stargazing',
   ]);
-  assert.deepEqual(sorted.slice(22, 24).map((it) => it.id), [
+  assert.deepEqual(rest.slice(22, 24).map((it) => it.id), [
     'xmas-flip-14-bridge', 'postcard-mini-03-christmas-morning',
   ]);
-  assert.deepEqual(sorted.slice(24, 27).map((it) => it.id), [
+  assert.deepEqual(rest.slice(24, 27).map((it) => it.id), [
     'xmas-flip-13-polar-bear', 'postcard-mini-02-skate-rink', 'postcard-mini-01-tree-market',
   ]);
   // 1) 성탄 이야기 30종(성탄 21~30) — 빈티지 수채화 → 성탄 성경 1부 → 성탄 성경 2부
-  assert.deepEqual(sorted.slice(27, 37).map((it) => it.id), [
+  assert.deepEqual(rest.slice(27, 37).map((it) => it.id), [
     'xmas-69-storybook-doves', 'xmas-68-storybook-forest',
     'xmas-67-storybook-window', 'xmas-66-storybook-caravan',
     'xmas-65-storybook-lullaby', 'xmas-64-storybook-bells',
     'xmas-63-storybook-manger', 'xmas-62-storybook-drummer',
     'xmas-61-storybook-bethlehem', 'xmas-60-storybook-lantern',
   ]);
-  assert.deepEqual(sorted.slice(37, 47).map((it) => it.id), [
+  assert.deepEqual(rest.slice(37, 47).map((it) => it.id), [
     'xmas-59-nativity-light-world', 'xmas-58-nativity-boy-jesus',
     'xmas-57-nativity-nazareth-shop', 'xmas-56-nativity-egypt-rest',
     'xmas-55-nativity-egypt-flight', 'xmas-54-nativity-presentation',
@@ -204,13 +208,13 @@ test('최신순 정렬: 2027-01-20 볼드 라인 3종이 맨 위, 그다음 2027
     'xmas-51-nativity-no-room', 'xmas-50-nativity-visitation',
   ]);
   // 2) main 에서 올린 호두까기 인형 엽서·우유와 쿠키 플립카드·진저브레드 접이식 카드·금빛 오너먼트 엽서·홀리 새 엽서
-  assert.deepEqual(sorted.slice(47, 53).map((it) => it.id), [
+  assert.deepEqual(rest.slice(47, 53).map((it) => it.id), [
     'postcard-classic-07-nutcracker', 'xmas-flip-12-milk-cookies',
     'xmas-fold-01-gingerbread', 'postcard-diecut-06-ornament',
     'postcard-classic-06-holly-birds', 'xmas-flip-11-fox-lantern',
   ]);
   // 3) 성탄 성경 1부
-  assert.deepEqual(sorted.slice(53, 63).map((it) => it.id), [
+  assert.deepEqual(rest.slice(53, 63).map((it) => it.id), [
     'xmas-49-nativity-olive-wreath', 'xmas-48-nativity-silent-night',
     'xmas-47-nativity-wise-men', 'xmas-46-nativity-shepherds',
     'xmas-45-nativity-angel-choir', 'xmas-44-nativity-holy-family',
@@ -218,7 +222,7 @@ test('최신순 정렬: 2027-01-20 볼드 라인 3종이 맨 위, 그다음 2027
     'xmas-41-nativity-bethlehem-journey', 'xmas-40-nativity-annunciation',
   ]);
   // 4) 페이퍼컷 4종 → 네이비 산타 썰매 → 카드 세트 9종
-  assert.deepEqual(sorted.slice(63, 77).map((it) => it.id), [
+  assert.deepEqual(rest.slice(63, 77).map((it) => it.id), [
     'xmas-39-papercut-iceblue-train', 'xmas-38-papercut-burgundy-fireplace',
     'xmas-37-papercut-ivory-candle', 'xmas-36-papercut-snowglobe-gifts',
     'xmas-35-papercut-navy-sleigh',
@@ -228,7 +232,7 @@ test('최신순 정렬: 2027-01-20 볼드 라인 3종이 맨 위, 그다음 2027
     'xmas-34-papercut-kraft-ornament',
   ]);
   // 5) 그다음이 엽서 20종 (10종씩 두 묶음)
-  const post20 = sorted.slice(77, 97);
+  const post20 = rest.slice(77, 97);
   assert.ok(post20.every((it) => it.postcard), '엽서 20종이 카드 세트 다음이 아니다: ' + post20.map((it) => it.id).join(', '));
   assert.equal(post20[0].id, 'postcard-diecut-01-tree');
   assert.equal(post20[9].id, 'postcard-classic-05-stamps');

@@ -7776,5 +7776,61 @@
 
 
     }
+,
+    {
+      "id": "postcard-songhak-01-xmas",
+      "static": true,
+      "type": "series",
+      "cardSet": true,
+      "postcard": true,
+      "mainCategory": "카드·편지지",
+      "category": "크리스마스",
+      "title": "전통 민화 크리스마스 엽서 — 1월 송학, 소나무와 학",
+      "desc": "전통 민화의 먹선과 한지 질감으로 그린 크리스마스 엽서예요. 눈을 머금은 소나무 아래 학 두 마리가 서 있고 하늘에는 금빛 크리스마스 별과 눈송이가 흩날립니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+      "tags": [
+        "크리스마스",
+        "엽서",
+        "전통민화",
+        "민화",
+        "송학",
+        "학",
+        "소나무",
+        "겨울",
+        "세로엽서"
+      ],
+      "pageCount": 2,
+      "cover": "/cards/postcard-songhak-01-xmas/cover.jpg",
+      "thumb": "/cards/postcard-songhak-01-xmas/cover.jpg",
+      "og": "/cards/postcard-songhak-01-xmas/og.jpg",
+      "promo": "/cards/postcard-songhak-01-xmas/p1.jpg",
+      "setPdf": "/cards/postcard-songhak-01-xmas/set.pdf",
+      "downloadName": "postcard-songhak-01-xmas-a4-2p.pdf",
+      "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+      "updated": "2026-12-03T21:40:00",
+      "pages": [
+        {
+          "n": 1,
+          "name": "일반 엽서",
+          "spec": "100×150mm 엽서 2장",
+          "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 같은 그림 두 장이라 한 장은 건네고 한 장은 간직하기 좋습니다. 눈을 머금은 소나무가 화면 왼쪽을 길게 감싸고, 그 아래 눈더미 위에 학 두 마리가 나란히 서 있습니다. 한 마리는 목을 길게 빼 별을 올려다보고, 다른 한 마리는 고개를 돌려 옆을 봅니다. 짙은 남색 밤하늘에는 길게 뻗은 빛줄기를 가진 크리스마스 별이 빛나고 금빛 눈송이가 흩날립니다. 한지 질감 위에 먹선과 전통 원색을 올려 인쇄했을 때 색이 차분하게 살아납니다. 아래에는 MERRY CHRISTMAS와 메리 크리스마스가 작게 놓여 있어 따로 글을 쓰지 않아도 인사가 됩니다. 180g 도톰한 종이에 실제 크기(100%)·여백 없음으로 인쇄하면 색이 가장 정확합니다.",
+          "preview": "/cards/postcard-songhak-01-xmas/p1.jpg",
+          "small": "/cards/postcard-songhak-01-xmas/p1.jpg",
+          "print": "/cards/postcard-songhak-01-xmas/p1-print.jpg",
+          "social": "/cards/postcard-songhak-01-xmas/p1.jpg",
+          "download": "/cards/postcard-songhak-01-xmas/set.pdf"
+        },
+        {
+          "n": 2,
+          "name": "미니 엽서",
+          "spec": "70×105mm 엽서 2장",
+          "story": "같은 송학 그림을 70×105mm 미니 크기로 담았습니다. A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 미니 엽서 2장이 되고, A7 봉투에 쏙 들어가 짧은 안부를 적어 건네기 좋습니다. 작은 크기에도 소나무의 짙은 초록과 눈의 흰색, 학의 붉은 머리와 검은 깃털 끝, 금빛 별의 빛줄기가 또렷하게 살아 있습니다. 작은 카드 여러 장을 나눠 주거나 선물 상자에 끼워 넣을 때 알맞습니다. 180g 도톰한 종이에 실제 크기(100%)·여백 없음으로 인쇄하면 색이 가장 정확합니다.",
+          "preview": "/cards/postcard-songhak-01-xmas/p2.jpg",
+          "small": "/cards/postcard-songhak-01-xmas/p2.jpg",
+          "print": "/cards/postcard-songhak-01-xmas/p2-print.jpg",
+          "social": "/cards/postcard-songhak-01-xmas/p2.jpg",
+          "download": "/cards/postcard-songhak-01-xmas/set.pdf"
+        }
+      ]
+    }
   ]
 }
