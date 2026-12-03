@@ -24,18 +24,18 @@ const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cards.json'), '
 const raw = DATA.items;
 const ids = raw.map((it) => it.id);
 
-test('카드·편지지 정적 데이터: 124종(4장 세트 68 · 엽서 33[그중 일반+미니 2장 세트 7] · 1장 뒤집기 16 · 접이식 7), 모두 카드·편지지 대분류', () => {
-  assert.equal(raw.length, 124);
+test('카드·편지지 정적 데이터: 130종(4장 세트 68 · 엽서 35[그중 일반+미니 2장 세트 8 · 보딩패스 1] · 1장 뒤집기 18 · 접이식 9), 모두 카드·편지지 대분류', () => {
+  assert.equal(raw.length, 130);
   const sets = raw.filter((it) => it.type === 'series' && !it.postcard);
   const flips = raw.filter((it) => it.type === 'single' && !it.postcard && !it.fold);
   const folds = raw.filter((it) => it.fold);
   const postcards = raw.filter((it) => it.postcard);
   const postSets = postcards.filter((it) => it.type === 'series');
   assert.equal(sets.length, 68);
-  assert.equal(flips.length, 16);
-  assert.equal(folds.length, 7);
-  assert.equal(postcards.length, 33);
-  assert.equal(postSets.length, 7);
+  assert.equal(flips.length, 18);
+  assert.equal(folds.length, 9);
+  assert.equal(postcards.length, 35);
+  assert.equal(postSets.length, 8);
   for (const it of raw) {
     const norm = normalizeItem(it);
     assert.equal(norm.mainCategory, MAIN.CARD, it.id);
@@ -75,7 +75,7 @@ test('카드·편지지 정적 데이터: 124종(4장 세트 68 · 엽서 33[그
     assert.match(it.title, /카드/);
     assert.match(it.pages[0].spec, /카드/);
   }
-  for (const it of postcards.filter((x) => x.type !== 'series')) {
+  for (const it of postcards.filter((x) => x.type !== 'series' && !x.boarding)) {
     const norm = normalizeItem(it);
     assert.equal(it.id.startsWith('postcard-'), true, `${it.id}: 엽서 id 는 postcard-*`);
     assert.equal(norm.type, 'single');
@@ -85,6 +85,16 @@ test('카드·편지지 정적 데이터: 124종(4장 세트 68 · 엽서 33[그
     assert.match(it.sizes, /엽서 2장/);
     assert.match(it.title, /엽서/);
     assert.match(it.pages[0].spec, /엽서/);
+  }
+  // 북극행 보딩패스 — A4 세로 1장에 티켓 3장
+  for (const it of raw.filter((x) => x.boarding)) {
+    const norm = normalizeItem(it);
+    assert.equal(norm.type, 'single', it.id);
+    assert.equal(norm.pageCount, 1, it.id);
+    assert.match(it.sizes, /A4 세로 1장/);
+    assert.match(it.sizes, /보딩패스 카드 3장/);
+    assert.match(it.title, /보딩패스/);
+    assert.match(it.pages[0].spec, /보딩패스/);
   }
   // 일반(100×150mm) + 미니(70×105mm) 2페이지 엽서 세트
   for (const it of postSets) {
@@ -143,42 +153,48 @@ test('카드·편지지 정적 데이터: 124종(4장 세트 68 · 엽서 33[그
   }
 });
 
-test('최신순 정렬: 새 화투 엽서 세트가 맨 위, 그다음 12-02 볼드 라인 3종,  그다음 2027-01-18 접는 카드·엽서 → 2027-01-17 플립·엽서 → 일반+미니로 갱신한 엽서 2종 → 빈티지 수채화 10종(xmas-60~69) 순', () => {
+test('최신순 정렬: 2027-01-20 볼드 라인 3종이 맨 위, 그다음 2027-01-19 볼드 라인 4종 → 2027-01-18 볼드 라인 3종 → 빈티지 수채화 10종(xmas-60~69) 순', () => {
   const sorted = sortNewestFirst(raw.map(normalizeItem));
   assert.equal(sorted.length, raw.length);
-  assert.equal(sorted[0].id, 'postcard-hwatu-01-xmas', '새 엽서 세트가 맨 위가 아니다');
-  // 0) 볼드 라인 3종(플립·엽서·접는 카드) → 2027-01-18 접는 카드·엽서 → 2027-01-17 플립카드·엽서 → 일반+미니 2페이지로 갱신한 엽서 2종
-  assert.deepEqual(sorted.slice(1, 4).map((it) => it.id), [
+  // 0) 2027-01-20 볼드 라인 3종(플립·접는 카드·엽서) → 2027-01-19 볼드 라인 4종(플립·접는 카드·엽서·보딩패스) → 2027-01-18 볼드 라인 3종
+  assert.deepEqual(sorted.slice(0, 3).map((it) => it.id), [
+    'xmas-flip-18-rabbit-wreath', 'xmas-fold-09-village-square', 'postcard-mini-11-letter-kids',
+  ]);
+  assert.deepEqual(sorted.slice(3, 7).map((it) => it.id), [
+    'xmas-flip-17-mouse-cake', 'xmas-fold-08-star-night',
+    'postcard-mini-10-lighthouse', 'postcard-rect-06-boarding-pass',
+  ]);
+  assert.deepEqual(sorted.slice(7, 10).map((it) => it.id), [
     'xmas-flip-16-puppy-gift', 'postcard-mini-09-cookie-kitchen', 'xmas-fold-07-sledding',
   ]);
-  assert.deepEqual(sorted.slice(4, 9).map((it) => it.id), [
+  assert.deepEqual(sorted.slice(10, 15).map((it) => it.id), [
     'xmas-fold-02-star-deer', 'xmas-fold-03-white-ornament',
     'xmas-fold-04-rooftop-santa', 'xmas-fold-05-bookshop', 'xmas-fold-06-windmill',
   ]);
-  assert.deepEqual(sorted.slice(9, 11).map((it) => it.id), [
+  assert.deepEqual(sorted.slice(15, 17).map((it) => it.id), [
     'postcard-mini-08-chapel', 'xmas-flip-15-carousel',
   ]);
-  assert.deepEqual(sorted.slice(11, 13).map((it) => it.id), [
+  assert.deepEqual(sorted.slice(17, 19).map((it) => it.id), [
     'postcard-mini-07-toyshop', 'postcard-mini-06-postoffice',
   ]);
-  assert.deepEqual(sorted.slice(13, 15).map((it) => it.id), [
+  assert.deepEqual(sorted.slice(19, 21).map((it) => it.id), [
     'postcard-mini-05-belltower', 'postcard-mini-04-stargazing',
   ]);
-  assert.deepEqual(sorted.slice(15, 17).map((it) => it.id), [
+  assert.deepEqual(sorted.slice(21, 23).map((it) => it.id), [
     'xmas-flip-14-bridge', 'postcard-mini-03-christmas-morning',
   ]);
-  assert.deepEqual(sorted.slice(17, 20).map((it) => it.id), [
+  assert.deepEqual(sorted.slice(23, 26).map((it) => it.id), [
     'xmas-flip-13-polar-bear', 'postcard-mini-02-skate-rink', 'postcard-mini-01-tree-market',
   ]);
   // 1) 성탄 이야기 30종(성탄 21~30) — 빈티지 수채화 → 성탄 성경 1부 → 성탄 성경 2부
-  assert.deepEqual(sorted.slice(20, 30).map((it) => it.id), [
+  assert.deepEqual(sorted.slice(26, 36).map((it) => it.id), [
     'xmas-69-storybook-doves', 'xmas-68-storybook-forest',
     'xmas-67-storybook-window', 'xmas-66-storybook-caravan',
     'xmas-65-storybook-lullaby', 'xmas-64-storybook-bells',
     'xmas-63-storybook-manger', 'xmas-62-storybook-drummer',
     'xmas-61-storybook-bethlehem', 'xmas-60-storybook-lantern',
   ]);
-  assert.deepEqual(sorted.slice(30, 40).map((it) => it.id), [
+  assert.deepEqual(sorted.slice(36, 46).map((it) => it.id), [
     'xmas-59-nativity-light-world', 'xmas-58-nativity-boy-jesus',
     'xmas-57-nativity-nazareth-shop', 'xmas-56-nativity-egypt-rest',
     'xmas-55-nativity-egypt-flight', 'xmas-54-nativity-presentation',
@@ -186,13 +202,13 @@ test('최신순 정렬: 새 화투 엽서 세트가 맨 위, 그다음 12-02 볼
     'xmas-51-nativity-no-room', 'xmas-50-nativity-visitation',
   ]);
   // 2) main 에서 올린 호두까기 인형 엽서·우유와 쿠키 플립카드·진저브레드 접이식 카드·금빛 오너먼트 엽서·홀리 새 엽서
-  assert.deepEqual(sorted.slice(40, 46).map((it) => it.id), [
+  assert.deepEqual(sorted.slice(46, 52).map((it) => it.id), [
     'postcard-classic-07-nutcracker', 'xmas-flip-12-milk-cookies',
     'xmas-fold-01-gingerbread', 'postcard-diecut-06-ornament',
     'postcard-classic-06-holly-birds', 'xmas-flip-11-fox-lantern',
   ]);
   // 3) 성탄 성경 1부
-  assert.deepEqual(sorted.slice(46, 56).map((it) => it.id), [
+  assert.deepEqual(sorted.slice(52, 62).map((it) => it.id), [
     'xmas-49-nativity-olive-wreath', 'xmas-48-nativity-silent-night',
     'xmas-47-nativity-wise-men', 'xmas-46-nativity-shepherds',
     'xmas-45-nativity-angel-choir', 'xmas-44-nativity-holy-family',
@@ -200,7 +216,7 @@ test('최신순 정렬: 새 화투 엽서 세트가 맨 위, 그다음 12-02 볼
     'xmas-41-nativity-bethlehem-journey', 'xmas-40-nativity-annunciation',
   ]);
   // 4) 페이퍼컷 4종 → 네이비 산타 썰매 → 카드 세트 9종
-  assert.deepEqual(sorted.slice(56, 70).map((it) => it.id), [
+  assert.deepEqual(sorted.slice(62, 76).map((it) => it.id), [
     'xmas-39-papercut-iceblue-train', 'xmas-38-papercut-burgundy-fireplace',
     'xmas-37-papercut-ivory-candle', 'xmas-36-papercut-snowglobe-gifts',
     'xmas-35-papercut-navy-sleigh',
@@ -210,7 +226,7 @@ test('최신순 정렬: 새 화투 엽서 세트가 맨 위, 그다음 12-02 볼
     'xmas-34-papercut-kraft-ornament',
   ]);
   // 5) 그다음이 엽서 20종 (10종씩 두 묶음)
-  const post20 = sorted.slice(70, 90);
+  const post20 = sorted.slice(76, 96);
   assert.ok(post20.every((it) => it.postcard), '엽서 20종이 카드 세트 다음이 아니다: ' + post20.map((it) => it.id).join(', '));
   assert.equal(post20[0].id, 'postcard-diecut-01-tree');
   assert.equal(post20[9].id, 'postcard-classic-05-stamps');
