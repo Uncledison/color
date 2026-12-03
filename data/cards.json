@@ -7717,7 +7717,6 @@
           "download": "/cards/postcard-mini-11-letter-kids/set.pdf"
         }
       ]
-
     },
     {
       "id": "postcard-hwatu-01-xmas",
@@ -7773,10 +7772,7 @@
           "download": "/cards/postcard-hwatu-01-xmas/set.pdf"
         }
       ]
-
-
-    }
-,
+    },
     {
       "id": "postcard-songhak-01-xmas",
       "static": true,
@@ -7829,6 +7825,140 @@
           "print": "/cards/postcard-songhak-01-xmas/p2-print.jpg",
           "social": "/cards/postcard-songhak-01-xmas/p2.jpg",
           "download": "/cards/postcard-songhak-01-xmas/set.pdf"
+        }
+      ]
+    },
+    {
+      "id": "postcard-mini-12-hanok-village",
+      "static": true,
+      "type": "series",
+      "cardSet": true,
+      "postcard": true,
+      "mainCategory": "카드·편지지",
+      "category": "크리스마스",
+      "title": "볼드 라인 눈 내리는 시골 기와집 엽서",
+      "desc": "눈을 머금은 기와지붕 마을과 감나무, 화환을 건 대문, 눈사람을 굵은 선과 차분한 파스텔 색으로 담은 엽서예요. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+      "tags": [
+        "크리스마스",
+        "엽서",
+        "마을",
+        "기와집",
+        "눈",
+        "겨울",
+        "볼드라인"
+      ],
+      "pageCount": 2,
+      "cover": "/cards/postcard-mini-12-hanok-village/cover.jpg",
+      "thumb": "/cards/postcard-mini-12-hanok-village/cover.jpg",
+      "og": "/cards/postcard-mini-12-hanok-village/og.jpg",
+      "promo": "/cards/postcard-mini-12-hanok-village/p1.jpg",
+      "setPdf": "/cards/postcard-mini-12-hanok-village/set.pdf",
+      "downloadName": "postcard-mini-12-hanok-village-a4-2p.pdf",
+      "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+      "updated": "2026-12-03T23:54:00",
+      "pages": [
+        {
+          "n": 1,
+          "name": "일반 엽서",
+          "spec": "100×150mm 엽서 2장",
+          "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 크리스마스 이브 저녁, 눈을 머금은 시골 마을의 풍경을 한 장에 담았습니다. 기와지붕마다 눈이 두툼하게 앉고, 담장 위로 낮게 걸린 해가 분홍빛으로 번지다가 남색 밤하늘로 이어집니다. 마당의 감나무에는 눈을 인 감이 몇 알 매달려 있고, 가지마다 눈송이가 소복합니다. 대문에는 홀리 화환과 빨간 리본이 걸렸고, 그 옆에는 목도리를 두른 눈사람과 빗자루가 서 있습니다. 담장 아래로는 장독대가 눈을 쓰고 나란히 놓여 있고, 뒤쪽 골목으로는 가로등 불빛이 눈길을 따라 이어집니다. 작은 전나무에는 전구와 종이별이 달려 마을의 크리스마스를 알립니다. 여백을 넉넉히 두어 잘라도 그림이 상하지 않습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+          "preview": "/cards/postcard-mini-12-hanok-village/p1.jpg",
+          "small": "/cards/postcard-mini-12-hanok-village/p1.jpg",
+          "print": "/cards/postcard-mini-12-hanok-village/p1-print.jpg",
+          "social": "/cards/postcard-mini-12-hanok-village/p1.jpg",
+          "download": "/cards/postcard-mini-12-hanok-village/set.pdf"
+        },
+        {
+          "n": 2,
+          "name": "미니 엽서",
+          "spec": "70×105mm 엽서 2장",
+          "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. 같은 눈 내리는 기와집 마을 풍경을 작은 크기에 그대로 담았습니다. 기와지붕의 눈, 감나무, 화환을 건 대문, 눈사람과 장독대가 한눈에 들어옵니다. 작은 크기라 짧은 안부를 적어 건네기 좋고 A7 봉투에 쏙 들어갑니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+          "preview": "/cards/postcard-mini-12-hanok-village/p2.jpg",
+          "small": "/cards/postcard-mini-12-hanok-village/p2.jpg",
+          "print": "/cards/postcard-mini-12-hanok-village/p2-print.jpg",
+          "social": "/cards/postcard-mini-12-hanok-village/p2.jpg",
+          "download": "/cards/postcard-mini-12-hanok-village/set.pdf"
+        }
+      ]
+    },
+    {
+      "id": "xmas-fold-10-family-star",
+      "static": true,
+      "type": "single",
+      "cardSet": true,
+      "fold": true,
+      "mainCategory": "카드·편지지",
+      "category": "크리스마스",
+      "title": "볼드 라인 트리 꼭대기 별을 다는 가족 접는 카드",
+      "desc": "아빠 어깨에 올라간 딸이 트리 꼭대기에 별을 달고 엄마가 곁에서 웃는 크리스마스 이브 거실을 굵은 선과 파스텔 색으로 담은 접는 카드예요. A4 가로 한 장을 반 접어 134×190mm 카드로 씁니다.",
+      "tags": [
+        "크리스마스",
+        "접는카드",
+        "가족",
+        "트리",
+        "겨울",
+        "볼드라인"
+      ],
+      "pageCount": 1,
+      "cover": "/cards/xmas-fold-10-family-star/cover.jpg",
+      "thumb": "/cards/xmas-fold-10-family-star/cover.jpg",
+      "og": "/cards/xmas-fold-10-family-star/og.jpg",
+      "promo": "/cards/xmas-fold-10-family-star/p1.jpg",
+      "setPdf": "/cards/xmas-fold-10-family-star/set.pdf",
+      "downloadName": "xmas-fold-10-family-star-a4-1p.pdf",
+      "sizes": "A4 가로 1장 · 반 접어 134×190mm 카드",
+      "updated": "2026-12-03T23:53:00",
+      "pages": [
+        {
+          "n": 1,
+          "name": "접는 카드",
+          "spec": "A4 가로 1장 · 반 접어 134×190mm 카드",
+          "story": "A4 가로 한 장을 가운데 세로 점선을 따라 반 접으면 134×190mm 카드 한 장이 됩니다. 오른쪽 면이 앞표지, 왼쪽 면이 뒷면이라 반 접었을 때 앞표지가 겉으로 나오고, 안쪽 흰 면에는 손으로 인사말을 적을 수 있어요. 앞표지에는 크리스마스 이브 거실이 담겨 있습니다. 아빠가 어깨에 태운 딸이 트리 꼭대기에 별을 달고 있고, 엄마가 옆에서 방울을 든 채 웃고 있습니다. 트리에는 방울과 종이 가랜드, 작은 전구가 걸렸고 아래에는 선물 상자가 놓여 있습니다. 벽난로에는 양말 세 개가 나란히 걸렸고, 곁의 낮은 탁자에는 코코아 두 잔과 쿠키 접시가 있습니다. 창밖으로는 눈 내리는 지붕과 밤하늘이 보이고, 바닥에는 줄무늬 러그와 몸을 말고 잔 고양이가 있습니다. 앞표지 아래 띠에는 MERRY CHRISTMAS와 짧은 인사가 놓입니다. 뒷면은 달과 눈송이, 별, 눈 언덕과 전나무로 여백을 살렸고 가운데에 인사말과 다섯 줄의 메모 줄이 있습니다. 왼쪽(뒷면)은 반 접었을 때 바르게 서도록 미리 180° 돌려 인쇄했습니다. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 접었을 때 모양이 잘 섭니다.",
+          "preview": "/cards/xmas-fold-10-family-star/p1.jpg",
+          "small": "/cards/xmas-fold-10-family-star/p1.jpg",
+          "print": "/cards/xmas-fold-10-family-star/p1-print.jpg",
+          "social": "/cards/xmas-fold-10-family-star/p1.jpg",
+          "download": "/cards/xmas-fold-10-family-star/set.pdf"
+        }
+      ]
+    },
+    {
+      "id": "xmas-flip-19-baby-owl",
+      "static": true,
+      "type": "single",
+      "cardSet": true,
+      "mainCategory": "카드·편지지",
+      "category": "크리스마스",
+      "title": "볼드 라인 눈 내리는 숲 아기 부엉이 플립카드",
+      "desc": "눈 내리는 밤 숲, 소나무 가지에 앉은 아기 부엉이를 굵은 선과 차분한 파스텔 색으로 담은 플립카드예요. 앞면은 크리스마스 인사, 뒤로 넘기면 새해 인사 카드가 됩니다.",
+      "tags": [
+        "크리스마스",
+        "부엉이",
+        "숲",
+        "플립카드",
+        "카드",
+        "볼드라인"
+      ],
+      "pageCount": 1,
+      "cover": "/cards/xmas-flip-19-baby-owl/card.jpg",
+      "thumb": "/cards/xmas-flip-19-baby-owl/card.jpg",
+      "og": "/cards/xmas-flip-19-baby-owl/og.jpg",
+      "promo": "/cards/xmas-flip-19-baby-owl/p1.jpg",
+      "setPdf": "/cards/xmas-flip-19-baby-owl/set.pdf",
+      "downloadName": "xmas-flip-19-baby-owl-a4-1p.pdf",
+      "sizes": "A4 1장 · 완성 지름 116mm",
+      "updated": "2026-12-03T23:52:00",
+      "pages": [
+        {
+          "n": 1,
+          "name": "플립카드",
+          "spec": "A4 1장 · 완성 지름 116mm",
+          "story": "실선을 따라 오린 뒤 띠 가운데 붉은 점선을 뒤로 접어 위쪽 원을 아래 원 뒤로 넘기면 앞면이 MERRY CHRISTMAS · 뒷면이 HAPPY NEW YEAR 2027 카드가 됩니다. 앞면에는 눈 내리는 밤 숲의 소나무 가지에 앉은 아기 부엉이가 있습니다. 작은 산타 모자를 비스듬히 쓰고, 동그란 눈에 작은 부리를 가졌으며, 날개를 몸에 붙이고 두 발로 가지를 꼭 잡고 있습니다. 가지에는 눈이 소복하게 앉았고 홀리 잎과 빨간 열매가 곁들여 있으며, 한쪽에는 빨간 리본을 묶은 작은 선물 상자가 매달려 있습니다. 뒤로는 커다란 보름달과 별, 눈송이가 있는 남색 밤하늘이 펼쳐집니다. 뒷면에는 크림색 바탕에 새해 인사와 2027이 놓여 있습니다. 위쪽 원은 접은 뒤 바르게 보이도록 미리 180° 돌려 인쇄했습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 접었을 때 모양이 잘 섭니다.",
+          "preview": "/cards/xmas-flip-19-baby-owl/p1.jpg",
+          "small": "/cards/xmas-flip-19-baby-owl/p1.jpg",
+          "print": "/cards/xmas-flip-19-baby-owl/p1-print.jpg",
+          "social": "/cards/xmas-flip-19-baby-owl/p1.jpg",
+          "download": "/cards/xmas-flip-19-baby-owl/set.pdf"
         }
       ]
     }

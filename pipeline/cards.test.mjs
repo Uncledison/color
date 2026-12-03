@@ -24,18 +24,18 @@ const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cards.json'), '
 const raw = DATA.items;
 const ids = raw.map((it) => it.id);
 
-test('카드·편지지 정적 데이터: 132종(4장 세트 68 · 엽서 37[그중 일반+미니 2장 세트 10 · 보딩패스 1] · 1장 뒤집기 18 · 접이식 9), 모두 카드·편지지 대분류', () => {
-  assert.equal(raw.length, 132);
+test('카드·편지지 정적 데이터: 135종(4장 세트 68 · 엽서 38[그중 일반+미니 2장 세트 11 · 보딩패스 1] · 1장 뒤집기 19 · 접이식 10), 모두 카드·편지지 대분류', () => {
+  assert.equal(raw.length, 135);
   const sets = raw.filter((it) => it.type === 'series' && !it.postcard);
   const flips = raw.filter((it) => it.type === 'single' && !it.postcard && !it.fold);
   const folds = raw.filter((it) => it.fold);
   const postcards = raw.filter((it) => it.postcard);
   const postSets = postcards.filter((it) => it.type === 'series');
   assert.equal(sets.length, 68);
-  assert.equal(flips.length, 18);
-  assert.equal(folds.length, 9);
-  assert.equal(postcards.length, 37);
-  assert.equal(postSets.length, 10);
+  assert.equal(flips.length, 19);
+  assert.equal(folds.length, 10);
+  assert.equal(postcards.length, 38);
+  assert.equal(postSets.length, 11);
   for (const it of raw) {
     const norm = normalizeItem(it);
     assert.equal(norm.mainCategory, MAIN.CARD, it.id);
@@ -153,13 +153,17 @@ test('카드·편지지 정적 데이터: 132종(4장 세트 68 · 엽서 37[그
   }
 });
 
-test('최신순 정렬: 12-03 21:40 송학 엽서 세트가 맨 위, 그다음 2027-01-20 볼드 라인 3종 → 2027-01-19 볼드 라인 4종 → 화투 민화 엽서 세트 → 2027-01-18 볼드 라인 3종 → 빈티지 수채화 10종(xmas-60~69) 순', () => {
+test('최신순 정렬: 2027-01-21 볼드 라인 3종이 맨 위, 그다음 12-03 21:40 송학 엽서 세트, 그다음 2027-01-20 볼드 라인 3종 → 2027-01-19 볼드 라인 4종 → 화투 민화 엽서 세트 → 2027-01-18 볼드 라인 3종 → 빈티지 수채화 10종(xmas-60~69) 순', () => {
   const sorted = sortNewestFirst(raw.map(normalizeItem));
   assert.equal(sorted.length, raw.length);
-  // 0) 12-03 21:40 에 올린 전통 민화(송학) 엽서 세트
-  assert.deepEqual(sorted.slice(0, 1).map((it) => it.id), ['postcard-songhak-01-xmas']);
+  // 0) 2027-01-21 볼드 라인 3종(엽서·접는 카드·플립카드)
+  assert.deepEqual(sorted.slice(0, 3).map((it) => it.id), [
+    'postcard-mini-12-hanok-village', 'xmas-fold-10-family-star', 'xmas-flip-19-baby-owl',
+  ]);
+  // 0-1) 12-03 21:40 에 올린 전통 민화(송학) 엽서 세트
+  assert.deepEqual(sorted.slice(3, 4).map((it) => it.id), ['postcard-songhak-01-xmas']);
   // 아래는 새 세트를 뺀 나머지 순서
-  const rest = sorted.slice(1);
+  const rest = sorted.slice(4);
   // 0) 2027-01-20 볼드 라인 3종(플립·접는 카드·엽서) → 2027-01-19 볼드 라인 4종(플립·접는 카드·엽서·보딩패스)
   assert.deepEqual(rest.slice(0, 3).map((it) => it.id), [
     'xmas-flip-18-rabbit-wreath', 'xmas-fold-09-village-square', 'postcard-mini-11-letter-kids',
