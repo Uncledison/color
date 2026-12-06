@@ -6,7 +6,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { download, printable, socialShare, WATERMARK_TEXT } from './cloudinary.mjs';
+import { download, printable, socialShare, thumb, WATERMARK_TEXT } from './cloudinary.mjs';
 
 const CLOUD = 'dhfobwnfc';
 const PID = 'uncledison/coloring/maze-circular-snowman/maze-circular-snowman';
@@ -58,4 +58,23 @@ test('워터마크 없는 다운로드도 강제 다운로드(fl_attachment)와 
   const url = download(PID, { cloud: CLOUD, watermark: false });
   assert.ok(url.includes('fl_attachment'), url);
   assert.ok(url.includes('f_png'), url);
+});
+
+// ── A4 가로 시트(색칠 엽서 2장) ──
+test('가로 시트 썸네일은 시트를 반씩 자르지 않고 왼쪽 엽서 한 장만 잘라 5:7 카드에 채운다', () => {
+  const land = thumb(PID, { cloud: CLOUD, landscape: true });
+  assert.ok(land.includes('c_crop,x_573,y_354,w_1181,h_1772'), land);
+  assert.ok(land.includes('w_500,h_700,c_fill'), land);
+  assert.ok(land.endsWith(`/${PID}`), land);
+  // 세로 도안은 기존 그대로(상단 기준 5:7)
+  const portrait = thumb(PID, { cloud: CLOUD });
+  assert.ok(portrait.includes('w_500,h_700,c_fill,g_north'), portrait);
+  assert.ok(!portrait.includes('c_crop'), portrait);
+});
+
+test('가로 시트 인쇄본은 A4 가로 150dpi(폭 1754)로 뽑는다', () => {
+  const p = printable(PID, { cloud: CLOUD, width: 1754 });
+  assert.ok(p.includes('w_1754,c_limit'), p);
+  // 기본값(세로 도안)은 그대로 1240
+  assert.ok(printable(PID, { cloud: CLOUD }).includes('w_1240,c_limit'));
 });

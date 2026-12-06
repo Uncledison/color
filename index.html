@@ -2025,7 +2025,7 @@ function selectMain(main){
 function goHome(){window.scrollTo({top:0,behavior:'smooth'});return false}
 
 function cardHTML(it){
-  const pages=it.mainCategory==='카드·편지지'?(it.boarding?('📄 A4 세로 1장 · 보딩패스 '+(it.pageCount*3)+'장'):it.postcard?(it.type==='series'?('📄 A4 '+it.pageCount+'장 · 엽서 '+(it.pageCount*2)+'장'):'📄 A4 1장 · 엽서 2장'):(it.type==='series'?('📄 '+it.pageCount+'장 세트'):'📄 A4 1장')):(it.type==='series'?('📄 '+it.pageCount+'장 세트'):'📄 1장');
+  const pages=it.mainCategory==='카드·편지지'?(it.boarding?('📄 A4 세로 1장 · 보딩패스 '+(it.pageCount*3)+'장'):it.postcard?(it.type==='series'?('📄 A4 '+it.pageCount+'장 · 엽서 '+(it.pageCount*2)+'장'):'📄 A4 1장 · 엽서 2장'):(it.type==='series'?('📄 '+it.pageCount+'장 세트'):'📄 A4 1장')):(it.landscape?'📄 A4 1장 · 엽서 2장':(it.type==='series'?('📄 '+it.pageCount+'장 세트'):'📄 1장'));
   const kind=it.categoryLabel||it.category||'';
   const card=it.mainCategory==='카드·편지지';
   /* 카드·편지지 세트는 카드 실물 비율(가로), 엽서는 엽서 실물 비율(세로) 캔버스로 보여준다 */
@@ -2263,9 +2263,10 @@ function updateModal(){
   if(art)art.classList.toggle('is-single',single);
   const panel=document.querySelector('#modal .modal');
   if(panel)panel.classList.toggle('wide',single);
-  // '단일' 워크시트는 A4 한 장 비율 그대로 크게 보여준다 (엽서는 A4 가로)
+  // '단일' 워크시트는 A4 한 장 비율 그대로 크게 보여준다 (엽서·색칠 엽서는 A4 가로)
+  const landSheet=!!(current.postcard||current.landscape);
   document.getElementById('modalSvg').innerHTML=single
-    ?'<div class="a4-frame'+(current.postcard?' landscape':'')+'">'+pvHTML(pg.small||pg.preview,620,current.postcard?438:877,'',current.title)+'</div>'
+    ?'<div class="a4-frame'+(landSheet?' landscape':'')+'">'+pvHTML(pg.small||pg.preview,620,landSheet?438:877,'',current.title)+'</div>'
     :current.cardSet
       ?(current.postcard
         /* 엽서 세트의 장은 A4 가로 시트 — 잘라 내지 말고 A4 가로 비율 그대로 보여준다(재단 점선까지 보임) */
@@ -2287,7 +2288,7 @@ function updateModal(){
   const cardSet=current.mainCategory==='카드·편지지';
   document.getElementById('dlTitle').textContent=cardSet
     ?(current.pages.length>1?('📄 A4 PDF '+current.pages.length+'장 세트 다운로드'):(current.boarding?'📄 A4 세로 PDF 다운로드 (보딩패스 3장)':current.postcard?'📄 A4 가로 PDF 다운로드 (엽서 2장)':'📄 A4 PDF 1장 다운로드'))
-    :current.type==='series'?('📄 '+(currentPage+1)+'번 도안 다운로드'):'📄 도안 다운로드';
+    :current.type==='series'?('📄 '+(currentPage+1)+'번 도안 다운로드'):current.landscape?'📄 A4 가로 도안 다운로드 (엽서 2장)':'📄 도안 다운로드';
   const dlBtn=document.getElementById('dlBtn');
   if(dlBtn)dlBtn.textContent=cardSet?(current.pages.length>1?'⬇ PDF '+current.pages.length+'장 받기':'⬇ A4 PDF 받기'):'⬇ 다운로드';
   document.querySelectorAll('.pdot').forEach((d,i)=>{d.className='pdot'+(i<currentPage?' done':i===currentPage?' active':'')+(DL_DONE.has(current.id+'|'+i)?' got':'')});
@@ -2447,8 +2448,8 @@ function zHiRes(){
 /* ── A4 인쇄: 숨은 iframe에 인쇄 전용 문서를 써서 바로 인쇄 대화상자를 띄운다 ── */
 function printSheet(src){
   if(!src)return;
-  /* 엽서는 A4 가로 한 장을 그대로 쓰므로 용지 방향·그림 너비도 가로에 맞춘다 */
-  const land=!!(current&&current.postcard);
+  /* 엽서·색칠 엽서는 A4 가로 한 장을 그대로 쓰므로 용지 방향도 가로에 맞춘다 */
+  const land=!!(current&&(current.postcard||current.landscape));
   let f=document.getElementById('printFrame');
   if(!f){
     f=document.createElement('iframe');f.id='printFrame';f.setAttribute('aria-hidden','true');

@@ -336,3 +336,25 @@ test('Service Worker: 캐시를 쓰지 않아 배포 후 옛 /p/ 페이지가 �
   assert.match(SW, /req\.mode === 'navigate'/);
   assert.match(SW, /cache: 'no-store'/);
 });
+
+test('/p 색칠 엽서(A4 가로 2장): 미리보기·인쇄가 가로이고 100×150mm 엽서 2장으로 안내한다', () => {
+  const it = makeItem({
+    id: 'coloring-storybook-01-cottage',
+    type: 'single',
+    pages: 1,
+    landscape: true,
+    mainCategory: MAIN.COLOR,
+    category: '계절',
+    desc: 'A4 가로 한 장에 100×150mm 엽서 2장이 담겨 있어요.',
+  });
+  const html = render(it);
+  // 미리보기 캔버스는 A4 가로 비율
+  assert.match(html, /<canvas class="pv" data-pv="0" width="520" height="368"/);
+  assert.match(html, /const A4LANDSCAPE=true;/);
+  // 인쇄·저장 안내가 가로 + 엽서 2장 기준
+  assert.match(html, /용지 <b>A4 · 가로<\/b>/);
+  assert.match(html, /1장 · 엽서 2장/);
+  assert.match(html, /가운데 점선을 따라 오리면 엽서 2장/);
+  assert.equal((html.match(/class="sheet"/g) || []).length, 0); // 단일은 큰 미리보기 한 장
+  assert.equal(resOf(html)[0].print, it.pages[0].print);
+});

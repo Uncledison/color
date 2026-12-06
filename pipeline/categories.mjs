@@ -251,12 +251,29 @@ export function sortWithLayout(list, layout = emptyLayout()) {
     .map((o) => o.it);
 }
 
-/** item 한 건에 mainCategory/audience를 채워 돌려준다(원본 불변). */
+/**
+ * '색칠 엽서' 가로 시트 — A4 가로 한 장에 100×150mm 엽서 2장을 담아 뽑는 색칠도안.
+ *
+ * 노션에 규격 컬럼이 없어서, 소개(또는 규격)에 `A4 가로`라고 적어 두면 가로 시트로 본다.
+ * (예: "… A4 가로 한 장에 엽서 2장이 담겨 있어요 …")
+ * 가로 시트는 목록 썸네일을 엽서 한 장으로 잘라 보여주고, 상세 미리보기·인쇄 용지를 가로로 맞춘다.
+ * 항목에 `landscape: true|false`를 직접 넣으면 그 값이 우선한다(정적 데이터용).
+ */
+export function isLandscapeSheet(it, mainCategory) {
+  if (!it) return false;
+  if (typeof it.landscape === 'boolean') return it.landscape;
+  const main = mainCategory || it.mainCategory;
+  if (main !== MAIN.COLOR || it.type === 'series') return false;
+  return /A4\s*가로/.test(`${it.desc || ''} ${it.sizes || ''}`);
+}
+
+/** item 한 건에 mainCategory/audience/landscape를 채워 돌려준다(원본 불변). */
 export function normalizeItem(it) {
   const mainCategory = normalizeMain(it.mainCategory, it.category);
   const category = normalizeCategory(mainCategory, it.category);
   const audience = normalizeAudience(it.audience, it.tags, mainCategory, category);
-  return { ...it, mainCategory, category, audience };
+  const landscape = isLandscapeSheet(it, mainCategory);
+  return { ...it, mainCategory, category, audience, ...(landscape ? { landscape: true } : {}) };
 }
 
 /** 공유 문구 — 대분류에 맞는 문구로 분기(색칠도안 문구는 기존과 동일). */

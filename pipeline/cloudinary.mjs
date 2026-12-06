@@ -29,13 +29,17 @@ function encText(s) {
 const FONT = process.env.CLOUDINARY_FONT || 'NanumMyeongjo';
 
 // ── 1) 사이트 카드 썸네일 (세로, 제목 없이 깔끔하게 — 카드에 제목 텍스트 별도 표시) ──
-export function thumb(publicId, { cloud }) {
-  return [
-    BASE(cloud),
-    'f_auto,q_auto',
-    'w_500,h_700,c_fill,g_north',                 // 세로 5:7 카드
-    publicId,
-  ].join('/');
+// 가로 시트(A4 가로 한 장에 엽서 2장)는 시트를 그대로 5:7 로 잘라 내면 두 엽서가 반씩 걸려
+// 무엇인지 알아보기 어렵다. 그래서 왼쪽 엽서 한 장만 잘라 카드에 꿉 채운다.
+// 시트는 build_coloring_2up.py 가 늘 A4 가로 3508×2480(300dpi)로 만들고, 100×150mm 엽서 2장이
+// 가운데 정렬로 놓이므로 잘라 낼 자리는 늘 같다(573, 354 에서 1181×1772).
+export const SHEET_2UP = { x: 573, y: 354, w: 1181, h: 1772 };
+
+export function thumb(publicId, { cloud, landscape = false }) {
+  const crop = landscape
+    ? `c_crop,x_${SHEET_2UP.x},y_${SHEET_2UP.y},w_${SHEET_2UP.w},h_${SHEET_2UP.h}/w_500,h_700,c_fill,g_center`
+    : 'w_500,h_700,c_fill,g_north';                 // 세로 5:7 카드
+  return [BASE(cloud), 'f_auto,q_auto', crop, publicId].join('/');
 }
 
 // ── 2) 공유 카드 og:image (1200×630 가로, 세로원본을 warm 배경에 패딩) ──
@@ -95,12 +99,14 @@ export function preview(publicId, { cloud, w = 900 }) {
 // ── 6) 인쇄용 (A4 한 장을 그대로 뽑는 용도, 워터마크는 다운로드와 같은 정책) ──
 // A4 150dpi(1240×1754)에 맞춰 폭 1240으로 제한. 브라우저 인쇄 대화상자에서
 // "여백 없음 + A4 세로"로 뽑으면 한 장에 꽉 차게 나온다.
-export function printable(publicId, { cloud, watermark = true }) {
+// A4 가로 시트(색칠 엽서 2장)는 폭을 1240으로 묶으면 106dpi까지 내려가 선화가 뭉개지므로,
+// 같은 150dpi가 되는 1754px로 넓혀 뽑는다(width 옵션).
+export function printable(publicId, { cloud, watermark = true, width = 1240 }) {
   return [
     ...tf([
       BASE(cloud),
       'f_png,q_auto',
-      'w_1240,c_limit',
+      `w_${width},c_limit`,
       watermark && watermarkTf(22, { x: 14, y: 14 }),
     ]),
     publicId,

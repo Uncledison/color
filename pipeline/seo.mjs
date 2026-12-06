@@ -94,7 +94,8 @@ export function buildSeoTitle(it) {
   }
 
   const count = it.type === 'series' && pages > 1 ? `${pages}장` : '';
-  return fitTitle(t, ['색칠공부 도안', count, '무료 인쇄']);
+  // A4 가로 한 장에 엽서 2장을 담은 색칠 엽서는 '색칠 엽서'로도 검색된다.
+  return fitTitle(t, [it.landscape ? '색칠 엽서 도안' : '색칠공부 도안', count, '무료 인쇄']);
 }
 
 /** 검색엔진·SNS 카드에 쓰는 설명문 */
@@ -136,6 +137,12 @@ export function buildSeoDescription(it) {
         ? '실선을 따라 오리고 붉은 점선을 뒤로 접으면 앞면·뒷면이 바뀌는 무료 플립카드예요.'
         : '카드·카드 봉투·편지지·편지 봉투를 A4 4장으로 바로 인쇄해 접고 붙이면 완성되는 무료 세트예요.';
     return composeDescription(it.desc, tail);
+  }
+
+  if (it.landscape) {
+    // A4 가로 한 장에 100×150mm 엽서 2장 — 소개에 이미 규격이 들어 있으므로 꼬리 문구는 짧게
+    // (같은 말을 두 번 붙이면 설명이 겹쳐 읽힌다)
+    return composeDescription(it.desc, '무료 색칠공부 도안입니다.');
   }
 
   const tail = cat
@@ -236,6 +243,8 @@ export function buildSeoKeywords(it) {
     ...base,
     '색칠공부 도안',
     '색칠도안',
+    it.landscape ? '색칠 엽서' : '',
+    it.landscape ? '엽서 색칠도안' : '',
     '무료 색칠공부',
     '색칠공부 프린트',
     cat ? `${cat} 색칠공부` : '',

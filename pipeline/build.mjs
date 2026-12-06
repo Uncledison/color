@@ -119,6 +119,8 @@ function enrich(it) {
   }
   const o = { cloud: CLOUD, title: it.title };
   const cover = CL.toPublicId(it.cover); // 샘플의 전체 URL도 정규화
+  // A4 가로 시트(색칠 엽서 2장) — 썸네일은 엽서 한 장만, 인쇄본은 150dpi가 되는 폭으로.
+  const landscape = !!it.landscape;
   // 시리즈는 split-upload 가 만들어 둔 10칸 그리드(<id>/<id>-grid)를 공유카드로 쓰고,
   // '단일' 워크시트는 그리드 합성본이 없으니 대표 이미지를 그대로 쓴다.
   const shareVisual = it.type === 'single' ? cover : `uncledison/coloring/${it.id}/${it.id}-grid`;
@@ -134,7 +136,7 @@ function enrich(it) {
     categoryLabel: categoryLabel(it),
     cover,
     url: `${SITE}/p/${it.id}`,
-    thumb: CL.thumb(cover, o),
+    thumb: CL.thumb(cover, { ...o, landscape }),
     og: CL.ogImage(visual, o),
     promo: CL.socialShare(visual, { cloud: CLOUD, watermark }),
     pages: it.pages.map((pg) => {
@@ -145,7 +147,7 @@ function enrich(it) {
         preview: CL.preview(publicId, { cloud: CLOUD }),
         // /p/<id> 그리드용 작은 미리보기 — 8~10장을 한 화면에 늘어놓아도 모바일 데이터를 아낀다
         small: CL.preview(publicId, { cloud: CLOUD, w: 560 }),
-        print: CL.printable(publicId, { cloud: CLOUD, watermark }),
+        print: CL.printable(publicId, { cloud: CLOUD, watermark, width: landscape ? 1754 : 1240 }),
         social: CL.socialShare(publicId, { cloud: CLOUD, watermark }),
         download: CL.download(publicId, {
           cloud: CLOUD,

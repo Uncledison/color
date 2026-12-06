@@ -171,3 +171,29 @@ test('sortWithLayout: 그룹별 즐겨찾기 고정(pins) → 최신순 → 뒤�
   });
   assert.deepEqual(out.map((x) => x.id), ['r1', 'r3', 'r4', 'r2']);
 });
+
+// ── A4 가로 시트(색칠 엽서 2장) ──
+test('색칠 엽서: 소개에 "A4 가로"라고 적은 단일 색칠도안은 가로 시트로 본다', () => {
+  const sheet = normalizeItem({
+    id: 'coloring-storybook-01-cottage',
+    type: 'single',
+    mainCategory: MAIN.COLOR,
+    category: '계절',
+    title: '동화책 크리스마스 엽서 색칠도안 — 눈 내리는 산장과 아기 순록',
+    desc: 'A4 가로 한 장에 100×150mm 엽서 2장이 담겨 있어요. 색칠한 뒤 점선을 따라 오리면 그대로 엽서가 됩니다.',
+    pages: [{ n: 1, publicId: 'x' }],
+  });
+  assert.equal(sheet.landscape, true);
+
+  // 시리즈(8컷)나 다른 대분류는 가로 시트로 보지 않는다
+  const base = { ...sheet, landscape: undefined };
+
+  // 명시한 값(landscape)은 그대로 존중한다 — 정적 데이터·시리즈에도 쓸 수 있다
+  assert.equal(normalizeItem({ ...base, id: 's', type: 'series', landscape: true }).landscape, true);
+
+  // 가로 표기가 없으면 세로 도안 그대로
+  assert.equal(normalizeItem({ ...base, id: 'p', desc: 'A4 한 장에 크게 인쇄하는 색칠도안이에요.' }).landscape, undefined);
+
+  // 카드·편지지 엽서는 postcard 로 이미 처리되므로 landscape 를 붙이지 않는다
+  assert.equal(normalizeItem({ ...base, id: 'c', mainCategory: MAIN.CARD, postcard: true }).landscape, undefined);
+});

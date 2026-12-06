@@ -403,7 +403,7 @@ export function richPage(it, { seo, related = [], site } = {}) {
   const foldPortrait = fold && /세로/.test(foldSpec);
   const foldCardSize = (foldSpec.match(/(\d+)\s*×\s*(\d+)\s*mm/) || [, '130', '190']).slice(1, 3).join(' × ');
 
-  const land = !!((it.postcard && !it.boarding) || (fold && !foldPortrait));  // A4 가로 한 장을 그대로 쓰는 카드
+  const land = !!((it.postcard && !it.boarding) || it.landscape || (fold && !foldPortrait));  // A4 가로 한 장을 그대로 쓰는 카드·색칠 엽서
   const pages = it.pages.map((pg, i) => ({ ...pg, n: Number(pg.n) || i + 1, small: pg.small || pg.preview }));
 
   /* 화면에 쓰는 것은 제목·주소·장 번호뿐. 인쇄·저장용 고화질 주소는 아래 RES(base64)에만 들어간다. */
@@ -428,7 +428,9 @@ export function richPage(it, { seo, related = [], site } = {}) {
   const facts = [
     `<li><b>${series
       ? (it.postcard ? `${pages.length}장 · 일반 100×150mm · 미니 70×105mm` : `${pages.length}장`)
-      : it.postcard ? (it.boarding ? '1장 · 보딩패스 카드 3장' : '1장 · 엽서 2장') : fold ? '1장 · 반 접어 카드' : '1장'}</b> A4 인쇄</li>`,
+      : it.postcard ? (it.boarding ? '1장 · 보딩패스 카드 3장' : '1장 · 엽서 2장')
+      : it.landscape ? '1장 · 엽서 2장'
+      : fold ? '1장 · 반 접어 카드' : '1장'}</b> A4 인쇄</li>`,
     it.category ? `<li><b>${esc(it.category)}</b></li>` : '',
     it.audience ? `<li><b>${esc(it.audience)}</b></li>` : '',
     it.difficulty ? `<li>난이도 ${difficultyDots(it.difficulty)}</li>` : '',
@@ -457,7 +459,7 @@ export function richPage(it, { seo, related = [], site } = {}) {
       : 'PDF 한 장에 <b>앞면 MERRY CHRISTMAS · 뒷면 HAPPY NEW YEAR</b>가 함께 들어 있어요. 가운데 붉은 점선을 뒤로 접어 위쪽 원을 넘기면 앞·뒷면이 바뀝니다. (버튼을 누르면 3초 후원 안내가 먼저 나옵니다)'
     : series
       ? '장마다 <b>인쇄 · 저장</b> 버튼으로 <b>한 장씩</b> 인쇄·저장해 주세요. (버튼을 누르면 3초 후원 안내가 먼저 나옵니다)'
-      : '인쇄 대화상자에서 용지 <b>A4 · 세로</b>, 여백 <b>없음</b>을 고르면 한 장에 꼭 맞게 나옵니다. 저장은 고화질 PNG 한 장으로 내려받아요.';
+      : `인쇄 대화상자에서 용지 <b>A4 · ${land ? '가로' : '세로'}</b>, 여백 <b>없음</b>을 고르면 한 장에 꼭 맞게 나옵니다. 저장은 고화질 PNG 한 장으로 내려받아요.`;
 
   const gallery = series
     ? `<section class="sheets" id="sheets">
@@ -538,7 +540,7 @@ ${pages.map((pg, i) => sheetHtml(it, pg, i)).join('\n')}
           : `<li>저장: <b>A4 PDF 1장 받기</b> 버튼을 누르면 A4 한 장 PDF를 받아요. ${it.boarding ? '점선을 따라 오리면 보딩패스 카드 3장이 됩니다.' : it.postcard ? '가운데 점선을 따라 자르면 엽서 2장이 됩니다.' : fold ? '가운데 표시를 따라 반 접으면 카드가 됩니다.' : '실선을 따라 오린 뒤 붉은 점선을 뒤로 접으면 됩니다.'}</li>
       <li>${it.boarding ? 'A4 세로 한 장에 보딩패스 카드 3장이 위아래로 들어 있어요. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 색과 크기가 가장 정확합니다.' : it.postcard ? 'A4 가로 한 장에 엽서 2장이 나란히 들어 있어요. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 잘 나옵니다.' : fold ? (`${foldPortrait ? '아래쪽 면이 카드 앞표지, 위쪽 면이 뒷면이에요(뒷면은 거꾸로 인쇄되어 있어요).' : '오른쪽 면이 카드 앞표지, 왼쪽 면이 뒷면이에요.'} 앞표지가 겉으로 오도록 반 접고, 안쪽은 흰 면에 손으로 인사말을 적어 보세요. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 접었을 때 모양이 잘 섭니다.`) : '접는 선이 <b>뒤로 산 접기</b>라 위·아래 원이 가운데 띠로 이어져 있어요. <b>실선은 자르는 선</b>, <b>붉은 점선은 접는 선</b>입니다. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 모양이 잘 섭니다.'}</li>`)
         : `<li>저장: <b>저장</b> 버튼을 누르면 그 장만 고화질 PNG로 내려받아요. 스마트폰은 사진첩에 저장됩니다.</li>
-      <li>여러 장을 쓰실 때는 장마다 <b>인쇄</b> 버튼을 눌러 한 장씩 뽑으시면 됩니다.</li>`}
+      ${it.landscape ? '<li>A4 <b>가로</b> 한 장에 100×150mm 엽서 2장이 나란히 들어 있어요. 가운데 점선을 따라 오리면 엽서 2장이 되고, 뒤쪽 빈 면에 메시지를 적어 보내면 됩니다.</li>' : '<li>여러 장을 쓰실 때는 장마다 <b>인쇄</b> 버튼을 눌러 한 장씩 뽑으시면 됩니다.</li>'}`}
       <li>집에서 바로 쓰는 무료 도안입니다. 가게·교실에서도 자유롭게 인쇄해 쓰세요. (재판매는 안 돼요)</li>
     </ul>
   </section>
