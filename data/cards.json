@@ -8613,6 +8613,218 @@
      "download": "/cards/postcard-storybook-03-sled-snowman/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-04-window",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 수채화 크리스마스 엽서 — 창가에서 산타를 기다리는 남매",
+   "desc": "크리스마스 이브, 창가에 무릎을 꿇고 밖을 바라보는 남매를 투명한 수채 번짐과 부드러운 색연필 선으로 담은 엽서예요. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "동화책",
+    "수채화",
+    "아이",
+    "창가",
+    "겨울",
+    "눈"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-04-window/cover.jpg",
+   "thumb": "/cards/postcard-storybook-04-window/cover.jpg",
+   "og": "/cards/postcard-storybook-04-window/og.jpg",
+   "promo": "/cards/postcard-storybook-04-window/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-04-window/set.pdf",
+   "downloadName": "postcard-storybook-04-window-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-07T05:40:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 크리스마스 이브, 창가에 나란히 무릎을 꿇은 남매가 밖을 바라봅니다. 누나는 두 갈래로 땋은 머리에 크림색 니트를 입고 두 손을 유리창에 포개 대며 눈을 반짝이고, 창에는 작은 하얀 김이 맺힙니다. 남동생은 세이지색 스웨터에 빨간 목도리를 두르고 한 손에 별 모양 비스킷, 다른 손에 우유 잔을 든 채 고개를 들어 하늘을 봅니다. 창턱에는 별 비스킷 접시와 촛대의 촛불, 회색 줄무늬 고양이가 몸을 둥글게 말고 잠들어 있습니다. 창틀에는 솔가지와 빨간 리본이 걸렸고, 유리 너머로는 눈 덮인 마을 길과 노란 창문의 집들, 전나무 숲과 커다란 보름달이 보입니다. 달 앞으로는 순록 두 마리가 끄는 작은 썰매가 지나갑니다. 아래쪽에는 MERRY CHRISTMAS와 메리 크리스마스가 놓입니다. 여백을 넉넉히 두어 잘라도 그림이 상하지 않습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-storybook-04-window/p1.jpg",
+     "small": "/cards/postcard-storybook-04-window/p1.jpg",
+     "print": "/cards/postcard-storybook-04-window/p1-print.jpg",
+     "social": "/cards/postcard-storybook-04-window/p1.jpg",
+     "download": "/cards/postcard-storybook-04-window/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. 창가에서 산타를 기다리는 남매를 작은 크기에 그대로 담았습니다. 창턱의 촛불과 비스킷, 잠든 고양이와 보름달 앞의 썰매가 한눈에 들어옵니다. 작은 크기라 짧은 안부를 적어 건네기 좋고 A7 봉투에 쏙 들어갑니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-storybook-04-window/p2.jpg",
+     "small": "/cards/postcard-storybook-04-window/p2.jpg",
+     "print": "/cards/postcard-storybook-04-window/p2-print.jpg",
+     "social": "/cards/postcard-storybook-04-window/p2.jpg",
+     "download": "/cards/postcard-storybook-04-window/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-01-bell",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 수채화 크리스마스 종 컷 엽서",
+   "desc": "붉은 리본과 홀리 가지를 단 크리스마스 종을 수채화로 담아, 바깥 점선을 따라 가위로 오려 쓰는 컷 엽서예요. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "컷엽서",
+    "종",
+    "동화책",
+    "수채화"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-01-bell/cover.jpg",
+   "thumb": "/cards/postcard-cut-01-bell/cover.jpg",
+   "og": "/cards/postcard-cut-01-bell/og.jpg",
+   "promo": "/cards/postcard-cut-01-bell/p1.jpg",
+   "setPdf": "/cards/postcard-cut-01-bell/set.pdf",
+   "downloadName": "postcard-cut-01-bell-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-07T05:45:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장 · 컷 엽서 2장",
+     "story": "A4 가로 한 장에 컷 엽서가 두 장 나란히 들어 있습니다. 바깥 점선을 따라 가위로 오리면 크리스마스 종 모양 그대로의 엽서 두 장이 됩니다. 종은 따뜻한 놋쇠빛으로 그려지고, 위쪽 고리에 붉은 리본이 큰 매듭으로 묶여 두 갈래로 늘어지며, 리본 아래에는 잎 세 장과 빨간 열매 세 알을 단 홀리 가지가 놓였습니다. 종 가운데의 짙은 띠에는 MERRY CHRISTMAS가 작은 흰 글씨로 새겨져 있고, 아래에는 작은 추가 달려 있습니다. 오릴 때는 점선 바깥으로 조금 여유를 두고 자르면 그림이 잘리지 않습니다. 아래쪽에는 메시지를 적어 그대로 건네면 됩니다. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 잘 나옵니다.",
+     "preview": "/cards/postcard-cut-01-bell/p1.jpg",
+     "small": "/cards/postcard-cut-01-bell/p1.jpg",
+     "print": "/cards/postcard-cut-01-bell/p1-print.jpg",
+     "social": "/cards/postcard-cut-01-bell/p1.jpg",
+     "download": "/cards/postcard-cut-01-bell/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "xmas-set-01-greenhouse",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 수채화 눈 내리는 겨울 온실 카드 세트",
+   "desc": "눈 내리는 정원의 불 켜진 온실을 수채화로 담은 가로 접는 카드에 맞춤 봉투와 속지 편지지까지 한 세트로 담았어요.",
+   "tags": [
+    "크리스마스",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "편지지",
+    "동화책",
+    "수채화"
+   ],
+   "pageCount": 3,
+   "cover": "/cards/xmas-set-01-greenhouse/cover.jpg",
+   "thumb": "/cards/xmas-set-01-greenhouse/cover.jpg",
+   "og": "/cards/xmas-set-01-greenhouse/og.jpg",
+   "promo": "/cards/xmas-set-01-greenhouse/p1.jpg",
+   "setPdf": "/cards/xmas-set-01-greenhouse/set.pdf",
+   "downloadName": "xmas-set-01-greenhouse-a4-3p.pdf",
+   "sizes": "A4 3장 · 접는 카드 134×190mm + 카드 봉투 + 편지지 120×175mm",
+   "updated": "2026-12-07T05:50:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "A4 가로 1장 · 반 접어 134×190mm 카드",
+     "story": "A4 가로 한 장을 가운데 세로 점선을 따라 반 접으면 134×190mm 카드 한 장이 됩니다. 오른쪽 면은 세로로 그린 눈 내리는 겨울 온실이 카드 앞면을 위아래로 가득 채우고, 그 아래 크림색 띠에 MERRY CHRISTMAS 인사가 놓여 있습니다. 왼쪽 면은 크림 바탕에 작은 전나무 세 그루와 별·눈송이, 라라시스터 표기만 담은 심플한 뒷표지입니다. 앞표지가 겉으로 나오도록 반 접으면 안쪽은 흰 면 그대로 남아 손으로 인사말을 적을 수 있어요. 앞표지 그림에는 눈을 소복하게 쓴 작은 유리 온실이 오른쪽에 서 있고, 흰 목재 틀마다 금빛 등불이 비쳐 유리 너머로 포인세티아의 붉은 잎과 초록 잎이 어른거립니다. 눈 덮인 벽돌길이 문 앞까지 이어지고 작은 가로등 두 개가 길을 밝히며, 왼쪽에는 자작나무와 눈을 인 울타리, 나무 벤치가 놓였습니다. 뒤로는 노란 창문 하나가 빛나는 오두막과 굴뚝 연기, 눈 덮인 전나무 숲과 커다란 보름달이 펼쳐집니다. 바깥 점선은 자르는 선, 가운데 점선은 접는 선입니다. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 접었을 때 모양이 잘 섭니다.",
+     "preview": "/cards/xmas-set-01-greenhouse/p1.jpg",
+     "small": "/cards/xmas-set-01-greenhouse/p1.jpg",
+     "print": "/cards/xmas-set-01-greenhouse/p1-print.jpg",
+     "social": "/cards/xmas-set-01-greenhouse/p1.jpg",
+     "download": "/cards/xmas-set-01-greenhouse/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "A4 세로 1장 · 봉투 전개도 (내부 142×198mm)",
+     "story": "접은 카드가 여유 있게 들어가는 맞춤 봉투 전개도입니다. 실선을 따라 오리고 점선을 따라 접은 뒤, 옆 날개 안쪽에 풀칠해 붙이면 내부 142×198mm의 봉투가 완성됩니다. 134×190mm 카드가 두툼한 종이여도 넉넉히 들어갑니다. 앞면에는 카드와 어울리는 작은 전나무 세 그루와 별을 담아, 봉투를 받는 사람도 어떤 카드인지 짐작할 수 있게 했습니다. 접는 선을 손톱이나 자로 한 번 눌러 접으면 모서리가 반듯하게 섭니다.",
+     "preview": "/cards/xmas-set-01-greenhouse/p2.jpg",
+     "small": "/cards/xmas-set-01-greenhouse/p2.jpg",
+     "print": "/cards/xmas-set-01-greenhouse/p2-print.jpg",
+     "social": "/cards/xmas-set-01-greenhouse/p2.jpg",
+     "download": "/cards/xmas-set-01-greenhouse/set.pdf"
+    },
+    {
+     "n": 3,
+     "name": "편지지",
+     "spec": "A4 세로 1장 · 편지지 120×175mm",
+     "story": "카드 안에 접어 넣는 속지 편지지입니다. 120×175mm 크기로 접은 카드 안에 두 번 접어 넣거나, 그대로 별도의 편지지로 쓸 수 있습니다. 위쪽에는 작은 전나무 세 그루와 별을 담았고, 아래로는 연한 줄선이 있어 바르게 적을 수 있습니다. 실선을 따라 오린 뒤 카드 안쪽에 접어 넣으세요. 카드에 다 적지 못한 이야기를 한 장 더 담아 보내기 좋습니다.",
+     "preview": "/cards/xmas-set-01-greenhouse/p3.jpg",
+     "small": "/cards/xmas-set-01-greenhouse/p3.jpg",
+     "print": "/cards/xmas-set-01-greenhouse/p3-print.jpg",
+     "social": "/cards/xmas-set-01-greenhouse/p3.jpg",
+     "download": "/cards/xmas-set-01-greenhouse/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cherry-01-xmas",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "전통 민화 크리스마스 엽서 — 3월 벚꽃, 벚꽃과 붉은 휘장",
+   "desc": "눈을 이고 뻗은 벚나무 가지와 붉은 비단 휘장을 전통 민화로 담은 엽서예요. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "민화",
+    "벚꽃",
+    "겨울",
+    "전통"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-cherry-01-xmas/cover.jpg",
+   "thumb": "/cards/postcard-cherry-01-xmas/cover.jpg",
+   "og": "/cards/postcard-cherry-01-xmas/og.jpg",
+   "promo": "/cards/postcard-cherry-01-xmas/p1.jpg",
+   "setPdf": "/cards/postcard-cherry-01-xmas/set.pdf",
+   "downloadName": "postcard-cherry-01-xmas-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-07T05:55:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 눈을 이고 뻗은 벚나무 가지와 붉은 비단 휘장을 전통 민화로 담았습니다. 굵은 먹선으로 그린 가지가 왼쪽 아래에서 오른쪽 위로 길게 뻗고, 가지마다 다섯 장 꽃잎의 벚꽃과 꽃봉오리가 달렸습니다. 가지 뒤로는 붉은 휘장이 넓게 드리워 깊은 주름을 만들고, 가지에는 둥근 장식 세 개와 별 장식이 실에 매달려 있습니다. 가지 위에는 눈이 소복하고, 눈송이와 흩날리는 꽃잎이 겨울 하늘을 채웁니다. 한지 느낌의 따뜻한 크림색 바탕에 붉은 휘장과 분홍 꽃잎이 차분하게 어울립니다. 아래쪽에는 MERRY CHRISTMAS와 메리 크리스마스가 놓입니다. 여백을 넉넉히 두어 잘라도 그림이 상하지 않습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-cherry-01-xmas/p1.jpg",
+     "small": "/cards/postcard-cherry-01-xmas/p1.jpg",
+     "print": "/cards/postcard-cherry-01-xmas/p1-print.jpg",
+     "social": "/cards/postcard-cherry-01-xmas/p1.jpg",
+     "download": "/cards/postcard-cherry-01-xmas/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. 벚꽃 가지와 붉은 휘장을 작은 크기에 그대로 담았습니다. 매달린 장식과 눈송이, 흩날리는 꽃잎이 한눈에 들어옵니다. 작은 크기라 짧은 안부를 적어 건네기 좋고 A7 봉투에 쏙 들어갑니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-cherry-01-xmas/p2.jpg",
+     "small": "/cards/postcard-cherry-01-xmas/p2.jpg",
+     "print": "/cards/postcard-cherry-01-xmas/p2-print.jpg",
+     "social": "/cards/postcard-cherry-01-xmas/p2.jpg",
+     "download": "/cards/postcard-cherry-01-xmas/set.pdf"
+    }
+   ]
   }
  ]
 }
