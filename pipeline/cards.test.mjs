@@ -24,7 +24,7 @@ const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cards.json'), '
 const raw = DATA.items;
 const ids = raw.map((it) => it.id);
 
-test('카드·편지지 정적 데이터: 153종(4장 세트 68 · 3장 카드 세트 1 · 엽서 49[그중 일반+미니 2장 세트 20 · 보딩패스 2] · 1장 뒤집기 22 · 접이식 13), 모두 카드·편지지 대분류', () => {
+test('카드·편지지 정적 데이터: 153종(4장 세트 68 · 2장 카드 세트 1 · 엽서 49[그중 일반+미니 2장 세트 20 · 보딩패스 2] · 1장 뒤집기 22 · 접이식 13), 모두 카드·편지지 대분류', () => {
   assert.equal(raw.length, 153);
   const sets = raw.filter((it) => it.type === 'series' && !it.postcard && !it.foldSet);
   const foldSets = raw.filter((it) => it.foldSet);
@@ -58,11 +58,13 @@ test('카드·편지지 정적 데이터: 153종(4장 세트 68 · 3장 카드 �
     );
     assert.match(it.title, /카드|편지/);
   }
+  // 접는 카드 세트는 편지지를 빼고 '접는 카드 + 카드 봉투' 2장으로만 만든다(2026-12-07 확정)
   for (const it of foldSets) {
     const norm = normalizeItem(it);
-    assert.equal(norm.pageCount, 3, it.id);
-    assert.deepEqual(norm.pages.map((p) => p.name), ['접는 카드', '카드 봉투', '편지지']);
-    assert.match(it.sizes, /A4 3장/);
+    assert.equal(norm.pageCount, 2, it.id);
+    assert.equal(norm.pages.length, 2, it.id);
+    assert.deepEqual(norm.pages.map((p) => p.name), ['접는 카드', '카드 봉투']);
+    assert.match(it.sizes, /A4 2장/);
     assert.match(it.title, /카드 세트/);
   }
   for (const it of flips) {

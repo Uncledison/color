@@ -399,7 +399,7 @@ export function richPage(it, { seo, related = [], site } = {}) {
   const kicker = categoryLabel(it) || copy.ogLabel;
   const series = it.type === 'series' && it.pages.length > 1;
   const cutout = !!it.cutout;                 // 점선을 따라 오려 쓰는 컷 엽서
-  const foldSet = !!it.foldSet;               // 접는 카드 + 봉투 + 편지지 3장 세트
+  const foldSet = !!it.foldSet;               // 접는 카드 + 카드 봉투 2장 세트
   const fold = !!it.fold;                       // A4 한 장을 반 접어 쓰는 접이식 카드
   const foldSpec = fold ? [it.pages?.[0]?.spec, it.sizes, it.desc].filter(Boolean).join(' ') : '';
   const foldPortrait = fold && /세로/.test(foldSpec);
@@ -534,7 +534,7 @@ ${pages.map((pg, i) => sheetHtml(it, pg, i)).join('\n')}
     <h2>인쇄·저장 안내</h2>
     <ul>
       ${it.cardSet && it.sizes ? `<li>${pages.length > 1 ? '한 부 구성' : '규격'}: <b>${esc(it.sizes)}</b></li>` : ''}
-      <li>인쇄: ${foldSet ? '<b>1페이지는 A4 · 가로</b>, <b>2·3페이지는 A4 · 세로</b>' : `용지 <b>A4 · ${land ? '가로' : '세로'}</b>`}, 여백 <b>없음</b>으로 뽑으면 한 장에 꼭 맞습니다.</li>
+      <li>인쇄: ${foldSet ? `<b>${pages.map((_, i) => i + 1).join('·')}페이지 모두 A4 · 세로</b>` : `용지 <b>A4 · ${land ? '가로' : '세로'}</b>`}, 여백 <b>없음</b>으로 뽑으면 한 장에 꼭 맞습니다.</li>
       ${it.cardSet
         ? (pages.length > 1
           ? (it.postcard

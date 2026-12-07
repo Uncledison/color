@@ -249,7 +249,7 @@ function promoFallbackText(it) {
   const pages = (it.pages || []).map((pg) => `${pg.n}. ${pg.name}`).join(' · ');
   return [
     it.desc,
-    `한 부에 카드·카드 봉투·편지지·편지 봉투 네 장이 들어 있어요(${pages}). A4로 인쇄해 접고 붙이면 완성되고, 완성 크기는 ${it.sizes || ''} 입니다.`,
+    `한 부에 ${(it.pages || []).map((pg) => pg.name).join('·') || '카드·카드 봉투'} ${n}장이 들어 있어요(${pages}). A4로 인쇄해 접고 붙이면 완성되고, 완성 크기는 ${it.sizes || ''} 입니다.`,
   ].join('\n\n');
 }
 
