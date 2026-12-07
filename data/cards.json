@@ -8963,6 +8963,210 @@
      "download": "/cards/xmas-set-02-barn/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-06-cabin",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 크레파스 크리스마스 엽서 — 눈 내리는 숲속 곰 가족 오두막",
+   "desc": "눈 내리는 겨울 저녁, 숲속 통나무 오두막을 오일파스텔과 크레파스 질감으로 담은 엽서예요. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "동화책",
+    "크레파스",
+    "오두막",
+    "곰",
+    "겨울",
+    "눈"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-06-cabin/cover.jpg",
+   "thumb": "/cards/postcard-storybook-06-cabin/cover.jpg",
+   "og": "/cards/postcard-storybook-06-cabin/og.jpg",
+   "promo": "/cards/postcard-storybook-06-cabin/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-06-cabin/set.pdf",
+   "downloadName": "postcard-storybook-06-cabin-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-08T04:40:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 눈 내리는 겨울 저녁, 숲속 통나무 오두막을 담았습니다. 오두막은 두툼한 눈을 인 지붕과 돌굴뚝에 연기를 올리고, 문에는 화환이 걸렸으며 세 창문에 노란 불이 켜져 있습니다. 가장 큰 창 안으로는 나무를 둘러앉은 곰 가족의 작은 모습이 보입니다. 마당에는 목도리를 두른 눈곰과 나무 썰매가 놓였고, 눈 위로는 오두막 문까지 발자국이 이어집니다. 좌우로 눈을 인 소나무가 그림을 감싸고, 뒤로는 눈 덮인 전나무 숲과 보랏빛 저녁 하늘, 낮은 달과 흩날리는 눈송이가 펼쳐집니다. 아래쪽에는 MERRY CHRISTMAS와 메리 크리스마스가 놓입니다. 여백을 넉넉히 두어 잘라도 그림이 상하지 않습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-storybook-06-cabin/p1.jpg",
+     "small": "/cards/postcard-storybook-06-cabin/p1.jpg",
+     "print": "/cards/postcard-storybook-06-cabin/p1-print.jpg",
+     "social": "/cards/postcard-storybook-06-cabin/p1.jpg",
+     "download": "/cards/postcard-storybook-06-cabin/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. 눈 내리는 숲속 오두막 풍경을 작은 크기에 그대로 담았습니다. 불 켜진 창문과 화환을 건 문, 눈곰과 썰매, 달과 눈송이가 한눈에 들어옵니다. 작은 크기라 짧은 안부를 적어 건네기 좋고 A7 봉투에 쏙 들어갑니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-storybook-06-cabin/p2.jpg",
+     "small": "/cards/postcard-storybook-06-cabin/p2.jpg",
+     "print": "/cards/postcard-storybook-06-cabin/p2-print.jpg",
+     "social": "/cards/postcard-storybook-06-cabin/p2.jpg",
+     "download": "/cards/postcard-storybook-06-cabin/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-03-wreath",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 크레파스 크리스마스 곰 인형 리스 컷 엽서",
+   "desc": "붉은 리본과 홀리 열매를 단 크리스마스 리스에 곰 인형이 얼굴을 내민 그림을 오일파스텔 질감으로 담아, 바깥 점선을 따라 가위로 오려 쓰는 컷 엽서예요. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "컷엽서",
+    "리스",
+    "곰",
+    "동화책",
+    "크레파스"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-03-wreath/cover.jpg",
+   "thumb": "/cards/postcard-cut-03-wreath/cover.jpg",
+   "og": "/cards/postcard-cut-03-wreath/og.jpg",
+   "promo": "/cards/postcard-cut-03-wreath/p1.jpg",
+   "setPdf": "/cards/postcard-cut-03-wreath/set.pdf",
+   "downloadName": "postcard-cut-03-wreath-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-08T04:42:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장 · 컷 엽서 2장",
+     "story": "A4 가로 한 장에 컷 엽서가 두 장 나란히 들어 있습니다. 바깥 점선을 따라 가위로 오리면 크리스마스 리스 모양 그대로의 엽서 두 장이 됩니다. 리스는 짙은 초록 솔가지와 홀리 잎으로 둥글게 엮이고, 붉은 열매와 솔방울이 드문드문 달렸으며, 아래에는 붉은 리본이 크게 묶여 두 갈래로 늘어집니다. 리스 위에는 빨간 목도리를 두른 곰 인형이 앞발을 얹고 얼굴을 내밀고 있습니다. 리스 아래쪽 크림색 띠에는 MERRY CHRISTMAS가 붉은 글씨로 놓여 있습니다. 오릴 때는 점선 바깥으로 조금 여유를 두고 자르면 그림이 잘리지 않습니다. 뒤쪽 흰 면에는 메시지를 적어 그대로 건네면 됩니다. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 잘 나옵니다.",
+     "preview": "/cards/postcard-cut-03-wreath/p1.jpg",
+     "small": "/cards/postcard-cut-03-wreath/p1.jpg",
+     "print": "/cards/postcard-cut-03-wreath/p1-print.jpg",
+     "social": "/cards/postcard-cut-03-wreath/p1.jpg",
+     "download": "/cards/postcard-cut-03-wreath/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "xmas-set-03-bear-cabin",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 크레파스 곰 가족의 크리스마스 이브 카드 세트",
+   "desc": "통나무 오두막에서 곰 가족이 나무를 함께 장식하는 크리스마스 이브를 오일파스텔·크레파스 질감으로 담은 가로 접는 카드와 맞춤 봉투를 한 세트로 담았어요. A4 세로 두 장으로, 1페이지는 카드 두 장, 2페이지는 카드가 쏙 들어가는 봉투 전개도입니다.",
+   "tags": [
+    "크리스마스",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "동화책",
+    "크레파스",
+    "곰",
+    "오두막"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/xmas-set-03-bear-cabin/cover.jpg",
+   "thumb": "/cards/xmas-set-03-bear-cabin/cover.jpg",
+   "og": "/cards/xmas-set-03-bear-cabin/og.jpg",
+   "promo": "/cards/xmas-set-03-bear-cabin/p1.jpg",
+   "setPdf": "/cards/xmas-set-03-bear-cabin/set.pdf",
+   "downloadName": "xmas-set-03-bear-cabin-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-08T04:44:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "완성 94×132mm (A4 세로 1장에 2장)",
+     "story": "A4 세로 한 장에 펼친 카드(188×132mm) 두 장이 위아래로 들어 있습니다. 바깥 실선을 따라 두 장을 자르고 가운데 점선에서 반으로 접으면 94×132mm 카드 두 장이 됩니다. 오른쪽 면은 세로로 그린 곰 가족의 크리스마스 이브가 앞표지를 채우고 그 아래 크림색 띠에 MERRY CHRISTMAS와 메리 크리스마스 인사가 놓여 있으며, 왼쪽 면은 크림 바탕에 작은 전나무 세 그루와 별·눈송이, 라라시스터 표기만 담은 심플한 뒷표지입니다. 앞표지가 겉으로 나오도록 반 접으면 안쪽은 흰 면 그대로 남아 손으로 인사말을 적을 수 있어요. 앞표지 그림에는 통나무 벽 안에서 큰 곰이 한 앞발을 들어 나무 위쪽 가지에 붉은 구슬을 달고 혀를 살짝 내민 채 집중하고, 그 옆 의자에 앉은 작은 곰이 구슬 상자를 안고 올려다봅니다. 또 한 마리 작은 곰은 발끝을 세워 낮은 가지에 사탕 지팡이를 거는 중입니다. 나무에는 눈이 조금 얹힌 가지와 붉은·금빛 구슬, 작은 전구 줄과 꼭대기 별이 있고, 왼쪽 벽난로에는 낮은 불과 양말 세 개가 걸렸으며, 벽난로 위에는 다람쥐가 쿠키를 먹고 있습니다. 작은 창밖으로는 눈 내리는 밤 숲이 보이고, 앞 낮은 탁자에는 김이 오르는 코코아가 놓였습니다. 147×107mm 봉투에 가로로 넣어 보내세요. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 접었을 때 모양이 잘 섭니다.",
+     "preview": "/cards/xmas-set-03-bear-cabin/p1.jpg",
+     "small": "/cards/xmas-set-03-bear-cabin/p1.jpg",
+     "print": "/cards/xmas-set-03-bear-cabin/p1-print.jpg",
+     "social": "/cards/xmas-set-03-bear-cabin/p1.jpg",
+     "download": "/cards/xmas-set-03-bear-cabin/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "완성 147×107mm",
+     "story": "접은 카드가 가로로 쏙 들어가는 맞춤 봉투 전개도입니다. 중심을 기준으로 앞판 147×107mm, 위쪽 뚜껑 34mm, 양옆 풀칠 날개 15mm, 아래 뒷판 104mm(아래 양쪽 4mm 테이퍼)로 잡았습니다. 바깥 실선을 따라 오리고 점선을 따라 접은 뒤 양옆 날개와 아래 날개 안쪽에 풀칠해 붙이면 완성 147×107mm 봉투가 됩니다. 앞면 왼쪽 위에는 카드 앞표지 작은 그림, 오른쪽 위에는 우표 자리(STAMP) 점선 칸, 아래에는 To.와 쓰기 선 세 줄, 가운데에는 라라시스터 표기가 있어요. 뚜껑 가운데는 손가락으로 벌리기 쉽도록 오목하게 파 두었습니다. 접는 선을 손톱이나 자로 한 번 눌러 접으면 모서리가 반듯하게 섭니다.",
+     "preview": "/cards/xmas-set-03-bear-cabin/p2.jpg",
+     "small": "/cards/xmas-set-03-bear-cabin/p2.jpg",
+     "print": "/cards/xmas-set-03-bear-cabin/p2-print.jpg",
+     "social": "/cards/xmas-set-03-bear-cabin/p2.jpg",
+     "download": "/cards/xmas-set-03-bear-cabin/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-ssari-01-xmas",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "전통 민화 크리스마스 엽서 — 4월 흑싸리, 싸리꽃과 두견새",
+   "desc": "눈을 이고 아치로 뻗은 싸리나무 가지와 그 아래로 늘어진 꽃가지, 가지에 앉은 두견새를 전통 민화로 담은 엽서예요. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "민화",
+    "싸리",
+    "두견새",
+    "겨울",
+    "전통"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-ssari-01-xmas/cover.jpg",
+   "thumb": "/cards/postcard-ssari-01-xmas/cover.jpg",
+   "og": "/cards/postcard-ssari-01-xmas/og.jpg",
+   "promo": "/cards/postcard-ssari-01-xmas/p1.jpg",
+   "setPdf": "/cards/postcard-ssari-01-xmas/set.pdf",
+   "downloadName": "postcard-ssari-01-xmas-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-08T04:46:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 눈을 이고 아치로 뻗은 싸리나무 가지와 그 아래로 길게 늘어진 꽃가지, 가지에 앉아 부리를 벌린 두견새를 전통 민화로 담았습니다. 연보라와 분홍으로 핀 작은 꽃송이와 아직 피지 않은 꽃봉오리가 가지마다 주렁주렁 달렸고, 가지에는 둥근 장식 세 개와 별 장식이 실에 매달려 있습니다. 오른쪽 위로는 매듭과 두 갈래 술이 달린 붉은 비단 끈이 길게 드리워지고, 가지 위에는 눈이 소복합니다. 아래쪽에는 눈더미와 겨울 풀, 작은 등불이 놓여 겨울과 봄이 겹친 풍경을 이룹니다. 한지 느낌의 따뜻한 크림색 바탕에 연보라 꽃과 붉은 술이 차분하게 어울립니다. 아래쪽에는 MERRY CHRISTMAS와 메리 크리스마스가 놓입니다. 여백을 넉넉히 두어 잘라도 그림이 상하지 않습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-ssari-01-xmas/p1.jpg",
+     "small": "/cards/postcard-ssari-01-xmas/p1.jpg",
+     "print": "/cards/postcard-ssari-01-xmas/p1-print.jpg",
+     "social": "/cards/postcard-ssari-01-xmas/p1.jpg",
+     "download": "/cards/postcard-ssari-01-xmas/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. 싸리나무 가지와 두견새, 늘어진 꽃가지를 작은 크기에 그대로 담았습니다. 매달린 장식과 붉은 술, 눈송이가 한눈에 들어옵니다. 작은 크기라 짧은 안부를 적어 건네기 좋고 A7 봉투에 쏙 들어갑니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-ssari-01-xmas/p2.jpg",
+     "small": "/cards/postcard-ssari-01-xmas/p2.jpg",
+     "print": "/cards/postcard-ssari-01-xmas/p2-print.jpg",
+     "social": "/cards/postcard-ssari-01-xmas/p2.jpg",
+     "download": "/cards/postcard-ssari-01-xmas/set.pdf"
+    }
+   ]
   }
  ]
 }
