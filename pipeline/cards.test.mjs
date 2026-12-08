@@ -24,8 +24,8 @@ const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cards.json'), '
 const raw = DATA.items;
 const ids = raw.map((it) => it.id);
 
-test('카드·편지지 정적 데이터: 160종(4장 세트 68 · 2장 카드 세트 1 · 엽서 54[그중 일반+미니 2장 세트 23 · 보딩패스 2] · 1장 뒤집기 22 · 접이식 13 · 카드+봉투 세트 3), 모두 카드·편지지 대분류', () => {
-  assert.equal(raw.length, 160);
+test('카드·편지지 정적 데이터: 164종(4장 세트 68 · 2장 카드 세트 1 · 엽서 57[그중 일반+미니 2장 세트 24 · 보딩패스 3] · 1장 뒤집기 22 · 접이식 13 · 카드+봉투 세트 4), 모두 카드·편지지 대분류', () => {
+  assert.equal(raw.length, 164);
   const sets = raw.filter((it) => it.type === 'series' && !it.postcard && !it.foldSet);
   const foldSets = raw.filter((it) => it.foldSet);
   const flips = raw.filter((it) => it.type === 'single' && !it.postcard && !it.fold);
@@ -35,9 +35,9 @@ test('카드·편지지 정적 데이터: 160종(4장 세트 68 · 2장 카드 �
   assert.equal(sets.length, 68);
   assert.equal(flips.length, 22);
   assert.equal(folds.length, 13);
-  assert.equal(postcards.length, 54);
-  assert.equal(postSets.length, 23);
-  assert.equal(foldSets.length, 3);
+  assert.equal(postcards.length, 57);
+  assert.equal(postSets.length, 24);
+  assert.equal(foldSets.length, 4);
   for (const it of raw) {
     const norm = normalizeItem(it);
     assert.equal(norm.mainCategory, MAIN.CARD, it.id);
@@ -173,29 +173,35 @@ test('카드·편지지 정적 데이터: 160종(4장 세트 68 · 2장 카드 �
       'postcard-storybook-04-window',
       'postcard-storybook-05-treefarm',
       'postcard-storybook-06-cabin',
+      'postcard-storybook-07-laundry',
     ]
   );
 });
 
-test('최신순 정렬: 2027-01-27 4종이 맨 위, 그다음 2027-01-26 3종, 그다음 2027-01-25 4종, 그다음 2026-12-06 동화책 스타일 엽서 3종, 그다음 2027-01-24 3종 → 2027-01-23 4종(플립카드·2월 매조 엽서·접는 카드·호숫가 엽서) → 2027-01-22 볼드 라인 4종 → 2027-01-21 볼드 라인 3종 → 12-03 21:40 송학 엽서 세트 → 2027-01-20 볼드 라인 3종 → 2027-01-19 볼드 라인 4종 → 화투 민화 엽서 세트 → 2027-01-18 볼드 라인 3종 → 빈티지 수채화 10종(xmas-60~69) 순', () => {
+test('최신순 정렬: 2027-01-28 4종이 맨 위, 그다음 2027-01-27 4종, 그다음 2027-01-26 3종, 그다음 2027-01-25 4종, 그다음 2026-12-06 동화책 스타일 엽서 3종, 그다음 2027-01-24 3종 → 2027-01-23 4종(플립카드·2월 매조 엽서·접는 카드·호숫가 엽서) → 2027-01-22 볼드 라인 4종 → 2027-01-21 볼드 라인 3종 → 12-03 21:40 송학 엽서 세트 → 2027-01-20 볼드 라인 3종 → 2027-01-19 볼드 라인 4종 → 화투 민화 엽서 세트 → 2027-01-18 볼드 라인 3종 → 빈티지 수채화 10종(xmas-60~69) 순', () => {
   const sortedAll = sortNewestFirst(raw.map(normalizeItem));
   assert.equal(sortedAll.length, raw.length);
-  // 0) 2027-01-27 4종(4월 흑싸리 민화 엽서·곰 가족 카드 세트·리스 컷 엽서·오두막 엽서)
+  // 0) 2027-01-28 4종(빨래날 엽서·빨래날 카드 세트·양말 컷 엽서·북극행 보딩패스)
   assert.deepEqual(sortedAll.slice(0, 4).map((it) => it.id), [
+    'postcard-storybook-07-laundry', 'xmas-set-04-santa-laundry',
+    'postcard-cut-04-stocking', 'postcard-rect-08-boarding-pass-3',
+  ]);
+  // 0-1) 2027-01-27 4종(4월 흑싸리 민화 엽서·곰 가족 카드 세트·리스 컷 엽서·오두막 엽서)
+  assert.deepEqual(sortedAll.slice(4, 8).map((it) => it.id), [
     'postcard-ssari-01-xmas', 'xmas-set-03-bear-cabin',
     'postcard-cut-03-wreath', 'postcard-storybook-06-cabin',
   ]);
-  // 0-1) 2027-01-26 3종(헛간 카드 세트·화분 트리 컷 엽서·트리 농장 엽서)
-  assert.deepEqual(sortedAll.slice(4, 7).map((it) => it.id), [
+  // 0-2) 2027-01-26 3종(헛간 카드 세트·화분 트리 컷 엽서·트리 농장 엽서)
+  assert.deepEqual(sortedAll.slice(8, 11).map((it) => it.id), [
     'xmas-set-02-barn', 'postcard-cut-02-fir', 'postcard-storybook-05-treefarm',
   ]);
-  // 0-2) 2027-01-25 4종(온실 카드 세트·3월 벚꽃 민화 엽서·종 컷 엽서·동화책 엽서)
-  assert.deepEqual(sortedAll.slice(7, 11).map((it) => it.id), [
+  // 0-3) 2027-01-25 4종(온실 카드 세트·3월 벚꽃 민화 엽서·종 컷 엽서·동화책 엽서)
+  assert.deepEqual(sortedAll.slice(11, 15).map((it) => it.id), [
     'postcard-cherry-01-xmas', 'xmas-set-01-greenhouse',
     'postcard-cut-01-bell', 'postcard-storybook-04-window',
   ]);
-  // 0-3) 2026-12-06 동화책 스타일 크리스마스 엽서 3종(일반 100×150mm + 미니 70×105mm 2페이지)
-  assert.deepEqual(sortedAll.slice(11, 14).map((it) => it.id), [
+  // 0-4) 2026-12-06 동화책 스타일 크리스마스 엽서 3종(일반 100×150mm + 미니 70×105mm 2페이지)
+  assert.deepEqual(sortedAll.slice(15, 18).map((it) => it.id), [
     'postcard-storybook-03-sled-snowman', 'postcard-storybook-02-forest-santa',
     'postcard-storybook-01-cottage',
   ]);
@@ -203,9 +209,10 @@ test('최신순 정렬: 2027-01-27 4종이 맨 위, 그다음 2027-01-26 3종, �
   const NEW_IDS = new Set(['xmas-set-01-greenhouse', 'postcard-cut-01-bell', 'postcard-storybook-04-window',
     'postcard-cherry-01-xmas', 'xmas-set-02-barn', 'postcard-cut-02-fir',
     'postcard-storybook-05-treefarm', 'postcard-ssari-01-xmas', 'xmas-set-03-bear-cabin',
-    'postcard-cut-03-wreath', 'postcard-storybook-06-cabin']);
+    'postcard-cut-03-wreath', 'postcard-storybook-06-cabin', 'postcard-storybook-07-laundry',
+    'xmas-set-04-santa-laundry', 'postcard-cut-04-stocking', 'postcard-rect-08-boarding-pass-3']);
   const sorted = sortedAll.filter((it) => !it.id.startsWith('postcard-storybook-') && !NEW_IDS.has(it.id));
-  assert.equal(sorted.length, raw.length - 14);
+  assert.equal(sorted.length, raw.length - 18);
   // 0) 2027-01-24 3종(플립카드·접는 카드·엽서)
   assert.deepEqual(sorted.slice(0, 3).map((it) => it.id), [
     'xmas-flip-22-baby-squirrel', 'xmas-fold-13-station', 'postcard-mini-15-carol',

@@ -9167,6 +9167,198 @@
      "download": "/cards/postcard-ssari-01-xmas/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-07-laundry",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 수채화 크리스마스 엽서 — 산타의 빨래날",
+   "desc": "눈 내리는 저녁 마당에서 산타가 빨간 옷을 널고 있는 모습을 수채화와 색연필 질감으로 담은 엽서예요. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "동화책",
+    "수채화",
+    "산타",
+    "겨울",
+    "눈",
+    "빨래"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-07-laundry/cover.jpg",
+   "thumb": "/cards/postcard-storybook-07-laundry/cover.jpg",
+   "og": "/cards/postcard-storybook-07-laundry/og.jpg",
+   "promo": "/cards/postcard-storybook-07-laundry/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-07-laundry/set.pdf",
+   "downloadName": "postcard-storybook-07-laundry-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-08T21:38:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 눈 내리는 겨울 저녁, 작은 오두막 마당의 빨랫줄을 담았습니다. 빨랫줄에는 산타의 빨간 옷과 바지, 모자, 긴 양말이 나란히 널려 있고, 크림색 스웨터를 입은 산타가 마지막 양말을 집게로 집어 답니다. 옆에서는 어린 순록이 양말 하나를 물고 가만히 올려다보고, 앞쪽 나무 빨랫통에는 빨래판과 하얀 거품이 소복합니다. 뒤로는 눈을 인 지붕과 화환을 건 문, 노란 불이 켜진 창문이 있는 작은 오두막이 서 있고, 창 안에서는 요정이 손을 흔듭니다. 눈을 인 소나무가 좌우를 감싸고, 보랏빛 저녁 하늘에는 낮은 달과 눈송이가 흩날립니다. 아래쪽에는 MERRY CHRISTMAS와 메리 크리스마스가 놓입니다. 여백을 넉넉히 두어 잘라도 그림이 상하지 않습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-storybook-07-laundry/p1.jpg",
+     "small": "/cards/postcard-storybook-07-laundry/p1.jpg",
+     "print": "/cards/postcard-storybook-07-laundry/p1-print.jpg",
+     "social": "/cards/postcard-storybook-07-laundry/p1.jpg",
+     "download": "/cards/postcard-storybook-07-laundry/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. 산타가 빨래를 널고 있는 눈 내리는 마당을 작은 크기에 그대로 담았습니다. 빨간 옷과 양말이 걸린 빨랫줄, 양말을 문 순록, 거품이 인 빨랫통, 불 켜진 오두막 창문이 한눈에 들어옵니다. 작은 크기라 짧은 안부를 적어 건네기 좋고 A7 봉투에 쏙 들어갑니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-storybook-07-laundry/p2.jpg",
+     "small": "/cards/postcard-storybook-07-laundry/p2.jpg",
+     "print": "/cards/postcard-storybook-07-laundry/p2-print.jpg",
+     "social": "/cards/postcard-storybook-07-laundry/p2.jpg",
+     "download": "/cards/postcard-storybook-07-laundry/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-04-stocking",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 수채화 크리스마스 양말 컷 엽서",
+   "desc": "홀리 잎과 눈송이 무늬를 넣은 빨간 크리스마스 양말을 수채화 질감으로 담아, 바깥 점선을 따라 가위로 오려 쓰는 컷 엽서예요. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "컷엽서",
+    "양말",
+    "동화책",
+    "수채화"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-04-stocking/cover.jpg",
+   "thumb": "/cards/postcard-cut-04-stocking/cover.jpg",
+   "og": "/cards/postcard-cut-04-stocking/og.jpg",
+   "promo": "/cards/postcard-cut-04-stocking/p1.jpg",
+   "setPdf": "/cards/postcard-cut-04-stocking/set.pdf",
+   "downloadName": "postcard-cut-04-stocking-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-08T21:34:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장 · 컷 엽서 2장",
+     "story": "A4 가로 한 장에 컷 엽서가 두 장 나란히 들어 있습니다. 바깥 점선을 따라 가위로 오리면 크리스마스 양말 모양 그대로의 엽서 두 장이 됩니다. 빨간 니트 양말은 크림색 리본 목이 두툼하고, 발끝과 뒤꿈치는 크림색 천으로 마감했습니다. 다리 중간에는 크림색 눈송이 무늬가 가로로 이어지고, 목 오른쪽에는 초록 홀리 잎과 빨간 열매 세 알이 달렸습니다. 넓은 크림색 목에는 MERRY CHRISTMAS가 붉은 글씨로 놓여 있습니다. 오릴 때는 점선 바깥으로 조금 여유를 두고 자르면 그림이 잘리지 않습니다. 뒤쪽 흰 면에는 메시지를 적어 그대로 건네면 됩니다. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 잘 나옵니다.",
+     "preview": "/cards/postcard-cut-04-stocking/p1.jpg",
+     "small": "/cards/postcard-cut-04-stocking/p1.jpg",
+     "print": "/cards/postcard-cut-04-stocking/p1-print.jpg",
+     "social": "/cards/postcard-cut-04-stocking/p1.jpg",
+     "download": "/cards/postcard-cut-04-stocking/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "xmas-set-04-santa-laundry",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 수채화 산타의 빨래날 카드 세트",
+   "desc": "눈 내리는 저녁 마당에서 산타가 빨래를 널고 순록이 곁을 지키는 장면을 수채화와 색연필 질감으로 담은 가로 접는 카드와 맞춤 봉투를 한 세트로 담았어요. A4 세로 두 장으로, 1페이지는 카드 두 장, 2페이지는 카드가 쏙 들어가는 봉투 전개도입니다.",
+   "tags": [
+    "크리스마스",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "동화책",
+    "수채화",
+    "산타",
+    "겨울"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/xmas-set-04-santa-laundry/cover.jpg",
+   "thumb": "/cards/xmas-set-04-santa-laundry/cover.jpg",
+   "og": "/cards/xmas-set-04-santa-laundry/og.jpg",
+   "promo": "/cards/xmas-set-04-santa-laundry/p1.jpg",
+   "setPdf": "/cards/xmas-set-04-santa-laundry/set.pdf",
+   "downloadName": "xmas-set-04-santa-laundry-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-08T21:36:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "완성 94×132mm (A4 세로 1장에 2장)",
+     "story": "A4 세로 한 장에 펼친 카드(188×132mm) 두 장이 위아래로 들어 있습니다. 바깥 실선을 따라 두 장을 자르고 가운데 점선에서 반으로 접으면 94×132mm 카드 두 장이 됩니다. 오른쪽 면은 눈 내리는 저녁 마당에서 산타가 빨래를 널고 있는 모습이 세로로 앞표지를 채우고, 그 아래 크림색 띠에 MERRY CHRISTMAS와 메리 크리스마스 인사가 놓여 있습니다. 빨랫줄에는 빨간 옷과 바지, 양말이 눈을 맞으며 걸렸고, 크림색 스웨터를 입은 산타가 두 손을 들어 마지막 양말을 집게로 집습니다. 옆의 어린 순록이 고개를 들어 바라보고, 앞에는 빨랫통과 집게 바구니가 놓였습니다. 왼쪽 면은 크림 바탕에 작은 전나무 세 그루와 별·눈송이, 라라시스터 표기만 담은 심플한 뒷표지입니다. 앞표지가 겉으로 나오도록 반 접으면 안쪽은 흰 면 그대로 남아 손으로 인사말을 적을 수 있어요. 147×107mm 봉투에 가로로 넣어 보내세요. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 접었을 때 모양이 잘 섭니다.",
+     "preview": "/cards/xmas-set-04-santa-laundry/p1.jpg",
+     "small": "/cards/xmas-set-04-santa-laundry/p1.jpg",
+     "print": "/cards/xmas-set-04-santa-laundry/p1-print.jpg",
+     "social": "/cards/xmas-set-04-santa-laundry/p1.jpg",
+     "download": "/cards/xmas-set-04-santa-laundry/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "완성 147×107mm",
+     "story": "접은 카드가 가로로 쏙 들어가는 맞춤 봉투 전개도입니다. 중심을 기준으로 앞판 147×107mm, 위쪽 뚜껑 34mm, 양옆 풀칠 날개 15mm, 아래 뒷판 104mm(아래 양쪽 4mm 테이퍼)로 잡았습니다. 바깥 실선을 따라 오리고 점선을 따라 접은 뒤 양옆 날개와 아래 날개 안쪽에 풀칠해 붙이면 완성 147×107mm 봉투가 됩니다. 앞면 왼쪽 위에는 카드 앞표지 작은 그림, 오른쪽 위에는 우표 자리(STAMP) 점선 칸, 아래에는 To.와 쓰기 선 세 줄, 가운데에는 라라시스터 표기가 있어요. 뚜껑 가운데는 손가락으로 벌리기 쉽도록 오목하게 파 두었습니다. 접는 선을 손톱이나 자로 한 번 눌러 접으면 모서리가 반듯하게 섭니다.",
+     "preview": "/cards/xmas-set-04-santa-laundry/p2.jpg",
+     "small": "/cards/xmas-set-04-santa-laundry/p2.jpg",
+     "print": "/cards/xmas-set-04-santa-laundry/p2-print.jpg",
+     "social": "/cards/xmas-set-04-santa-laundry/p2.jpg",
+     "download": "/cards/xmas-set-04-santa-laundry/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-rect-08-boarding-pass-3",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "boarding": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "북극행 급행 열차·순록 항공·우편 썰매 보딩패스 카드 3종",
+   "desc": "북극 급행 열차·순록 항공·북극 우편 썰매 티켓을 한 장에 담은 레트로 보딩패스 카드예요. A4 세로 한 장에 3장이 들어 있어 오려서 이름과 한마디를 적어 건넵니다.",
+   "tags": [
+    "크리스마스",
+    "보딩패스",
+    "티켓",
+    "카드",
+    "레트로",
+    "북극"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-rect-08-boarding-pass-3/cover.jpg",
+   "thumb": "/cards/postcard-rect-08-boarding-pass-3/cover.jpg",
+   "og": "/cards/postcard-rect-08-boarding-pass-3/og.jpg",
+   "promo": "/cards/postcard-rect-08-boarding-pass-3/p1.jpg",
+   "setPdf": "/cards/postcard-rect-08-boarding-pass-3/set.pdf",
+   "downloadName": "postcard-rect-08-boarding-pass-3-a4-1p.pdf",
+   "sizes": "A4 세로 1장 · 보딩패스 카드 3장 (178×73mm)",
+   "updated": "2026-12-08T21:32:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "보딩패스 카드",
+     "spec": "A4 세로 1장 · 보딩패스 카드 3장 (178×73mm)",
+     "story": "A4 세로 한 장에 레트로 티켓 모양의 보딩패스 카드가 위아래로 3장 놓여 있습니다. 점선을 따라 오린 뒤 뒤쪽 빈 면에 이름과 한마디를 적어 건네세요. 첫 장은 NORTH POLE EXPRESS, 우리 집에서 산타 마을로 가는 북극 급행 열차 표로 짙은 초록 띠가 가장자리를 두릅니다. 둘째는 REINDEER AIRWAYS, 산타 마을에서 우리 집으로 오는 순록 항공 표입니다. 셋째는 POLAR POST SLEIGH, 북극 우편국에서 우리 집으로 오는 북극 우편 썰매 표입니다. 세 장 모두 GATE와 SEAT, 탑승 시각과 PASSENGER가 적혀 있고 아래에는 MERRY CHRISTMAS 인사가 놓여 있습니다. 카드 한 장은 약 178×73mm입니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색과 크기가 가장 정확합니다.",
+     "preview": "/cards/postcard-rect-08-boarding-pass-3/p1.jpg",
+     "small": "/cards/postcard-rect-08-boarding-pass-3/p1.jpg",
+     "print": "/cards/postcard-rect-08-boarding-pass-3/p1-print.jpg",
+     "social": "/cards/postcard-rect-08-boarding-pass-3/p1.jpg",
+     "download": "/cards/postcard-rect-08-boarding-pass-3/set.pdf"
+    }
+   ]
   }
  ]
 }
