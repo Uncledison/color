@@ -10107,6 +10107,154 @@
      "download": "/cards/xmas-set-08-library/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-12-carol",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 오일파스텔 크리스마스 엽서 — 눈 내리는 숲의 캐럴 합창단",
+   "desc": "눈 쌓인 숲속 빈터에서 등불을 단 전나무 아래 모여 노래하는 부엉이·다람쥐·고슴도치·여우를 오일파스텔과 크레파스로 담은 엽서예요. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "동화책",
+    "오일파스텔",
+    "동물",
+    "캐럴",
+    "겨울"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-12-carol/cover.jpg",
+   "thumb": "/cards/postcard-storybook-12-carol/cover.jpg",
+   "og": "/cards/postcard-storybook-12-carol/og.jpg",
+   "promo": "/cards/postcard-storybook-12-carol/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-12-carol/set.pdf",
+   "downloadName": "postcard-storybook-12-carol-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-09T04:40:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 크리스마스 이브 저녁, 눈 쌓인 숲속 빈터에 모인 숲속 동물 합창단을 오일파스텔과 크레파스로 그렸습니다. 큰 전나무에는 조그만 등불이 주렁주렁 매달리고 꼭대기에 별 하나가 반짝입니다. 나무 상자 위에 올라선 부엉이 선생님이 지휘봉을 높이 들고, 빨간 목도리를 두른 다람쥐가 악보를 펼쳐 들고 눈을 감은 채 노래합니다. 초록 목도리의 고슴도치는 작은 등불을 들어 올리고, 파란 목도리의 여우는 금빛 나팔을 불며 함께 화음을 맞춥니다. 눈은 소복소복 내리고, 나무 뒤로는 불이 켜진 오두막과 굴뚝 연기가 보이는 보랏빛 저녁입니다. 아래쪽에는 MERRY CHRISTMAS와 메리 크리스마스가 놓입니다. 여백을 넉넉히 두어 잘라도 그림이 상하지 않습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 크레파스의 따뜻한 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-storybook-12-carol/p1.jpg",
+     "small": "/cards/postcard-storybook-12-carol/p1.jpg",
+     "print": "/cards/postcard-storybook-12-carol/p1-print.jpg",
+     "social": "/cards/postcard-storybook-12-carol/p1.jpg",
+     "download": "/cards/postcard-storybook-12-carol/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. 등불을 단 전나무 아래에서 노래하는 부엉이·다람쥐·고슴도치·여우를 작은 크기에 그대로 담았습니다. 작은 크기라 짧은 안부를 적어 건네기 좋고 A7 봉투에 쏙 들어갑니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 크레파스의 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-storybook-12-carol/p2.jpg",
+     "small": "/cards/postcard-storybook-12-carol/p2.jpg",
+     "print": "/cards/postcard-storybook-12-carol/p2-print.jpg",
+     "social": "/cards/postcard-storybook-12-carol/p2.jpg",
+     "download": "/cards/postcard-storybook-12-carol/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-09-horn",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 오일파스텔 크리스마스 나팔 컷 엽서",
+   "desc": "리본과 호랑가시나무로 꾸민 금빛 크리스마스 나팔을 오일파스텔로 담아, 바깥 점선을 따라 가위로 오려 쓰는 컷 엽서예요. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "컷엽서",
+    "나팔",
+    "오일파스텔",
+    "동화책"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-09-horn/cover.jpg",
+   "thumb": "/cards/postcard-cut-09-horn/cover.jpg",
+   "og": "/cards/postcard-cut-09-horn/og.jpg",
+   "promo": "/cards/postcard-cut-09-horn/p1.jpg",
+   "setPdf": "/cards/postcard-cut-09-horn/set.pdf",
+   "downloadName": "postcard-cut-09-horn-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-09T04:41:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장 · 컷 엽서 2장",
+     "story": "A4 가로 한 장에 컷 엽서가 두 장 나란히 들어 있습니다. 바깥 점선을 따라 가위로 오리면 크리스마스 나팔 모양 그대로의 엽서 두 장이 됩니다. 금빛 나팔이 아래로 크게 말려 고리를 그리고 오른쪽 아래로 나팔 입구가 넓게 열려 있습니다. 가운데에는 크림색 새틴 리본을 커다란 나비 매듭으로 묶고, 매듭 뒤로 붉은 열매를 단 호랑가시나무 잎을 꽂았습니다. 매듭에서 실 하나가 늘어져 작은 크림색 이름표를 달았고, 그 위에 MERRY CHRISTMAS가 붉은 손글씨로 놓여 있습니다. 나팔 고리 위쪽에는 눈이 소복이 앉아 있습니다. 오릴 때는 점선 바깥으로 조금 여유를 두고 자르면 그림이 잘리지 않습니다. 뒤쪽 흰 면에는 메시지를 적어 그대로 건네면 됩니다. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 크레파스의 색이 가장 잘 나옵니다.",
+     "preview": "/cards/postcard-cut-09-horn/p1.jpg",
+     "small": "/cards/postcard-cut-09-horn/p1.jpg",
+     "print": "/cards/postcard-cut-09-horn/p1-print.jpg",
+     "social": "/cards/postcard-cut-09-horn/p1.jpg",
+     "download": "/cards/postcard-cut-09-horn/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "xmas-set-09-carol",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 오일파스텔 숲속 캐럴 합창단 카드 세트",
+   "desc": "등불을 단 전나무 아래 숲속 동물 합창단을 오일파스텔로 담은 가로 접는 카드와 맞춤 봉투를 한 세트로 담았어요. A4 세로 두 장으로, 1페이지는 카드 두 장, 2페이지는 카드가 쏙 들어가는 봉투 전개도입니다.",
+   "tags": [
+    "크리스마스",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "오일파스텔",
+    "동물",
+    "캐럴"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/xmas-set-09-carol/cover.jpg",
+   "thumb": "/cards/xmas-set-09-carol/cover.jpg",
+   "og": "/cards/xmas-set-09-carol/og.jpg",
+   "promo": "/cards/xmas-set-09-carol/p1.jpg",
+   "setPdf": "/cards/xmas-set-09-carol/set.pdf",
+   "downloadName": "xmas-set-09-carol-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-09T04:42:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "완성 94×132mm (A4 세로 1장에 2장)",
+     "story": "A4 세로 한 장에 펼친 카드(188×132mm) 두 장이 위아래로 들어 있습니다. 바깥 실선을 따라 두 장을 자르고 가운데 점선에서 반으로 접으면 94×132mm 카드 두 장이 됩니다. 오른쪽 면은 등불을 매단 큰 전나무 아래 숲속 합창단을 가까이에서 그린 세로 그림이 앞표지를 채우고, 그 아래 크림색 띠에 MERRY CHRISTMAS와 메리 크리스마스 인사가 놓여 있습니다. 부엉이 선생님은 나무 상자 위에서 지휘봉을 높이 들고, 빨간 목도리의 다람쥐는 악보를 펼쳐 들고 노래하며, 고슴도치는 작은 등불을 들어 올리고, 여우는 금빛 나팔을 불어 등불 빛을 받습니다. 눈이 소복소복 내리고 별이 뜬 보랏빛 밤하늘이 나뭇가지 사이로 보입니다. 왼쪽 면은 크림 바탕에 작은 전나무 세 그루와 별·눈송이, 라라시스터 표기만 담은 심플한 뒷표지입니다. 앞표지가 겉으로 나오도록 반 접으면 안쪽은 흰 면 그대로 남아 손으로 인사말을 적을 수 있어요. 147×107mm 봉투에 가로로 넣어 보내세요. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 접었을 때 모양이 잘 섭니다.",
+     "preview": "/cards/xmas-set-09-carol/p1.jpg",
+     "small": "/cards/xmas-set-09-carol/p1.jpg",
+     "print": "/cards/xmas-set-09-carol/p1-print.jpg",
+     "social": "/cards/xmas-set-09-carol/p1.jpg",
+     "download": "/cards/xmas-set-09-carol/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "완성 147×107mm",
+     "story": "접은 카드가 가로로 쏙 들어가는 맞춤 봉투 전개도입니다. 중심을 기준으로 앞판 147×107mm, 위쪽 뚜껑 34mm, 양옆 풀칠 날개 15mm, 아래 뒷판 104mm(아래 양쪽 4mm 테이퍼)로 잡았습니다. 바깥 실선을 따라 오리고 점선을 따라 접은 뒤 양옆 날개와 아래 날개 안쪽에 풀칠해 붙이면 완성 147×107mm 봉투가 됩니다. 앞면 왼쪽 위에는 카드 앞표지 작은 그림, 오른쪽 위에는 우표 자리(STAMP) 점선 칸, 아래에는 To.와 쓰기 선 세 줄, 가운데에는 라라시스터 표기가 있어요. 뚜껑 가운데는 손가락으로 벌리기 쉽도록 오목하게 파 두었습니다. 접는 선을 손톱이나 자로 한 번 눌러 접으면 모서리가 반듯하게 섭니다.",
+     "preview": "/cards/xmas-set-09-carol/p2.jpg",
+     "small": "/cards/xmas-set-09-carol/p2.jpg",
+     "print": "/cards/xmas-set-09-carol/p2-print.jpg",
+     "social": "/cards/xmas-set-09-carol/p2.jpg",
+     "download": "/cards/xmas-set-09-carol/set.pdf"
+    }
+   ]
   }
  ]
 }
