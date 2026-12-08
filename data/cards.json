@@ -10255,6 +10255,249 @@
      "download": "/cards/xmas-set-09-carol/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-13-radio",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 수채화 크리스마스 엽서 — 마을 방송국의 크리스마스 이브",
+   "desc": "크리스마스 이브 마을 방송국의 작은 스튜디오를 수채화와 색연필로 담은 엽서예요. 마이크 앞에서 이야기하는 진행자 할아버지와 대본을 든 꼬마 기자, 등불을 단 작은 트리와 눈 내리는 창가가 함께 있습니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "동화책",
+    "수채화",
+    "인물",
+    "방송국",
+    "겨울"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-13-radio/cover.jpg",
+   "thumb": "/cards/postcard-storybook-13-radio/cover.jpg",
+   "og": "/cards/postcard-storybook-13-radio/og.jpg",
+   "promo": "/cards/postcard-storybook-13-radio/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-13-radio/set.pdf",
+   "downloadName": "postcard-storybook-13-radio-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-09T05:16:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 크리스마스 이브, 마을 방송국의 작은 스튜디오를 수채화와 색연필로 그렸습니다. 머리에 커다란 헤드폰을 쓴 진행자 할아버지는 마이크 앞에서 한 손을 들어 이야기하고, 옆에 선 꼬마 기자 미나는 종이를 두 손으로 들고 환하게 웃습니다. 나무 탁자 위에는 보온병과 쿠키가 놓인 접시, 작은 화분에 심은 크리스마스 트리에는 따뜻한 등불이 주렁주렁 달렸습니다. 뒤쪽 창가에는 눈이 소복이 쌓이고, 창밖으로는 눈 덮인 마을 지붕과 교회 첨탑, 어두운 전나무가 보이며 보랏빛 저녁 하늘에 별이 몇 점 떠 있습니다. 아래쪽에는 MERRY CHRISTMAS와 메리 크리스마스가 놓여 크리스마스 카드임이 한눈에 드러납니다. 여백을 넉넉히 두어 잘라도 그림이 상하지 않습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 수채화의 부드러운 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-storybook-13-radio/p1.jpg",
+     "small": "/cards/postcard-storybook-13-radio/p1.jpg",
+     "print": "/cards/postcard-storybook-13-radio/p1-print.jpg",
+     "social": "/cards/postcard-storybook-13-radio/p1.jpg",
+     "download": "/cards/postcard-storybook-13-radio/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. 마이크 앞의 진행자 할아버지와 대본을 든 꼬마 기자 미나, 등불을 단 작은 트리와 눈 내리는 창가를 작은 크기에 그대로 담았습니다. 작은 크기라 짧은 안부를 적어 건네기 좋고 A7 봉투에 쏙 들어갑니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색연필의 결이 가장 잘 살아납니다.",
+     "preview": "/cards/postcard-storybook-13-radio/p2.jpg",
+     "small": "/cards/postcard-storybook-13-radio/p2.jpg",
+     "print": "/cards/postcard-storybook-13-radio/p2-print.jpg",
+     "social": "/cards/postcard-storybook-13-radio/p2.jpg",
+     "download": "/cards/postcard-storybook-13-radio/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-10-radio",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 수채화 빈티지 라디오 컷 엽서",
+   "desc": "호랑가시와 리본, 눈을 얹은 빈티지 나무 라디오를 수채화로 담아, 바깥 점선을 따라 가위로 오려 쓰는 컷 엽서예요. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "컷엽서",
+    "라디오",
+    "수채화",
+    "동화책"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-10-radio/cover.jpg",
+   "thumb": "/cards/postcard-cut-10-radio/cover.jpg",
+   "og": "/cards/postcard-cut-10-radio/og.jpg",
+   "promo": "/cards/postcard-cut-10-radio/p1.jpg",
+   "setPdf": "/cards/postcard-cut-10-radio/set.pdf",
+   "downloadName": "postcard-cut-10-radio-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-09T05:19:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장 · 컷 엽서 2장",
+     "story": "A4 가로 한 장에 컷 엽서가 두 장 나란히 들어 있습니다. 바깥 점선을 따라 가위로 오리면 빈티지 라디오 모양 그대로의 엽서 두 장이 됩니다. 둥근 나무결 몸체에 크림색 천 스피커가 넓게 자리하고, 오른쪽에는 작은 눈금창과 나무 손잡이 두 개가 달려 있습니다. 라디오 위에는 눈이 소복이 앉고, 호랑가시 잎 세 장과 빨간 열매, 새빨간 리본이 매듭을 짓고 있습니다. 손잡이에 매단 크림색 이름표에는 MERRY CHRISTMAS와 메리 크리스마스가 붉은 손글씨로 적혀 있습니다. 오릴 때는 점선 바깥으로 조금 여유를 두고 자르면 그림이 잘리지 않습니다. 뒤쪽 흰 면에는 메시지를 적어 그대로 건네면 됩니다. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 수채화의 나무결이 가장 잘 나옵니다.",
+     "preview": "/cards/postcard-cut-10-radio/p1.jpg",
+     "small": "/cards/postcard-cut-10-radio/p1.jpg",
+     "print": "/cards/postcard-cut-10-radio/p1-print.jpg",
+     "social": "/cards/postcard-cut-10-radio/p1.jpg",
+     "download": "/cards/postcard-cut-10-radio/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "xmas-set-10-radio",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 수채화 마을 방송국 카드 세트",
+   "desc": "마이크 앞에서 손을 흔드는 진행자 할아버지와 대본을 든 꼬마 기자를 수채화로 담은 가로 접는 카드와 맞춤 봉투를 한 세트로 담았어요. A4 세로 두 장으로, 1페이지는 카드 두 장, 2페이지는 카드가 쏙 들어가는 봉투 전개도입니다.",
+   "tags": [
+    "크리스마스",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "수채화",
+    "인물",
+    "방송국"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/xmas-set-10-radio/cover.jpg",
+   "thumb": "/cards/xmas-set-10-radio/cover.jpg",
+   "og": "/cards/xmas-set-10-radio/og.jpg",
+   "promo": "/cards/xmas-set-10-radio/p1.jpg",
+   "setPdf": "/cards/xmas-set-10-radio/set.pdf",
+   "downloadName": "xmas-set-10-radio-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-09T05:20:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "완성 94×132mm (A4 세로 1장에 2장)",
+     "story": "A4 세로 한 장에 펼친 카드(188×132mm) 두 장이 위아래로 들어 있습니다. 바깥 실선을 따라 두 장을 자르고 가운데 점선에서 반으로 접으면 94×132mm 카드 두 장이 됩니다. 오른쪽 면은 마이크 앞에서 손을 흔드는 진행자 할아버지와 대본을 든 꼬마 기자 미나를 가까이에서 그린 세로 그림이 앞표지를 채우고, 그 아래 크림색 띠에 MERRY CHRISTMAS와 메리 크리스마스 인사가 놓여 있습니다. 할아버지는 헤드폰을 쓰고 니트 조끼 위에 나비넥타이를 매었고, 미나는 리본을 단 양갈래 머리에 목도리를 두르고 있습니다. 사이로 작은 크리스마스 트리와 따뜻한 스탠드 불빛, 눈 내리는 창가가 보입니다. 왼쪽 면은 크림 바탕에 작은 전나무 세 그루와 별·눈송이, 라라시스터 표기만 담은 심플한 뒷표지입니다. 앞표지가 겉으로 나오도록 반 접으면 안쪽은 흰 면 그대로 남아 손으로 인사말을 적을 수 있어요. 147×107mm 봉투에 가로로 넣어 보내세요. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 접었을 때 모양이 잘 섭니다.",
+     "preview": "/cards/xmas-set-10-radio/p1.jpg",
+     "small": "/cards/xmas-set-10-radio/p1.jpg",
+     "print": "/cards/xmas-set-10-radio/p1-print.jpg",
+     "social": "/cards/xmas-set-10-radio/p1.jpg",
+     "download": "/cards/xmas-set-10-radio/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "완성 147×107mm",
+     "story": "접은 카드가 가로로 쏙 들어가는 맞춤 봉투 전개도입니다. 중심을 기준으로 앞판 147×107mm, 위쪽 뚜껑 34mm, 양옆 풀칠 날개 15mm, 아래 뒷판 104mm(아래 양쪽 4mm 테이퍼)로 잡았습니다. 바깥 실선을 따라 오리고 점선을 따라 접은 뒤 양옆 날개와 아래 날개 안쪽에 풀칠해 붙이면 완성 147×107mm 봉투가 됩니다. 앞면 왼쪽 위에는 카드 앞표지 작은 그림, 오른쪽 위에는 우표 자리(STAMP) 점선 칸, 아래에는 To.와 쓰기 선 세 줄, 가운데에는 라라시스터 표기가 있어요. 뚜껑 가운데는 손가락으로 벌리기 쉽도록 오목하게 파 두었습니다. 접는 선을 손톱이나 자로 한 번 눌러 접으면 모서리가 반듯하게 섭니다.",
+     "preview": "/cards/xmas-set-10-radio/p2.jpg",
+     "small": "/cards/xmas-set-10-radio/p2.jpg",
+     "print": "/cards/xmas-set-10-radio/p2-print.jpg",
+     "social": "/cards/xmas-set-10-radio/p2.jpg",
+     "download": "/cards/xmas-set-10-radio/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-rect-10-boarding-pass-5",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "boarding": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "북극행 펭귄 빙산 유람선·진저브레드 기차·오로라 썰매 보딩패스 카드 3종",
+   "desc": "펭귄 빙산 유람선·진저브레드 기차·오로라 썰매 티켓을 한 장에 담은 레트로 보딩패스 카드예요. A4 세로 한 장에 3장이 들어 있어 오려서 이름과 한마디를 적어 건넵니다.",
+   "tags": [
+    "크리스마스",
+    "보딩패스",
+    "티켓",
+    "카드",
+    "레트로",
+    "북극"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-rect-10-boarding-pass-5/cover.jpg",
+   "thumb": "/cards/postcard-rect-10-boarding-pass-5/cover.jpg",
+   "og": "/cards/postcard-rect-10-boarding-pass-5/og.jpg",
+   "promo": "/cards/postcard-rect-10-boarding-pass-5/p1.jpg",
+   "setPdf": "/cards/postcard-rect-10-boarding-pass-5/set.pdf",
+   "downloadName": "postcard-rect-10-boarding-pass-5-a4-1p.pdf",
+   "sizes": "A4 세로 1장 · 보딩패스 카드 3장 (178×73mm)",
+   "updated": "2026-12-09T05:17:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "보딩패스 카드",
+     "spec": "A4 세로 1장 · 보딩패스 카드 3장 (178×73mm)",
+     "story": "A4 세로 한 장에 레트로 티켓 모양의 보딩패스 카드가 위아래로 3장 놓여 있습니다. 점선을 따라 오린 뒤 뒤쪽 빈 면에 이름과 한마디를 적어 건네세요. 첫 장은 PENGUIN ICE CRUISE, 빙하 항구에서 산타 마을로 가는 펭귄 빙산 유람선 표로 차가운 푸른 띠를 두르고 있습니다. 둘째는 GINGERBREAD EXPRESS, 시나몬 역에서 산타 마을로 가는 진저브레드 기차 표로 따뜻한 진저브레드 갈색 띠를 두릅니다. 셋째는 AURORA SLEIGH, 별빛 언덕에서 산타 마을로 가는 오로라 썰매 표로 보랏빛 띠를 두르고 위아래에 에어메일 무늬가 있습니다. 세 장 모두 왼쪽에 절취선으로 나뉜 스텁이 있어 GATE와 SEAT, 티켓 번호가 적혀 있고, 오른쪽에는 출발지와 도착지, 탑승객, 날짜, 탑승 시각, 좌석 등급과 바코드가 놓여 있습니다. 아래쪽에는 MERRY CHRISTMAS와 메리 크리스마스 인사가 작게 들어 있습니다. 실제 크기(100%)로 인쇄하면 카드 한 장이 약 178×73mm가 됩니다.",
+     "preview": "/cards/postcard-rect-10-boarding-pass-5/p1.jpg",
+     "small": "/cards/postcard-rect-10-boarding-pass-5/p1.jpg",
+     "print": "/cards/postcard-rect-10-boarding-pass-5/p1-print.jpg",
+     "social": "/cards/postcard-rect-10-boarding-pass-5/p1.jpg",
+     "download": "/cards/postcard-rect-10-boarding-pass-5/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-hongssari-01-xmas",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "전통 민화 크리스마스 엽서 — 7월 홍싸리, 홍싸리와 멧돼지",
+   "desc": "붉은 싸리꽃 홍싸리와 눈을 얹은 멧돼지, 매달린 장식과 작은 등불을 전통 민화로 담은 엽서예요. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "민화",
+    "홍싸리",
+    "멧돼지",
+    "겨울",
+    "전통"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-hongssari-01-xmas/cover.jpg",
+   "thumb": "/cards/postcard-hongssari-01-xmas/cover.jpg",
+   "og": "/cards/postcard-hongssari-01-xmas/og.jpg",
+   "promo": "/cards/postcard-hongssari-01-xmas/p1.jpg",
+   "setPdf": "/cards/postcard-hongssari-01-xmas/set.pdf",
+   "downloadName": "postcard-hongssari-01-xmas-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-09T05:18:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 7월의 붉은 싸리꽃, 홍싸리를 겨울 민화로 그린 엽서입니다. 굵은 먹선으로 그린 홍싸리 가지가 왼쪽 아래에서 길게 뻗어 화면을 감싸고, 잔가지마다 작은 잎과 붉은 꽃송이가 주렁주렁 달렸습니다. 눈 덮인 땅에는 까칠한 갈기의 멧돼지가 서 있고, 등과 주둥이, 잎 위에 눈이 소복이 얹혔습니다. 위쪽 가지에는 짧은 실로 매단 둥근 장식 세 개와 별 장식 하나가 흔들리고, 오른쪽 아래 눈더미 위에는 술을 단 작은 등불이 놓여 있습니다. 아래쪽 한지 바탕에는 MERRY CHRISTMAS와 메리 크리스마스가 놓입니다. 한지 느낌의 따뜻한 종이에 실제 크기(100%)로 인쇄하면 민화의 색이 가장 잘 어울립니다.",
+     "preview": "/cards/postcard-hongssari-01-xmas/p1.jpg",
+     "small": "/cards/postcard-hongssari-01-xmas/p1.jpg",
+     "print": "/cards/postcard-hongssari-01-xmas/p1-print.jpg",
+     "social": "/cards/postcard-hongssari-01-xmas/p1.jpg",
+     "download": "/cards/postcard-hongssari-01-xmas/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. 홍싸리 가지와 멧돼지, 매달린 장식과 작은 등불을 작은 크기에 그대로 담았습니다. 작은 크기라 짧은 안부를 적어 건네기 좋고 A7 봉투에 쏙 들어갑니다. 한지 느낌 종이에 실제 크기(100%)로 인쇄하면 더 잘 어울립니다.",
+     "preview": "/cards/postcard-hongssari-01-xmas/p2.jpg",
+     "small": "/cards/postcard-hongssari-01-xmas/p2.jpg",
+     "print": "/cards/postcard-hongssari-01-xmas/p2-print.jpg",
+     "social": "/cards/postcard-hongssari-01-xmas/p2.jpg",
+     "download": "/cards/postcard-hongssari-01-xmas/set.pdf"
+    }
+   ]
   }
  ]
 }
