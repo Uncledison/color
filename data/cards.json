@@ -9359,6 +9359,210 @@
      "download": "/cards/postcard-rect-08-boarding-pass-3/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-08-feeder",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 과슈 크리스마스 엽서 — 눈 내리는 숲의 새 모이통",
+   "desc": "눈 내리는 겨울 숲, 나뭇가지에 매달린 작은 나무 모이통에 모여든 새와 다람쥐를 매트 과슈 질감으로 담은 엽서예요. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "동화책",
+    "과슈",
+    "겨울",
+    "새",
+    "모이통",
+    "눈"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-08-feeder/cover.jpg",
+   "thumb": "/cards/postcard-storybook-08-feeder/cover.jpg",
+   "og": "/cards/postcard-storybook-08-feeder/og.jpg",
+   "promo": "/cards/postcard-storybook-08-feeder/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-08-feeder/set.pdf",
+   "downloadName": "postcard-storybook-08-feeder-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-08T23:16:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 눈 내리는 겨울 숲 한가운데, 나뭇가지에 매달린 작은 나무 모이통을 담았습니다. 눈을 인 지붕과 둥근 구멍, 짧은 앉음대가 있는 모이통에는 배가 붉은 새 두 마리가 앉아 있고, 푸른 날개에 노란 가슴을 가진 작은 새가 옆면에 매달려 있습니다. 가지 위에서는 다람쥐가 도토리를 두 앞발에 쥐고 고개를 갸웃하며 내려다보고, 모이통 옆에는 홀리 잎과 빨간 열매로 엮은 작은 리스가 달렸습니다. 눈 위에는 씨앗 몇 알이 흩어져 있고, 눈을 인 전나무가 좌우를 감싸며, 멀리 오두막의 노란 창문과 굴뚝 연기가 보입니다. 보랏빛 저녁 하늘에는 낮은 달과 눈송이가 흩날립니다. 아래쪽에는 MERRY CHRISTMAS와 메리 크리스마스가 놓입니다. 여백을 넉넉히 두어 잘라도 그림이 상하지 않습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-storybook-08-feeder/p1.jpg",
+     "small": "/cards/postcard-storybook-08-feeder/p1.jpg",
+     "print": "/cards/postcard-storybook-08-feeder/p1-print.jpg",
+     "social": "/cards/postcard-storybook-08-feeder/p1.jpg",
+     "download": "/cards/postcard-storybook-08-feeder/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. 눈 내리는 겨울 숲의 새 모이통을 작은 크기에 그대로 담았습니다. 배가 붉은 새와 매달린 작은 새, 도토리를 든 다람쥐, 홀리 리스와 불 켜진 오두막 창문이 한눈에 들어옵니다. 작은 크기라 짧은 안부를 적어 건네기 좋고 A7 봉투에 쏙 들어갑니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-storybook-08-feeder/p2.jpg",
+     "small": "/cards/postcard-storybook-08-feeder/p2.jpg",
+     "print": "/cards/postcard-storybook-08-feeder/p2-print.jpg",
+     "social": "/cards/postcard-storybook-08-feeder/p2.jpg",
+     "download": "/cards/postcard-storybook-08-feeder/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-05-feeder",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 과슈 크리스마스 새 모이통 컷 엽서",
+   "desc": "눈을 인 지붕과 홀리 열매를 단 작은 나무 모이통과 그 위에 앉은 겨울 새를 매트 과슈 질감으로 담아, 바깥 점선을 따라 가위로 오려 쓰는 컷 엽서예요. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "컷엽서",
+    "모이통",
+    "새",
+    "동화책",
+    "과슈"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-05-feeder/cover.jpg",
+   "thumb": "/cards/postcard-cut-05-feeder/cover.jpg",
+   "og": "/cards/postcard-cut-05-feeder/og.jpg",
+   "promo": "/cards/postcard-cut-05-feeder/p1.jpg",
+   "setPdf": "/cards/postcard-cut-05-feeder/set.pdf",
+   "downloadName": "postcard-cut-05-feeder-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-08T23:15:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장 · 컷 엽서 2장",
+     "story": "A4 가로 한 장에 컷 엽서가 두 장 나란히 들어 있습니다. 바깥 점선을 따라 가위로 오리면 작은 새 모이통 모양 그대로의 엽서 두 장이 됩니다. 나무 판자로 지은 집 모양 모이통은 눈을 인 뾰족한 지붕과 둥근 구멍, 짧은 앉음대를 갖추었고, 지붕 꼭대기에는 밧줄 고리가 달려 있습니다. 앉음대에는 배가 붉은 새가 한 마리 앉아 있고, 지붕 오른쪽에는 홀리 잎과 빨간 열매가 작게 달렸습니다. 앞판 나무에는 MERRY CHRISTMAS가 붉은 글씨로 놓여 있습니다. 오릴 때는 점선 바깥으로 조금 여유를 두고 자르면 그림이 잘리지 않습니다. 뒤쪽 흰 면에는 메시지를 적어 그대로 건네면 됩니다. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 잘 나옵니다.",
+     "preview": "/cards/postcard-cut-05-feeder/p1.jpg",
+     "small": "/cards/postcard-cut-05-feeder/p1.jpg",
+     "print": "/cards/postcard-cut-05-feeder/p1-print.jpg",
+     "social": "/cards/postcard-cut-05-feeder/p1.jpg",
+     "download": "/cards/postcard-cut-05-feeder/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "xmas-set-05-feeder",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 과슈 겨울 숲 새 모이통 카드 세트",
+   "desc": "눈 내리는 겨울 숲의 새 모이통에 모인 새와 다람쥐를 매트 과슈 질감으로 담은 가로 접는 카드와 맞춤 봉투를 한 세트로 담았어요. A4 세로 두 장으로, 1페이지는 카드 두 장, 2페이지는 카드가 쏙 들어가는 봉투 전개도입니다.",
+   "tags": [
+    "크리스마스",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "동화책",
+    "과슈",
+    "새",
+    "모이통"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/xmas-set-05-feeder/cover.jpg",
+   "thumb": "/cards/xmas-set-05-feeder/cover.jpg",
+   "og": "/cards/xmas-set-05-feeder/og.jpg",
+   "promo": "/cards/xmas-set-05-feeder/p1.jpg",
+   "setPdf": "/cards/xmas-set-05-feeder/set.pdf",
+   "downloadName": "xmas-set-05-feeder-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-08T23:17:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "완성 94×132mm (A4 세로 1장에 2장)",
+     "story": "A4 세로 한 장에 펼친 카드(188×132mm) 두 장이 위아래로 들어 있습니다. 바깥 실선을 따라 두 장을 자르고 가운데 점선에서 반으로 접으면 94×132mm 카드 두 장이 됩니다. 오른쪽 면은 눈 내리는 겨울 숲의 새 모이통을 가까이에서 그린 세로 그림이 앞표지를 채우고, 그 아래 크림색 띠에 MERRY CHRISTMAS와 메리 크리스마스 인사가 놓여 있습니다. 모이통 앉음대에는 배가 붉은 새가 씨앗을 물고 있고, 지붕 위에는 작은 새 한 마리가 몸을 동그랗게 말고 앉았으며, 가지 위에서는 다람쥐가 도토리를 들고 몸을 숙여 내려다봅니다. 모이통 옆에는 홀리 리스가 달렸고, 눈 위에는 씨앗이 흩어져 있으며, 뒤로는 눈을 인 전나무와 노란 창문이 켜진 오두막이 보입니다. 왼쪽 면은 크림 바탕에 작은 전나무 세 그루와 별·눈송이, 라라시스터 표기만 담은 심플한 뒷표지입니다. 앞표지가 겉으로 나오도록 반 접으면 안쪽은 흰 면 그대로 남아 손으로 인사말을 적을 수 있어요. 147×107mm 봉투에 가로로 넣어 보내세요. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 접었을 때 모양이 잘 섭니다.",
+     "preview": "/cards/xmas-set-05-feeder/p1.jpg",
+     "small": "/cards/xmas-set-05-feeder/p1.jpg",
+     "print": "/cards/xmas-set-05-feeder/p1-print.jpg",
+     "social": "/cards/xmas-set-05-feeder/p1.jpg",
+     "download": "/cards/xmas-set-05-feeder/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "완성 147×107mm",
+     "story": "접은 카드가 가로로 쏙 들어가는 맞춤 봉투 전개도입니다. 중심을 기준으로 앞판 147×107mm, 위쪽 뚜껑 34mm, 양옆 풀칠 날개 15mm, 아래 뒷판 104mm(아래 양쪽 4mm 테이퍼)로 잡았습니다. 바깥 실선을 따라 오리고 점선을 따라 접은 뒤 양옆 날개와 아래 날개 안쪽에 풀칠해 붙이면 완성 147×107mm 봉투가 됩니다. 앞면 왼쪽 위에는 카드 앞표지 작은 그림, 오른쪽 위에는 우표 자리(STAMP) 점선 칸, 아래에는 To.와 쓰기 선 세 줄, 가운데에는 라라시스터 표기가 있어요. 뚜껑 가운데는 손가락으로 벌리기 쉽도록 오목하게 파 두었습니다. 접는 선을 손톱이나 자로 한 번 눌러 접으면 모서리가 반듯하게 섭니다.",
+     "preview": "/cards/xmas-set-05-feeder/p2.jpg",
+     "small": "/cards/xmas-set-05-feeder/p2.jpg",
+     "print": "/cards/xmas-set-05-feeder/p2-print.jpg",
+     "social": "/cards/xmas-set-05-feeder/p2.jpg",
+     "download": "/cards/xmas-set-05-feeder/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-orchid-01-xmas",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "전통 민화 크리스마스 엽서 — 5월 난초, 난초와 나비",
+   "desc": "길게 뻗은 난초 잎과 연보라 난초꽃, 그 위로 날아오르는 나비와 붉은 비단 끈을 전통 민화로 담은 엽서예요. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "민화",
+    "난초",
+    "나비",
+    "겨울",
+    "전통"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-orchid-01-xmas/cover.jpg",
+   "thumb": "/cards/postcard-orchid-01-xmas/cover.jpg",
+   "og": "/cards/postcard-orchid-01-xmas/og.jpg",
+   "promo": "/cards/postcard-orchid-01-xmas/p1.jpg",
+   "setPdf": "/cards/postcard-orchid-01-xmas/set.pdf",
+   "downloadName": "postcard-orchid-01-xmas-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-08T23:18:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 5월 난초를 겨울 민화로 그린 엽서입니다. 왼쪽 아래에서 올라온 난초 잎이 길고 힘찬 곡선을 그리며 오른쪽 위로 뻗고, 꽃대마다 연보라 난초꽃과 꽃봉오리가 조용히 달렸습니다. 꽃 위로는 나비 한 마리가 날개를 펴고 날아오르고, 오른쪽에는 흰 테를 두른 붉은 비단 끈이 길게 드리워져 두 갈래로 흔들립니다. 난초 잎에는 눈이 소복이 얹히고, 매달린 둥근 장식 세 개와 별 장식이 짧은 실에 흔들립니다. 아래쪽 눈더미 위에는 겨울 풀과 작은 등불이 놓여 겨울과 봄이 겹친 풍경을 이룹니다. 한지 느낌의 따뜻한 크림색 바탕에 연보라 꽃과 붉은 끈이 차분하게 어울립니다. 아래쪽에는 MERRY CHRISTMAS와 메리 크리스마스가 놓입니다. 여백을 넉넉히 두어 잘라도 그림이 상하지 않습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-orchid-01-xmas/p1.jpg",
+     "small": "/cards/postcard-orchid-01-xmas/p1.jpg",
+     "print": "/cards/postcard-orchid-01-xmas/p1-print.jpg",
+     "social": "/cards/postcard-orchid-01-xmas/p1.jpg",
+     "download": "/cards/postcard-orchid-01-xmas/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. 5월 난초의 긴 잎과 연보라 꽃, 날아오르는 나비를 작은 크기에 그대로 담았습니다. 붉은 비단 끈과 매달린 장식, 눈송이가 한눈에 들어옵니다. 작은 크기라 짧은 안부를 적어 건네기 좋고 A7 봉투에 쏙 들어갑니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-orchid-01-xmas/p2.jpg",
+     "small": "/cards/postcard-orchid-01-xmas/p2.jpg",
+     "print": "/cards/postcard-orchid-01-xmas/p2-print.jpg",
+     "social": "/cards/postcard-orchid-01-xmas/p2.jpg",
+     "download": "/cards/postcard-orchid-01-xmas/set.pdf"
+    }
+   ]
   }
  ]
 }
