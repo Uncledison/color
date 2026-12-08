@@ -9563,6 +9563,157 @@
      "download": "/cards/postcard-orchid-01-xmas/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-09-classroom",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 오일파스텔 크리스마스 엽서 — 교실의 종이 트리",
+   "desc": "크리스마스 이브 교실, 색종이로 만든 종이 트리에 별을 올리는 아이들과 눈 내리는 창밖을 오일파스텔·크레파스 질감으로 담은 엽서예요. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "동화책",
+    "오일파스텔",
+    "크레파스",
+    "교실",
+    "겨울",
+    "아이"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-09-classroom/cover.jpg",
+   "thumb": "/cards/postcard-storybook-09-classroom/cover.jpg",
+   "og": "/cards/postcard-storybook-09-classroom/og.jpg",
+   "promo": "/cards/postcard-storybook-09-classroom/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-09-classroom/set.pdf",
+   "downloadName": "postcard-storybook-09-classroom-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-08T23:36:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 크리스마스 이브 저녁의 교실을 오일파스텔과 크레파스 질감으로 그렸습니다. 책상 위에는 색종이를 접어 만든 커다란 종이 트리가 서 있고, 그 위로 종이 사슬과 종이 별, 종이 눈꽃이 매달려 있습니다. 천장의 따뜻한 등이 트리를 비추고, 안경을 쓴 선생님이 한 손으로 트리를 잡고 다른 손으로 꼭대기에 별을 올리고 있습니다. 양갈래 머리에 리본을 단 여자아이는 발끝을 세워 두 손을 뻗고, 빨간 순록 스웨터를 입은 남자아이는 의자에 앉아 종이 눈꽃을 한 움큼 들고 웃고 있습니다. 책상 위에는 색종이 조각과 풀병이 흩어져 있고, 두 개의 큰 창밖으로는 눈 덮인 지붕과 가로등, 흩날리는 눈이 보이는 보랏빛 저녁입니다. 아래쪽에는 MERRY CHRISTMAS와 메리 크리스마스가 놓입니다. 여백을 넉넉히 두어 잘라도 그림이 상하지 않습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 크레파스 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-storybook-09-classroom/p1.jpg",
+     "small": "/cards/postcard-storybook-09-classroom/p1.jpg",
+     "print": "/cards/postcard-storybook-09-classroom/p1-print.jpg",
+     "social": "/cards/postcard-storybook-09-classroom/p1.jpg",
+     "download": "/cards/postcard-storybook-09-classroom/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. 교실의 종이 트리와 별을 올리는 여자아이, 종이 눈꽃을 든 남자아이, 눈 내리는 창밖 풍경을 작은 크기에 그대로 담았습니다. 작은 크기라 짧은 안부를 적어 건네기 좋고 A7 봉투에 쏙 들어갑니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 크레파스 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-storybook-09-classroom/p2.jpg",
+     "small": "/cards/postcard-storybook-09-classroom/p2.jpg",
+     "print": "/cards/postcard-storybook-09-classroom/p2-print.jpg",
+     "social": "/cards/postcard-storybook-09-classroom/p2.jpg",
+     "download": "/cards/postcard-storybook-09-classroom/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-06-gift",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 오일파스텔 크리스마스 선물 상자 컷 엽서",
+   "desc": "크림색 리본을 두르고 나비 매듭을 지은 빨간 선물 상자를 오일파스텔·크레파스 질감으로 담아, 바깥 점선을 따라 가위로 오려 쓰는 컷 엽서예요. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "컷엽서",
+    "선물상자",
+    "오일파스텔",
+    "크레파스",
+    "동화책"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-06-gift/cover.jpg",
+   "thumb": "/cards/postcard-cut-06-gift/cover.jpg",
+   "og": "/cards/postcard-cut-06-gift/og.jpg",
+   "promo": "/cards/postcard-cut-06-gift/p1.jpg",
+   "setPdf": "/cards/postcard-cut-06-gift/set.pdf",
+   "downloadName": "postcard-cut-06-gift-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-08T23:37:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장 · 컷 엽서 2장",
+     "story": "A4 가로 한 장에 컷 엽서가 두 장 나란히 들어 있습니다. 바깥 점선을 따라 가위로 오리면 크리스마스 선물 상자 모양 그대로의 엽서 두 장이 됩니다. 빨간 포장지에 작은 크림색 별과 점이 흩어진 네모난 선물 상자를 정면에서 그렸고, 위에는 크림색 리본을 십자로 두르고 두 고리가 큰 나비 매듭을 지었습니다. 매듭 오른쪽에는 별 하나가 그려진 작은 종이 태그가 짧은 끈에 매달려 있습니다. 상자 앞면 가운데에는 MERRY CHRISTMAS가 크림색 손글씨로 놓여 있습니다. 오릴 때는 점선 바깥으로 조금 여유를 두고 자르면 그림이 잘리지 않습니다. 뒤쪽 흰 면에는 메시지를 적어 그대로 건네면 됩니다. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 크레파스 색이 가장 잘 나옵니다.",
+     "preview": "/cards/postcard-cut-06-gift/p1.jpg",
+     "small": "/cards/postcard-cut-06-gift/p1.jpg",
+     "print": "/cards/postcard-cut-06-gift/p1-print.jpg",
+     "social": "/cards/postcard-cut-06-gift/p1.jpg",
+     "download": "/cards/postcard-cut-06-gift/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "xmas-set-06-classroom",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 오일파스텔 크리스마스 이브 교실 카드 세트",
+   "desc": "크리스마스 이브 교실의 종이 트리와 아이들을 오일파스텔·크레파스 질감으로 담은 가로 접는 카드와 맞춤 봉투를 한 세트로 담았어요. A4 세로 두 장으로, 1페이지는 카드 두 장, 2페이지는 카드가 쏙 들어가는 봉투 전개도입니다.",
+   "tags": [
+    "크리스마스",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "오일파스텔",
+    "크레파스",
+    "교실",
+    "아이"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/xmas-set-06-classroom/cover.jpg",
+   "thumb": "/cards/xmas-set-06-classroom/cover.jpg",
+   "og": "/cards/xmas-set-06-classroom/og.jpg",
+   "promo": "/cards/xmas-set-06-classroom/p1.jpg",
+   "setPdf": "/cards/xmas-set-06-classroom/set.pdf",
+   "downloadName": "xmas-set-06-classroom-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-08T23:38:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "완성 94×132mm (A4 세로 1장에 2장)",
+     "story": "A4 세로 한 장에 펼친 카드(188×132mm) 두 장이 위아래로 들어 있습니다. 바깥 실선을 따라 두 장을 자르고 가운데 점선에서 반으로 접으면 94×132mm 카드 두 장이 됩니다. 오른쪽 면은 크리스마스 이브 교실을 가까이에서 그린 세로 그림이 앞표지를 채우고, 그 아래 크림색 띠에 MERRY CHRISTMAS와 메리 크리스마스 인사가 놓여 있습니다. 큰 창 앞에 색종이로 만든 초록 종이 트리가 서 있고, 종이 사슬과 종이 별, 종이 눈꽃이 매달려 있으며, 천장의 따뜻한 등불이 트리를 비춥니다. 양갈래 머리 여자아이가 의자 위에서 발끝을 세워 꼭대기에 별을 올리고, 빨간 순록 스웨터를 입은 남자아이는 종이 눈꽃을 들고 다정하게 올려다봅니다. 창밖으로는 눈 덮인 지붕과 따뜻한 불빛의 집, 가로등과 흩날리는 눈이 보이는 파란 저녁입니다. 책상 위에는 색종이 조각과 풀병, 작은 선물 상자 두 개가 놓여 있습니다. 왼쪽 면은 크림 바탕에 작은 전나무 세 그루와 별·눈송이, 라라시스터 표기만 담은 심플한 뒷표지입니다. 앞표지가 겉으로 나오도록 반 접으면 안쪽은 흰 면 그대로 남아 손으로 인사말을 적을 수 있어요. 147×107mm 봉투에 가로로 넣어 보내세요. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 접었을 때 모양이 잘 섭니다.",
+     "preview": "/cards/xmas-set-06-classroom/p1.jpg",
+     "small": "/cards/xmas-set-06-classroom/p1.jpg",
+     "print": "/cards/xmas-set-06-classroom/p1-print.jpg",
+     "social": "/cards/xmas-set-06-classroom/p1.jpg",
+     "download": "/cards/xmas-set-06-classroom/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "완성 147×107mm",
+     "story": "접은 카드가 가로로 쏙 들어가는 맞춤 봉투 전개도입니다. 중심을 기준으로 앞판 147×107mm, 위쪽 뚜껑 34mm, 양옆 풀칠 날개 15mm, 아래 뒷판 104mm(아래 양쪽 4mm 테이퍼)로 잡았습니다. 바깥 실선을 따라 오리고 점선을 따라 접은 뒤 양옆 날개와 아래 날개 안쪽에 풀칠해 붙이면 완성 147×107mm 봉투가 됩니다. 앞면 왼쪽 위에는 카드 앞표지 작은 그림, 오른쪽 위에는 우표 자리(STAMP) 점선 칸, 아래에는 To.와 쓰기 선 세 줄, 가운데에는 라라시스터 표기가 있어요. 뚜껑 가운데는 손가락으로 벌리기 쉽도록 오목하게 파 두었습니다. 접는 선을 손톱이나 자로 한 번 눌러 접으면 모서리가 반듯하게 섭니다.",
+     "preview": "/cards/xmas-set-06-classroom/p2.jpg",
+     "small": "/cards/xmas-set-06-classroom/p2.jpg",
+     "print": "/cards/xmas-set-06-classroom/p2-print.jpg",
+     "social": "/cards/xmas-set-06-classroom/p2.jpg",
+     "download": "/cards/xmas-set-06-classroom/set.pdf"
+    }
+   ]
   }
  ]
 }
