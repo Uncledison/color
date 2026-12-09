@@ -10646,6 +10646,206 @@
      "download": "/cards/xmas-set-11-lantern/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-15-cobbler",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 오일파스텔 크리스마스 엽서 — 크리스마스 이브 구두방",
+   "desc": "눈 내리는 저녁, 작은 구두방에서 구두장이 할아버지가 새빨간 장화를 닦고 두 아이가 그 모습을 지켜보는 장면을 오일파스텔로 담은 엽서예요. 따뜻한 등잔 불빛과 눈 내리는 창밖이 함께 있습니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "동화책",
+    "오일파스텔",
+    "인물",
+    "구두방",
+    "겨울"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-15-cobbler/cover.jpg",
+   "thumb": "/cards/postcard-storybook-15-cobbler/cover.jpg",
+   "og": "/cards/postcard-storybook-15-cobbler/og.jpg",
+   "promo": "/cards/postcard-storybook-15-cobbler/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-15-cobbler/set.pdf",
+   "downloadName": "postcard-storybook-15-cobbler-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-10T05:30:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 눈 내리는 저녁, 작은 구두방 창문 안에서 수염이 덥수룩한 구두장이 할아버지가 새빨간 장화 한 짝을 천으로 닦고 있고, 빨간 모자를 쓴 여자아이와 파란 모자를 쓴 남자아이가 카운터에 기대어 그 모습을 지켜봅니다. 창밖에는 눈이 소복이 쌓이고 호랑가시 화환이 문에 걸려 있습니다. 아래쪽에는 MERRY CHRISTMAS와 메리 크리스마스가 놓여 크리스마스 카드임이 한눈에 드러납니다. 여백을 넉넉히 두어 잘라도 그림이 상하지 않습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 오일파스텔의 결이 가장 정확합니다.",
+     "preview": "/cards/postcard-storybook-15-cobbler/p1.jpg",
+     "small": "/cards/postcard-storybook-15-cobbler/p1.jpg",
+     "print": "/cards/postcard-storybook-15-cobbler/p1-print.jpg",
+     "social": "/cards/postcard-storybook-15-cobbler/p1.jpg",
+     "download": "/cards/postcard-storybook-15-cobbler/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. 장화를 닦는 구두장이 할아버지와 두 아이, 장화가 가득한 나무 선반과 눈 내리는 창밖을 작은 크기에 그대로 담았습니다. 작은 크기라 짧은 안부를 적어 건네기 좋고 A7 봉투에 쏙 들어갑니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 오일파스텔의 색이 가장 잘 살아납니다.",
+     "preview": "/cards/postcard-storybook-15-cobbler/p2.jpg",
+     "small": "/cards/postcard-storybook-15-cobbler/p2.jpg",
+     "print": "/cards/postcard-storybook-15-cobbler/p2-print.jpg",
+     "social": "/cards/postcard-storybook-15-cobbler/p2.jpg",
+     "download": "/cards/postcard-storybook-15-cobbler/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-12-boot",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 오일파스텔 빨간 장화 컷 엽서",
+   "desc": "크림색 리본과 호랑가시를 매단 새빨간 장화를 오일파스텔로 담았어요. 바깥 점선을 따라 가위로 오려 쓰는 컷 엽서이고, A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "컷엽서",
+    "장화",
+    "오일파스텔",
+    "동화책"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-12-boot/cover.jpg",
+   "thumb": "/cards/postcard-cut-12-boot/cover.jpg",
+   "og": "/cards/postcard-cut-12-boot/og.jpg",
+   "promo": "/cards/postcard-cut-12-boot/p1.jpg",
+   "setPdf": "/cards/postcard-cut-12-boot/set.pdf",
+   "downloadName": "postcard-cut-12-boot-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-10T05:32:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장 · 컷 엽서 2장",
+     "story": "A4 가로 한 장에 컷 엽서가 두 장 나란히 들어 있습니다. 바깥 점선을 따라 가위로 오리면 빨간 장화 모양 그대로의 엽서 두 장이 됩니다. 크림색 리본을 크게 매단 새빨간 가죽 장화에 호랑가시 잎과 빨간 열매를 꽂고, 매단 이름표에는 MERRY CHRISTMAS가 붉은 손글씨로 적혀 있습니다. 장화 코와 목에는 눈이 살짝 앉아 있습니다. 오릴 때는 점선 바깥으로 조금 여유를 두고 자르면 그림이 잘리지 않습니다. 뒤쪽 흰 면에는 메시지를 적어 그대로 건네면 됩니다. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 오일파스텔의 결이 가장 잘 나옵니다.",
+     "preview": "/cards/postcard-cut-12-boot/p1.jpg",
+     "small": "/cards/postcard-cut-12-boot/p1.jpg",
+     "print": "/cards/postcard-cut-12-boot/p1-print.jpg",
+     "social": "/cards/postcard-cut-12-boot/p1.jpg",
+     "download": "/cards/postcard-cut-12-boot/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "xmas-set-12-cobbler",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 오일파스텔 구두방 카드 세트",
+   "desc": "구두장이 할아버지가 새빨간 장화 한 켤레를 내밀고 두 아이가 받으려는 순간을 오일파스텔로 담은 가로 접는 카드와 맞춤 봉투를 한 세트로 담았어요. A4 세로 두 장으로, 1페이지는 카드 두 장, 2페이지는 카드가 쏙 들어가는 봉투 전개도입니다.",
+   "tags": [
+    "크리스마스",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "오일파스텔",
+    "인물",
+    "구두방"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/xmas-set-12-cobbler/cover.jpg",
+   "thumb": "/cards/xmas-set-12-cobbler/cover.jpg",
+   "og": "/cards/xmas-set-12-cobbler/og.jpg",
+   "promo": "/cards/xmas-set-12-cobbler/p1.jpg",
+   "setPdf": "/cards/xmas-set-12-cobbler/set.pdf",
+   "downloadName": "xmas-set-12-cobbler-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-10T05:36:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "완성 94×132mm (A4 세로 1장에 2장)",
+     "story": "A4 세로 한 장에 펼친 카드(188×132mm) 두 장이 위아래로 들어 있습니다. 바깥 실선을 따라 두 장을 자르고 가운데 점선에서 반으로 접으면 94×132mm 카드 두 장이 됩니다. 오른쪽 면은 구두장이 할아버지가 새빨간 장화 한 켤레를 두 손에 받쳐 내밀고, 여자아이가 두 손을 내밀어 받으며 웃고, 남자아이가 광택약 통과 솔을 들고 함께 웃는 장면을 가까이에서 그린 세로 그림이 앞표지를 채우고, 그 아래 크림색 띠에 MERRY CHRISTMAS와 메리 크리스마스 인사가 놓여 있습니다. 뒤로는 장화가 가득한 나무 선반과 등잔 불빛, 눈 내리는 창밖이 보입니다. 왼쪽 면은 크림 바탕에 작은 전나무 세 그루와 별·눈송이, 라라시스터 표기만 담은 심플한 뒷표지입니다. 앞표지가 겉으로 나오도록 반 접으면 안쪽은 흰 면 그대로 남아 손으로 인사말을 적을 수 있어요. 147×107mm 봉투에 가로로 넣어 보내세요. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 접었을 때 모양이 잘 섭니다.",
+     "preview": "/cards/xmas-set-12-cobbler/p1.jpg",
+     "small": "/cards/xmas-set-12-cobbler/p1.jpg",
+     "print": "/cards/xmas-set-12-cobbler/p1-print.jpg",
+     "social": "/cards/xmas-set-12-cobbler/p1.jpg",
+     "download": "/cards/xmas-set-12-cobbler/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "완성 147×107mm",
+     "story": "접은 카드가 가로로 쏙 들어가는 맞춤 봉투 전개도입니다. 중심을 기준으로 앞판 147×107mm, 위쪽 뚜껑 34mm, 양옆 풀칠 날개 15mm, 아래 뒷판 104mm(아래 양쪽 4mm 테이퍼)로 잡았습니다. 바깥 실선을 따라 오리고 점선을 따라 접은 뒤 양옆 날개와 아래 날개 안쪽에 풀칠해 붙이면 완성 147×107mm 봉투가 됩니다. 앞면 왼쪽 위에는 카드 앞표지 작은 그림, 오른쪽 위에는 우표 자리(STAMP) 점선 칸, 아래에는 To.와 쓰기 선 세 줄, 가운데에는 라라시스터 표기가 있어요. 뚜껑 가운데는 손가락으로 벌리기 쉽도록 오목하게 파 두었습니다. 접는 선을 손톱이나 자로 한 번 눌러 접으면 모서리가 반듯하게 섭니다. 양쪽 풀칠 날개가 같은 모양으로 마주 보게 그려져 있어 접었을 때 어긋나지 않습니다.",
+     "preview": "/cards/xmas-set-12-cobbler/p2.jpg",
+     "small": "/cards/xmas-set-12-cobbler/p2.jpg",
+     "print": "/cards/xmas-set-12-cobbler/p2-print.jpg",
+     "social": "/cards/xmas-set-12-cobbler/p2.jpg",
+     "download": "/cards/xmas-set-12-cobbler/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-maple-deer-01-xmas",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "전통 민화 크리스마스 엽서 — 10월 단풍, 단풍과 사슴",
+   "desc": "10월의 붉은 단풍을 겨울 민화로 그린 엽서예요. 단풍나무 가지가 활처럼 화면을 감싸고, 눈을 얹은 사슴이 방울과 눈꽃 장식 아래 서 있습니다. 전통 원색과 한지 질감으로 완성했습니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "민화",
+    "단풍",
+    "사슴",
+    "전통"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-maple-deer-01-xmas/cover.jpg",
+   "thumb": "/cards/postcard-maple-deer-01-xmas/cover.jpg",
+   "og": "/cards/postcard-maple-deer-01-xmas/og.jpg",
+   "promo": "/cards/postcard-maple-deer-01-xmas/p1.jpg",
+   "setPdf": "/cards/postcard-maple-deer-01-xmas/set.pdf",
+   "downloadName": "postcard-maple-deer-01-xmas-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-10T05:34:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 단풍나무 가지가 활처럼 화면을 감싼 가운데 눈을 얹은 사슴이 서 있는 전통 민화를 한지 느낌 바탕에 담았습니다. 단풍잎은 진한 홍색과 주황, 노랑으로, 사슴은 부드러운 황갈색으로 칠해져 있고, 가지에는 방울과 눈꽃 장식이 매달려 있습니다. 아래쪽에는 MERRY CHRISTMAS와 메리 크리스마스가 놓여 있습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 한지의 결이 가장 잘 살아납니다.",
+     "preview": "/cards/postcard-maple-deer-01-xmas/p1.jpg",
+     "small": "/cards/postcard-maple-deer-01-xmas/p1.jpg",
+     "print": "/cards/postcard-maple-deer-01-xmas/p1-print.jpg",
+     "social": "/cards/postcard-maple-deer-01-xmas/p1.jpg",
+     "download": "/cards/postcard-maple-deer-01-xmas/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. 단풍나무와 사슴, 방울과 눈꽃 장식을 작은 크기에 그대로 담았습니다. 작은 크기라 짧은 안부를 적어 건네기 좋고 A7 봉투에 쏙 들어갑니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 민화의 색이 가장 잘 살아납니다.",
+     "preview": "/cards/postcard-maple-deer-01-xmas/p2.jpg",
+     "small": "/cards/postcard-maple-deer-01-xmas/p2.jpg",
+     "print": "/cards/postcard-maple-deer-01-xmas/p2-print.jpg",
+     "social": "/cards/postcard-maple-deer-01-xmas/p2.jpg",
+     "download": "/cards/postcard-maple-deer-01-xmas/set.pdf"
+    }
+   ]
   }
  ]
 }
