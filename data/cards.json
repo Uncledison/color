@@ -10498,6 +10498,154 @@
      "download": "/cards/postcard-hongssari-01-xmas/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-14-lantern",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 과슈 크리스마스 엽서 — 눈 내리는 숲의 얼음 등불",
+   "desc": "눈 내리는 겨울 숲에서 곰 할아버지와 아기 토끼, 여우가 얼음 등불을 만들어 산타 오시는 길을 밝히는 장면을 매트 과슈로 담은 엽서예요. 눈길에 이어진 등불과 따뜻한 산장 불빛이 함께 있습니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "동화책",
+    "과슈",
+    "동물",
+    "얼음등불",
+    "겨울"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-14-lantern/cover.jpg",
+   "thumb": "/cards/postcard-storybook-14-lantern/cover.jpg",
+   "og": "/cards/postcard-storybook-14-lantern/og.jpg",
+   "promo": "/cards/postcard-storybook-14-lantern/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-14-lantern/set.pdf",
+   "downloadName": "postcard-storybook-14-lantern-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-10T04:20:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 눈 내리는 겨울 숲에서 곰 할아버지와 아기 토끼, 여우가 얼음 등불을 만들어 산타 오시는 길을 밝히는 장면을 매트 과슈로 그렸습니다. 곰 할아버지는 빨간 니트 모자와 목도리, 커다란 벙어리장갑을 하고 마지막 등불에 불을 붙이고, 옆에서 토끼가 두 손을 모은 채 까치발을 들고 있고, 여우는 부들부들한 꼬리를 말고 웃고 있습니다. 눈길에는 이미 켜 둔 얼음 등불이 줄지어 놓여 노란 빛이 눈 위로 번지고, 뒤쪽 통나무 산장에는 따뜻한 불빛이 창문마다 새어 나옵니다. 눈 덮인 전나무 사이로 보랏빛 저녁 하늘과 흩날리는 눈송이가 보입니다. 아래쪽에는 MERRY CHRISTMAS와 메리 크리스마스가 놓여 크리스마스 카드임이 한눈에 드러납니다. 여백을 넉넉히 두어 잘라도 그림이 상하지 않습니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 과슈의 두터운 색이 가장 정확합니다.",
+     "preview": "/cards/postcard-storybook-14-lantern/p1.jpg",
+     "small": "/cards/postcard-storybook-14-lantern/p1.jpg",
+     "print": "/cards/postcard-storybook-14-lantern/p1-print.jpg",
+     "social": "/cards/postcard-storybook-14-lantern/p1.jpg",
+     "download": "/cards/postcard-storybook-14-lantern/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm 엽서 2장",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. 마지막 등불에 불을 붙이는 곰 할아버지와 토끼, 여우, 눈길에 이어진 등불과 눈 덮인 산장을 작은 크기에 그대로 담았습니다. 작은 크기라 짧은 안부를 적어 건네기 좋고 A7 봉투에 쏙 들어갑니다. 180g 도톰한 종이에 실제 크기(100%)로 인쇄하면 과슈의 색이 가장 잘 살아납니다.",
+     "preview": "/cards/postcard-storybook-14-lantern/p2.jpg",
+     "small": "/cards/postcard-storybook-14-lantern/p2.jpg",
+     "print": "/cards/postcard-storybook-14-lantern/p2-print.jpg",
+     "social": "/cards/postcard-storybook-14-lantern/p2.jpg",
+     "download": "/cards/postcard-storybook-14-lantern/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-11-lantern",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 과슈 얼음 등불 컷 엽서",
+   "desc": "촛불이 비치는 얼음 등불에 눈과 호랑가시, 빨간 리본을 얹어 매트 과슈로 담았어요. 바깥 점선을 따라 가위로 오려 쓰는 컷 엽서이고, A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "컷엽서",
+    "얼음등불",
+    "과슈",
+    "동화책"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-11-lantern/cover.jpg",
+   "thumb": "/cards/postcard-cut-11-lantern/cover.jpg",
+   "og": "/cards/postcard-cut-11-lantern/og.jpg",
+   "promo": "/cards/postcard-cut-11-lantern/p1.jpg",
+   "setPdf": "/cards/postcard-cut-11-lantern/set.pdf",
+   "downloadName": "postcard-cut-11-lantern-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-10T04:22:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장 · 컷 엽서 2장",
+     "story": "A4 가로 한 장에 컷 엽서가 두 장 나란히 들어 있습니다. 바깥 점선을 따라 가위로 오리면 얼음 등불 모양 그대로의 엽서 두 장이 됩니다. 둥글게 얼어붙은 얼음 덩어리 속에서 촛불이 노랗게 타오르고, 위에는 눈이 소복이 앉은 뚜껑에 호랑가시 잎과 빨간 열매, 새빨간 리본이 매듭을 짓고 있습니다. 가느다란 철사 손잡이에 매단 크림색 이름표에는 MERRY CHRISTMAS와 메리 크리스마스가 붉은 손글씨로 적혀 있습니다. 오릴 때는 점선 바깥으로 조금 여유를 두고 자르면 그림이 잘리지 않습니다. 뒤쪽 흰 면에는 메시지를 적어 그대로 건네면 됩니다. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 과슈의 얼음 결이 가장 잘 나옵니다.",
+     "preview": "/cards/postcard-cut-11-lantern/p1.jpg",
+     "small": "/cards/postcard-cut-11-lantern/p1.jpg",
+     "print": "/cards/postcard-cut-11-lantern/p1-print.jpg",
+     "social": "/cards/postcard-cut-11-lantern/p1.jpg",
+     "download": "/cards/postcard-cut-11-lantern/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "xmas-set-11-lantern",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "동화책 과슈 얼음 등불 축제 카드 세트",
+   "desc": "눈 내리는 산장 마루에서 곰 할아버지가 얼음 등불에 불을 붙이고 토끼와 여우가 곁을 지키는 장면을 매트 과슈로 담은 가로 접는 카드와 맞춤 봉투를 한 세트로 담았어요. A4 세로 두 장으로, 1페이지는 카드 두 장, 2페이지는 카드가 쏙 들어가는 봉투 전개도입니다.",
+   "tags": [
+    "크리스마스",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "과슈",
+    "동물",
+    "얼음등불"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/xmas-set-11-lantern/cover.jpg",
+   "thumb": "/cards/xmas-set-11-lantern/cover.jpg",
+   "og": "/cards/xmas-set-11-lantern/og.jpg",
+   "promo": "/cards/xmas-set-11-lantern/p1.jpg",
+   "setPdf": "/cards/xmas-set-11-lantern/set.pdf",
+   "downloadName": "xmas-set-11-lantern-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-10T04:24:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "완성 94×132mm (A4 세로 1장에 2장)",
+     "story": "A4 세로 한 장에 펼친 카드(188×132mm) 두 장이 위아래로 들어 있습니다. 바깥 실선을 따라 두 장을 자르고 가운데 점선에서 반으로 접으면 94×132mm 카드 두 장이 됩니다. 오른쪽 면은 눈 내리는 산장 마루에서 곰 할아버지가 얼음 등불에 불을 붙이고 토끼와 여우가 곁에서 지켜보는 장면을 가까이에서 그린 세로 그림이 앞표지를 채우고, 그 아래 크림색 띠에 MERRY CHRISTMAS와 메리 크리스마스 인사가 놓여 있습니다. 곰 할아버지는 눈송이 무늬 니트 모자와 목도리, 커다란 벙어리장갑을 했고, 토끼는 연두색 누빔 조끼를, 여우는 초록 모자와 목도리를 두르고 있습니다. 뒤로는 통나무 벽과 화환이 걸린 따뜻한 창문, 눈 덮인 전나무가 보입니다. 왼쪽 면은 크림 바탕에 작은 전나무 세 그루와 별·눈송이, 라라시스터 표기만 담은 심플한 뒷표지입니다. 앞표지가 겉으로 나오도록 반 접으면 안쪽은 흰 면 그대로 남아 손으로 인사말을 적을 수 있어요. 147×107mm 봉투에 가로로 넣어 보내세요. 180g 정도의 도톰한 종이에 실제 크기(100%)로 인쇄하면 접었을 때 모양이 잘 섭니다.",
+     "preview": "/cards/xmas-set-11-lantern/p1.jpg",
+     "small": "/cards/xmas-set-11-lantern/p1.jpg",
+     "print": "/cards/xmas-set-11-lantern/p1-print.jpg",
+     "social": "/cards/xmas-set-11-lantern/p1.jpg",
+     "download": "/cards/xmas-set-11-lantern/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "완성 147×107mm",
+     "story": "접은 카드가 가로로 쏙 들어가는 맞춤 봉투 전개도입니다. 중심을 기준으로 앞판 147×107mm, 위쪽 뚜껑 34mm, 양옆 풀칠 날개 15mm, 아래 뒷판 104mm(아래 양쪽 4mm 테이퍼)로 잡았습니다. 바깥 실선을 따라 오리고 점선을 따라 접은 뒤 양옆 날개와 아래 날개 안쪽에 풀칠해 붙이면 완성 147×107mm 봉투가 됩니다. 앞면 왼쪽 위에는 카드 앞표지 작은 그림, 오른쪽 위에는 우표 자리(STAMP) 점선 칸, 아래에는 To.와 쓰기 선 세 줄, 가운데에는 라라시스터 표기가 있어요. 뚜껑 가운데는 손가락으로 벌리기 쉽도록 오목하게 파 두었습니다. 접는 선을 손톱이나 자로 한 번 눌러 접으면 모서리가 반듯하게 섭니다. 양쪽 풀칠 날개가 같은 모양으로 마주 보게 그려져 있어 접었을 때 어긋나지 않습니다.",
+     "preview": "/cards/xmas-set-11-lantern/p2.jpg",
+     "small": "/cards/xmas-set-11-lantern/p2.jpg",
+     "print": "/cards/xmas-set-11-lantern/p2-print.jpg",
+     "social": "/cards/xmas-set-11-lantern/p2.jpg",
+     "download": "/cards/xmas-set-11-lantern/set.pdf"
+    }
+   ]
   }
  ]
 }
