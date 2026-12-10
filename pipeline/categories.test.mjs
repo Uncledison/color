@@ -167,9 +167,9 @@ test('컷 엽서: cutout/postcard-cut-* 는 모두 컷엽서, 직사각·미니�
   const cut = items.filter((it) => formatOf(it) === '컷엽서');
   const rect = items.filter((it) => formatOf(it) === '직사각 엽서');
 
-  // postcard-cut-* 12종은 반드시 컷엽서
+  // postcard-cut-* 13종은 반드시 컷엽서
   const cutIds = items.filter((x) => /^postcard-cut-/.test(x.id)).map((x) => x.id);
-  assert.equal(cutIds.length, 12);
+  assert.equal(cutIds.length, 13);
   for (const id of cutIds) {
     const it = items.find((x) => x.id === id);
     assert.equal(formatOf(it), '컷엽서', id);
@@ -184,7 +184,7 @@ test('컷 엽서: cutout/postcard-cut-* 는 모두 컷엽서, 직사각·미니�
   // 직사각 엽서에 컷·모양 엽서가 섞이지 않는다
   for (const it of rect) assert.doesNotMatch(`${it.title} ${it.sizes || ''}`, /(모양|컷)\s*엽서/, it.id);
   assert.equal(cut.length + rect.length, items.length);
-  assert.equal(cut.length, 23); // 모양 5 + 다이컷 6 + 컷 12
+  assert.equal(cut.length, 24); // 모양 5 + 다이컷 6 + 컷 13
 });
 
 test('컷 엽서: 필드 하나만으로도 판별된다(cutout / id 접두사 / 규격 표기)', () => {
