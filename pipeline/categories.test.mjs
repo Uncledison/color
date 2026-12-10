@@ -11,6 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   normalizeMain, normalizeAudience, normalizeItem, normalizeCategory, buildShareText, MAIN, MAIN_ORDER, CARD_FORMAT_ORDER, HIDDEN_IDS, sortNewestFirst, sortWithLayout,
+  isCutPostcard, formatOf, groupOf,
 } from './categories.mjs';
 
 const SITE = 'https://color.uncledison.com';
@@ -154,6 +155,60 @@ test('카드·편지지 형식 순서 고정: 직사각 엽서 → 컷엽서 →
   };
   assert.deepEqual(parseArr(/const FORMATS=\[([^\]]+)\]/), CARD_FORMAT_ORDER);
   assert.deepEqual(parseArr(/const OVERVIEW_FORMATS=\[([^\]]+)\]/), CARD_FORMAT_ORDER);
+});
+
+// ── 컷 엽서(postcard-cut-*) 분류 회귀 ──
+// 2026-12-10: #11509 — postcard-cut-01-bell ~ 12-boot 12종이 '직사각 엽서'로 노출되는 버그.
+// 원인: isCutPostcard 가 id 접두사(shape|diecut)만 보고 데이터의 cutout:true 를 무시했다.
+test('컷 엽서: cutout/postcard-cut-* 는 모두 컷엽서, 직사각·미니·민화 엽서는 직사각 엽서', () => {
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cards.json'), 'utf8'));
+  const items = data.items.map(normalizeItem).filter((it) => it.mainCategory === MAIN.CARD && it.postcard);
+
+  const cut = items.filter((it) => formatOf(it) === '컷엽서');
+  const rect = items.filter((it) => formatOf(it) === '직사각 엽서');
+
+  // postcard-cut-* 12종은 반드시 컷엽서
+  const cutIds = items.filter((x) => /^postcard-cut-/.test(x.id)).map((x) => x.id);
+  assert.equal(cutIds.length, 12);
+  for (const id of cutIds) {
+    const it = items.find((x) => x.id === id);
+    assert.equal(formatOf(it), '컷엽서', id);
+    assert.equal(groupOf(it), '컷엽서', id);
+  }
+  // 모양 엽서(shape·diecut)도 그대로 컷엽서
+  for (const it of items.filter((x) => /^postcard-(shape|diecut)-/.test(x.id))) {
+    assert.equal(formatOf(it), '컷엽서', it.id);
+  }
+  // cutout:true 인데 직사각으로 떨어지는 항목이 하나도 없어야 한다
+  for (const it of items.filter((x) => x.cutout)) assert.equal(formatOf(it), '컷엽서', it.id);
+  // 직사각 엽서에 컷·모양 엽서가 섞이지 않는다
+  for (const it of rect) assert.doesNotMatch(`${it.title} ${it.sizes || ''}`, /(모양|컷)\s*엽서/, it.id);
+  assert.equal(cut.length + rect.length, items.length);
+  assert.equal(cut.length, 23); // 모양 5 + 다이컷 6 + 컷 12
+});
+
+test('컷 엽서: 필드 하나만으로도 판별된다(cutout / id 접두사 / 규격 표기)', () => {
+  const base = { mainCategory: MAIN.CARD, postcard: true };
+  // cutout 만 있어도
+  assert.equal(isCutPostcard({ ...base, id: 'postcard-new-x', cutout: true }), true);
+  assert.equal(formatOf({ ...base, id: 'postcard-new-x', cutout: true }), '컷엽서');
+  // id 접두사 cut 만 있어도
+  assert.equal(formatOf({ ...base, id: 'postcard-cut-99-sample' }), '컷엽서');
+  // 규격·제목의 '컷 엽서'/'모양 엽서' 표기만 있어도(공백 변형 포함)
+  assert.equal(formatOf({ ...base, id: 'postcard-x', sizes: 'A4 1장 · 컷엽서 2장' }), '컷엽서');
+  assert.equal(formatOf({ ...base, id: 'postcard-y', title: '눈사람 모양엽서' }), '컷엽서');
+  // 일반 엽서는 그대로 직사각
+  assert.equal(formatOf({ ...base, id: 'postcard-rect-99', sizes: 'A4 1장 · 엽서 2장 (100×150mm)' }), '직사각 엽서');
+});
+
+test('index.html 클라이언트 분류 규칙도 컷 엽서를 놓치지 않는다(서버와 같은 규칙)', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const m = html.match(/const isCutPostcard=it=>([^;\n]+);/);
+  assert.ok(m, 'index.html 에 isCutPostcard 가 없다');
+  const rule = m[1];
+  assert.match(rule, /it\.cutout/, 'cutout:true 를 봐야 한다');
+  assert.match(rule, /postcard-\(shape\|diecut\|cut\)/, 'postcard-cut-* 를 포함해야 한다');
+  assert.match(rule, /\(모양\|컷\)/, "'컷 엽서' 표기도 인식해야 한다");
 });
 
 test('sortWithLayout: 그룹별 즐겨찾기 고정(pins) → 최신순 → 뒤로 밀기(demotedIds), hiddenIds 제외', () => {

@@ -29,8 +29,15 @@ export const MAIN_ORDER = [MAIN.COLOR, MAIN.CARD, MAIN.BRAIN, MAIN.LIFE];
 // 카드·편지지 형식 순서(영구 고정): 직사각 엽서 → 컷엽서 → 카드 세트 → 플립카드
 export const CARD_FORMAT_ORDER = ['직사각 엽서', '컷엽서', '카드 세트', '플립카드'];
 
+// 컷 엽서 판별 — 그림 모양대로 오려 쓰는 엽서(모양 엽서 · 컷 엽서)를 한 갈래로 본다.
+// 2026-12-10: postcard-cut-* 12종(점선 따라 오리는 컷 엽서)이 '직사각 엽서'로 새고 있었다.
+//   데이터에 cutout:true 가 붙어 있는데도 id 접두사(shape|diecut)만 보던 탓이다.
+//   이제 (1) cutout:true → (2) id 접두사 shape/diecut/cut → (3) 규격·제목의 '모양 엽서'/'컷 엽서'
+//   중 하나라도 걸리면 컷 엽서로 본다. index.html 의 isCutPostcard 와 같은 규칙을 유지한다.
 export const isCutPostcard = (it) =>
-  /^postcard-(shape|diecut)-/.test(it?.id || '') || /모양 엽서/.test(it?.sizes || '');
+  !!it?.cutout ||
+  /^postcard-(shape|diecut|cut)-/.test(it?.id || '') ||
+  /(모양|컷)\s*엽서/.test(`${it?.sizes || ''} ${it?.title || ''}`);
 
 export function formatOf(it) {
   if (it?.mainCategory !== MAIN.CARD) return '';

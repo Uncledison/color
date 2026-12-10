@@ -1782,7 +1782,7 @@ const rowsFor=f=>{
 };
 const fmtCap=f=>colsFor(f)*rowsFor(f);
 const FORMAT_DESC={'직사각 엽서':'A4 한 장에 100×150mm 엽서 2장','컷엽서':'그림 모양 그대로 오려 쓰는 엽서','카드 세트':'카드 · 봉투 · 편지지 · 편지 봉투 4장','플립카드':'접으면 앞뒤가 바뀌는 A4 1장 카드'};
-const isCutPostcard=it=>/^postcard-(shape|diecut)-/.test(it.id||'')||/모양 엽서/.test(it.sizes||'');
+const isCutPostcard=it=>!!it.cutout||/^postcard-(shape|diecut|cut)-/.test(it.id||'')||/(모양|컷)\s*엽서/.test((it.sizes||'')+' '+(it.title||''));
 const formatOf=it=>it.mainCategory!=='카드·편지지'?'':it.postcard?(isCutPostcard(it)?'컷엽서':'직사각 엽서'):it.type==='series'?'카드 세트':'플립카드';
 const groupOf=it=>it.mainCategory==='카드·편지지'?it.format:it.mainCategory;
 /* 공유·모달 주소에 쓰는 정식 사이트 주소(data.json의 site, 없으면 현재 도메인) */
