@@ -46,6 +46,11 @@ test('카드·편지지 정적 데이터: 194종(4장 세트 68 · 2장 카드 �
     assert.ok(it.tags.includes('크리스마스'), `${it.id}: 크리스마스 태그 누락`);
     for (const pg of norm.pages) {
       assert.ok(pg.story && pg.spec, `${it.id} ${pg.n}장: 설명·규격 누락`);
+      // 배지가 길면 '1번째 장 · 접는 카드' 제목이 여러 줄로 꺾인다 — 짧은 크기 표기만
+      assert.ok(pg.spec.length <= 12, `${it.id} ${pg.n}장: spec 이 너무 김 (${pg.spec})`);
+      assert.match(pg.spec, /^(\d+×\d+mm|지름 \d+mm|A4 1장)$/, `${it.id} ${pg.n}장: spec 형식 (${pg.spec})`);
+      // 장별 설명은 자르기·접기·풀칠 핵심만 1~2문장
+      assert.ok(pg.story.length <= 200, `${it.id} ${pg.n}장: 설명이 너무 김 (${pg.story.length}자)`);
     }
   }
   for (const it of sets) {
@@ -84,7 +89,8 @@ test('카드·편지지 정적 데이터: 194종(4장 세트 68 · 2장 카드 �
     assert.match(it.sizes, /A4 (가로 |세로 )?1장/);
     assert.match(it.sizes, /반 접어/);
     assert.match(it.title, /카드/);
-    assert.match(it.pages[0].spec, /카드/);
+    // 2026-12-10: spec 배지는 짧은 크기 표기만 — 완성 크기(mm)
+    assert.match(it.pages[0].spec, /^\d+×\d+mm$/);
   }
   for (const it of postcards.filter((x) => x.type !== 'series' && !x.boarding)) {
     const norm = normalizeItem(it);
@@ -95,7 +101,8 @@ test('카드·편지지 정적 데이터: 194종(4장 세트 68 · 2장 카드 �
     assert.match(it.sizes, /A4 1장/);
     assert.match(it.sizes, /엽서 2장/);
     assert.match(it.title, /엽서/);
-    assert.match(it.pages[0].spec, /엽서/);
+    // 2026-12-10: spec 배지는 짧은 크기 표기만 — 엽서 크기(mm) 또는 모양·컷 엽서는 'A4 1장'
+    assert.match(it.pages[0].spec, /^(\d+×\d+mm|A4 1장)$/);
   }
   // 북극행 보딩패스 — A4 세로 1장에 티켓 3장
   for (const it of raw.filter((x) => x.boarding)) {
@@ -105,7 +112,7 @@ test('카드·편지지 정적 데이터: 194종(4장 세트 68 · 2장 카드 �
     assert.match(it.sizes, /A4 세로 1장/);
     assert.match(it.sizes, /보딩패스 카드 3장/);
     assert.match(it.title, /보딩패스/);
-    assert.match(it.pages[0].spec, /보딩패스/);
+    assert.match(it.pages[0].spec, /^\d+×\d+mm$/);
   }
   // 일반(100×150mm) + 미니(70×105mm) 2페이지 엽서 세트
   for (const it of postSets) {
