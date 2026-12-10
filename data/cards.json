@@ -11035,6 +11035,153 @@
      "download": "/cards/postcard-rect-11-boarding-pass-6/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-17-firestation",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "크리스마스 이브 소방서 엽서",
+   "desc": "눈 내리는 크리스마스 이브, 동네 소방서 앞에서 대원이 지붕에서 구해 낸 아기 고양이를 안고 웃고 있어요. 아이는 담요를 들고 옆에 섰고, 창고 안 소방차 앞에는 초록 화환이 걸려 있습니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "동화책",
+    "소방서",
+    "인물",
+    "겨울"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-17-firestation/cover.jpg",
+   "thumb": "/cards/postcard-storybook-17-firestation/cover.jpg",
+   "og": "/cards/postcard-storybook-17-firestation/og.jpg",
+   "promo": "/cards/postcard-storybook-17-firestation/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-17-firestation/set.pdf",
+   "downloadName": "postcard-storybook-17-firestation-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-11T05:02:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 180g 종이에 실제 크기로 인쇄하세요.",
+     "preview": "/cards/postcard-storybook-17-firestation/p1.jpg",
+     "small": "/cards/postcard-storybook-17-firestation/p1.jpg",
+     "print": "/cards/postcard-storybook-17-firestation/p1-print.jpg",
+     "social": "/cards/postcard-storybook-17-firestation/p1.jpg",
+     "download": "/cards/postcard-storybook-17-firestation/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. A7 봉투에 들어갑니다.",
+     "preview": "/cards/postcard-storybook-17-firestation/p2.jpg",
+     "small": "/cards/postcard-storybook-17-firestation/p2.jpg",
+     "print": "/cards/postcard-storybook-17-firestation/p2-print.jpg",
+     "social": "/cards/postcard-storybook-17-firestation/p2.jpg",
+     "download": "/cards/postcard-storybook-17-firestation/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-14-firehelmet",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "소방관 헬멧 컷 엽서",
+   "desc": "빨간 소방관 헬멧을 파인 화환 위에 올리고 크림색 리본과 이름표를 매달았어요. 바깥 점선을 따라 가위로 오려 쓰는 컷 엽서이고, A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "컷엽서",
+    "소방관",
+    "헬멧",
+    "동화책"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-14-firehelmet/cover.jpg",
+   "thumb": "/cards/postcard-cut-14-firehelmet/cover.jpg",
+   "og": "/cards/postcard-cut-14-firehelmet/og.jpg",
+   "promo": "/cards/postcard-cut-14-firehelmet/p1.jpg",
+   "setPdf": "/cards/postcard-cut-14-firehelmet/set.pdf",
+   "downloadName": "postcard-cut-14-firehelmet-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-11T05:03:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장",
+     "story": "A4 한 장에 컷 엽서 두 장이 들어 있습니다. 바깥 점선을 따라 오리면 소방관 헬멧 모양 엽서 두 장이 되니 여유를 조금 남겨 오리세요.",
+     "preview": "/cards/postcard-cut-14-firehelmet/p1.jpg",
+     "small": "/cards/postcard-cut-14-firehelmet/p1.jpg",
+     "print": "/cards/postcard-cut-14-firehelmet/p1-print.jpg",
+     "social": "/cards/postcard-cut-14-firehelmet/p1.jpg",
+     "download": "/cards/postcard-cut-14-firehelmet/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "xmas-set-14-firestation",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "소방서의 크리스마스 이브 카드 세트",
+   "desc": "크리스마스 이브 소방서의 따뜻한 장면을 담은 가로 접는 카드와 맞춤 봉투를 한 세트로 담았어요. A4 세로 두 장으로, 1페이지는 카드 두 장, 2페이지는 카드가 쏙 들어가는 봉투 전개도입니다.",
+   "tags": [
+    "크리스마스",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "동화책",
+    "소방서",
+    "인물"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/xmas-set-14-firestation/cover.jpg",
+   "thumb": "/cards/xmas-set-14-firestation/cover.jpg",
+   "og": "/cards/xmas-set-14-firestation/og.jpg",
+   "promo": "/cards/xmas-set-14-firestation/p1.jpg",
+   "setPdf": "/cards/xmas-set-14-firestation/set.pdf",
+   "downloadName": "xmas-set-14-firestation-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-11T05:04:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "94×132mm",
+     "story": "A4 세로 한 장을 바깥 실선대로 두 장으로 자르고 가운데 점선에서 반 접으면 94×132mm 카드 두 장이 됩니다. 안쪽 흰 면에 인사말을 적으세요.",
+     "preview": "/cards/xmas-set-14-firestation/p1.jpg",
+     "small": "/cards/xmas-set-14-firestation/p1.jpg",
+     "print": "/cards/xmas-set-14-firestation/p1-print.jpg",
+     "social": "/cards/xmas-set-14-firestation/p1.jpg",
+     "download": "/cards/xmas-set-14-firestation/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "147×107mm",
+     "story": "실선을 따라 오려 점선으로 접고 양옆 날개와 아래 날개에 풀칠해 붙이면 147×107mm 봉투가 됩니다. 접은 카드를 가로로 넣어 보내세요.",
+     "preview": "/cards/xmas-set-14-firestation/p2.jpg",
+     "small": "/cards/xmas-set-14-firestation/p2.jpg",
+     "print": "/cards/xmas-set-14-firestation/p2-print.jpg",
+     "social": "/cards/xmas-set-14-firestation/p2.jpg",
+     "download": "/cards/xmas-set-14-firestation/set.pdf"
+    }
+   ]
   }
  ]
 }
