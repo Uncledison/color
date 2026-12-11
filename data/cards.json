@@ -11329,6 +11329,191 @@
      "download": "/cards/xmas-set-15-orchard/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-19-observatory",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "천문대의 크리스마스 이브 엽서",
+   "desc": "눈 내리는 크리스마스 이브, 산 위 둥근 돔 천문대에 불이 켜졌어요. 할아버지가 팔을 들어 하늘의 가장 밝은 별을 가리키고, 손녀와 손자가 나란히 서서 함께 올려다봅니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "인물",
+    "천문대",
+    "겨울"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-19-observatory/cover.jpg",
+   "thumb": "/cards/postcard-storybook-19-observatory/cover.jpg",
+   "og": "/cards/postcard-storybook-19-observatory/og.jpg",
+   "promo": "/cards/postcard-storybook-19-observatory/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-19-observatory/set.pdf",
+   "downloadName": "postcard-storybook-19-observatory-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-12T05:10:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 180g 종이에 실제 크기로 인쇄하세요.",
+     "preview": "/cards/postcard-storybook-19-observatory/p1.jpg",
+     "small": "/cards/postcard-storybook-19-observatory/p1.jpg",
+     "print": "/cards/postcard-storybook-19-observatory/p1-print.jpg",
+     "social": "/cards/postcard-storybook-19-observatory/p1.jpg",
+     "download": "/cards/postcard-storybook-19-observatory/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. A7 봉투에 들어갑니다.",
+     "preview": "/cards/postcard-storybook-19-observatory/p2.jpg",
+     "small": "/cards/postcard-storybook-19-observatory/p2.jpg",
+     "print": "/cards/postcard-storybook-19-observatory/p2-print.jpg",
+     "social": "/cards/postcard-storybook-19-observatory/p2.jpg",
+     "download": "/cards/postcard-storybook-19-observatory/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-16-star",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "별 모양 컷 엽서",
+   "desc": "금빛 별에 크림색 리본을 묶고, 이름표에 크리스마스 인사를 적었어요. 바깥 점선을 따라 가위로 오려 쓰는 컷 엽서이고, A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "컷엽서",
+    "별",
+    "겨울"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-16-star/cover.jpg",
+   "thumb": "/cards/postcard-cut-16-star/cover.jpg",
+   "og": "/cards/postcard-cut-16-star/og.jpg",
+   "promo": "/cards/postcard-cut-16-star/p1.jpg",
+   "setPdf": "/cards/postcard-cut-16-star/set.pdf",
+   "downloadName": "postcard-cut-16-star-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-12T05:11:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장",
+     "story": "A4 한 장에 컷 엽서 두 장이 들어 있습니다. 바깥 점선을 따라 오리면 별 모양 엽서 두 장이 되니 여유를 조금 남겨 오리세요.",
+     "preview": "/cards/postcard-cut-16-star/p1.jpg",
+     "small": "/cards/postcard-cut-16-star/p1.jpg",
+     "print": "/cards/postcard-cut-16-star/p1-print.jpg",
+     "social": "/cards/postcard-cut-16-star/p1.jpg",
+     "download": "/cards/postcard-cut-16-star/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "xmas-set-16-observatory",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "천문대의 크리스마스 이브 카드 세트",
+   "desc": "둥근 돔 천문대 안에서 할아버지가 코코아를 들고, 손녀가 별자리 지도를 펼치고, 손자가 기대어 별을 보는 겨울밤을 담은 가로 접는 카드와 맞춤 봉투를 한 세트로 담았어요. A4 세로 두 장으로, 1페이지는 카드 두 장, 2페이지는 카드가 쏙 들어가는 봉투 전개도입니다.",
+   "tags": [
+    "크리스마스",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "인물",
+    "천문대"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/xmas-set-16-observatory/cover.jpg",
+   "thumb": "/cards/xmas-set-16-observatory/cover.jpg",
+   "og": "/cards/xmas-set-16-observatory/og.jpg",
+   "promo": "/cards/xmas-set-16-observatory/p1.jpg",
+   "setPdf": "/cards/xmas-set-16-observatory/set.pdf",
+   "downloadName": "xmas-set-16-observatory-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-12T05:12:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "94×132mm",
+     "story": "A4 세로 한 장을 바깥 실선대로 두 장으로 자르고 가운데 점선에서 반 접으면 94×132mm 카드 두 장이 됩니다. 안쪽 흰 면에 인사말을 적으세요.",
+     "preview": "/cards/xmas-set-16-observatory/p1.jpg",
+     "small": "/cards/xmas-set-16-observatory/p1.jpg",
+     "print": "/cards/xmas-set-16-observatory/p1-print.jpg",
+     "social": "/cards/xmas-set-16-observatory/p1.jpg",
+     "download": "/cards/xmas-set-16-observatory/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "147×107mm",
+     "story": "실선을 따라 오려 점선으로 접고 양옆 날개와 아래 날개에 풀칠해 붙이면 147×107mm 봉투가 됩니다. 접은 카드를 가로로 넣어 보내세요.",
+     "preview": "/cards/xmas-set-16-observatory/p2.jpg",
+     "small": "/cards/xmas-set-16-observatory/p2.jpg",
+     "print": "/cards/xmas-set-16-observatory/p2-print.jpg",
+     "social": "/cards/xmas-set-16-observatory/p2.jpg",
+     "download": "/cards/xmas-set-16-observatory/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-rect-12-boarding-pass-7",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "boarding": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "산타 마을행 여우 등불 버스·무스 산악열차·토끼 눈썰매 보딩패스 카드 3종",
+   "desc": "여우 등불 야간버스·무스 설원 산악열차·토끼 눈썰매 택시 티켓을 한 장에 담은 레트로 보딩패스 카드예요. A4 세로 한 장에 3장이 들어 있어 오려서 이름과 한마디를 적어 건넵니다.",
+   "tags": [
+    "크리스마스",
+    "보딩패스",
+    "티켓",
+    "카드",
+    "레트로"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-rect-12-boarding-pass-7/cover.jpg",
+   "thumb": "/cards/postcard-rect-12-boarding-pass-7/cover.jpg",
+   "og": "/cards/postcard-rect-12-boarding-pass-7/og.jpg",
+   "promo": "/cards/postcard-rect-12-boarding-pass-7/p1.jpg",
+   "setPdf": "/cards/postcard-rect-12-boarding-pass-7/set.pdf",
+   "downloadName": "postcard-rect-12-boarding-pass-7-a4-1p.pdf",
+   "sizes": "A4 세로 1장 · 보딩패스 카드 3장 (178×73mm)",
+   "updated": "2026-12-12T05:00:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "보딩패스 카드",
+     "spec": "178×73mm",
+     "story": "A4 세로 한 장에 보딩패스 카드 3장이 들어 있습니다. 점선을 따라 오린 뒤 뒷면에 이름과 한마디를 적어 건네세요.",
+     "preview": "/cards/postcard-rect-12-boarding-pass-7/p1.jpg",
+     "small": "/cards/postcard-rect-12-boarding-pass-7/p1.jpg",
+     "print": "/cards/postcard-rect-12-boarding-pass-7/p1-print.jpg",
+     "social": "/cards/postcard-rect-12-boarding-pass-7/p1.jpg",
+     "download": "/cards/postcard-rect-12-boarding-pass-7/set.pdf"
+    }
+   ]
   }
  ]
 }
