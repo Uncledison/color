@@ -11182,6 +11182,153 @@
      "download": "/cards/xmas-set-14-firestation/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-18-orchard",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "사과 과수원의 크리스마스 이브 엽서",
+   "desc": "눈 내리는 크리스마스 이브, 사과나무에 등불이 켜진 작은 과수원을 담았어요. 엄마 사슴이 사과 바구니를 받쳐 들고, 아기 사슴이 가지에 매달린 사과를 향해 두 팔을 뻗고, 토끼가 사과 바구니를 옆에 두고 나무를 올려다봅니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "동물",
+    "사슴",
+    "사과",
+    "겨울"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-18-orchard/cover.jpg",
+   "thumb": "/cards/postcard-storybook-18-orchard/cover.jpg",
+   "og": "/cards/postcard-storybook-18-orchard/og.jpg",
+   "promo": "/cards/postcard-storybook-18-orchard/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-18-orchard/set.pdf",
+   "downloadName": "postcard-storybook-18-orchard-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-12T04:55:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 180g 종이에 실제 크기로 인쇄하세요.",
+     "preview": "/cards/postcard-storybook-18-orchard/p1.jpg",
+     "small": "/cards/postcard-storybook-18-orchard/p1.jpg",
+     "print": "/cards/postcard-storybook-18-orchard/p1-print.jpg",
+     "social": "/cards/postcard-storybook-18-orchard/p1.jpg",
+     "download": "/cards/postcard-storybook-18-orchard/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. A7 봉투에 들어갑니다.",
+     "preview": "/cards/postcard-storybook-18-orchard/p2.jpg",
+     "small": "/cards/postcard-storybook-18-orchard/p2.jpg",
+     "print": "/cards/postcard-storybook-18-orchard/p2-print.jpg",
+     "social": "/cards/postcard-storybook-18-orchard/p2.jpg",
+     "download": "/cards/postcard-storybook-18-orchard/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-15-apple",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "사과 모양 컷 엽서",
+   "desc": "눈을 살짝 얹은 빨간 사과에 크림색 리본을 묶고, 이름표에 크리스마스 인사를 적었어요. 바깥 점선을 따라 가위로 오려 쓰는 컷 엽서이고, A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "컷엽서",
+    "사과",
+    "동물",
+    "겨울"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-15-apple/cover.jpg",
+   "thumb": "/cards/postcard-cut-15-apple/cover.jpg",
+   "og": "/cards/postcard-cut-15-apple/og.jpg",
+   "promo": "/cards/postcard-cut-15-apple/p1.jpg",
+   "setPdf": "/cards/postcard-cut-15-apple/set.pdf",
+   "downloadName": "postcard-cut-15-apple-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-12T04:56:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장",
+     "story": "A4 한 장에 컷 엽서 두 장이 들어 있습니다. 바깥 점선을 따라 오리면 사과 모양 엽서 두 장이 되니 여유를 조금 남겨 오리세요.",
+     "preview": "/cards/postcard-cut-15-apple/p1.jpg",
+     "small": "/cards/postcard-cut-15-apple/p1.jpg",
+     "print": "/cards/postcard-cut-15-apple/p1-print.jpg",
+     "social": "/cards/postcard-cut-15-apple/p1.jpg",
+     "download": "/cards/postcard-cut-15-apple/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "xmas-set-15-orchard",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "사과 과수원의 크리스마스 이브 카드 세트",
+   "desc": "등불을 건 사과나무 아래에서 엄마 사슴과 아기 사슴, 토끼가 함께한 겨울밤을 담은 가로 접는 카드와 맞춤 봉투를 한 세트로 담았어요. A4 세로 두 장으로, 1페이지는 카드 두 장, 2페이지는 카드가 쏙 들어가는 봉투 전개도입니다.",
+   "tags": [
+    "크리스마스",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "동물",
+    "사슴",
+    "사과"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/xmas-set-15-orchard/cover.jpg",
+   "thumb": "/cards/xmas-set-15-orchard/cover.jpg",
+   "og": "/cards/xmas-set-15-orchard/og.jpg",
+   "promo": "/cards/xmas-set-15-orchard/p1.jpg",
+   "setPdf": "/cards/xmas-set-15-orchard/set.pdf",
+   "downloadName": "xmas-set-15-orchard-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-12T04:57:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "94×132mm",
+     "story": "A4 세로 한 장을 바깥 실선대로 두 장으로 자르고 가운데 점선에서 반 접으면 94×132mm 카드 두 장이 됩니다. 안쪽 흰 면에 인사말을 적으세요.",
+     "preview": "/cards/xmas-set-15-orchard/p1.jpg",
+     "small": "/cards/xmas-set-15-orchard/p1.jpg",
+     "print": "/cards/xmas-set-15-orchard/p1-print.jpg",
+     "social": "/cards/xmas-set-15-orchard/p1.jpg",
+     "download": "/cards/xmas-set-15-orchard/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "147×107mm",
+     "story": "실선을 따라 오려 점선으로 접고 양옆 날개와 아래 날개에 풀칠해 붙이면 147×107mm 봉투가 됩니다. 접은 카드를 가로로 넣어 보내세요.",
+     "preview": "/cards/xmas-set-15-orchard/p2.jpg",
+     "small": "/cards/xmas-set-15-orchard/p2.jpg",
+     "print": "/cards/xmas-set-15-orchard/p2-print.jpg",
+     "social": "/cards/xmas-set-15-orchard/p2.jpg",
+     "download": "/cards/xmas-set-15-orchard/set.pdf"
+    }
+   ]
   }
  ]
 }
