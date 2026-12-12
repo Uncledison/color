@@ -11514,6 +11514,150 @@
      "download": "/cards/postcard-rect-12-boarding-pass-7/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-20-puppet",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "마을 인형극의 크리스마스 이브 엽서",
+   "desc": "눈 내리는 마을 광장에 인형극 무대가 차려졌어요. 할아버지가 산타 손인형을 높이 들고, 손녀는 순록 손인형을, 손자는 방울을 들고 웃습니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄합니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "인물",
+    "인형극",
+    "겨울"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-20-puppet/cover.jpg",
+   "thumb": "/cards/postcard-storybook-20-puppet/cover.jpg",
+   "og": "/cards/postcard-storybook-20-puppet/og.jpg",
+   "promo": "/cards/postcard-storybook-20-puppet/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-20-puppet/set.pdf",
+   "downloadName": "postcard-storybook-20-puppet-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-13T00:40:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 180g 종이에 실제 크기로 인쇄하세요.",
+     "preview": "/cards/postcard-storybook-20-puppet/p1.jpg",
+     "small": "/cards/postcard-storybook-20-puppet/p1.jpg",
+     "print": "/cards/postcard-storybook-20-puppet/p1-print.jpg",
+     "social": "/cards/postcard-storybook-20-puppet/p1.jpg",
+     "download": "/cards/postcard-storybook-20-puppet/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. A7 봉투에 들어갑니다.",
+     "preview": "/cards/postcard-storybook-20-puppet/p2.jpg",
+     "small": "/cards/postcard-storybook-20-puppet/p2.jpg",
+     "print": "/cards/postcard-storybook-20-puppet/p2-print.jpg",
+     "social": "/cards/postcard-storybook-20-puppet/p2.jpg",
+     "download": "/cards/postcard-storybook-20-puppet/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-17-puppet",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "산타 손인형 컷 엽서",
+   "desc": "빨간 옷을 입고 두 팔을 든 산타 손인형에 크림색 리본을 묶고, 이름표에 크리스마스 인사를 적었어요. 바깥 점선을 따라 가위로 오려 쓰는 컷 엽서이고, A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "크리스마스",
+    "엽서",
+    "컷엽서",
+    "인형",
+    "겨울"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-17-puppet/cover.jpg",
+   "thumb": "/cards/postcard-cut-17-puppet/cover.jpg",
+   "og": "/cards/postcard-cut-17-puppet/og.jpg",
+   "promo": "/cards/postcard-cut-17-puppet/p1.jpg",
+   "setPdf": "/cards/postcard-cut-17-puppet/set.pdf",
+   "downloadName": "postcard-cut-17-puppet-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-13T00:41:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장",
+     "story": "A4 한 장에 컷 엽서 두 장이 들어 있습니다. 바깥 점선을 따라 오리면 산타 손인형 모양 엽서 두 장이 되니 여유를 조금 남겨 오리세요.",
+     "preview": "/cards/postcard-cut-17-puppet/p1.jpg",
+     "small": "/cards/postcard-cut-17-puppet/p1.jpg",
+     "print": "/cards/postcard-cut-17-puppet/p1-print.jpg",
+     "social": "/cards/postcard-cut-17-puppet/p1.jpg",
+     "download": "/cards/postcard-cut-17-puppet/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "xmas-set-17-puppet",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "크리스마스",
+   "title": "크리스마스 이브 인형극 카드 세트",
+   "desc": "작은 방 인형극 무대 너머로 할아버지가 산타와 순록 손인형을 들고, 손녀와 손자가 무대 천을 붙잡고 올려다보는 겨울밤을 담은 가로 접는 카드와 맞춤 봉투를 한 세트로 담았어요. A4 세로 두 장으로, 1페이지는 카드 두 장, 2페이지는 카드가 쏙 들어가는 봉투 전개도입니다.",
+   "tags": [
+    "크리스마스",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "인물",
+    "인형극"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/xmas-set-17-puppet/cover.jpg",
+   "thumb": "/cards/xmas-set-17-puppet/cover.jpg",
+   "og": "/cards/xmas-set-17-puppet/og.jpg",
+   "promo": "/cards/xmas-set-17-puppet/p1.jpg",
+   "setPdf": "/cards/xmas-set-17-puppet/set.pdf",
+   "downloadName": "xmas-set-17-puppet-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-13T00:42:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "94×132mm",
+     "story": "A4 세로 한 장을 바깥 실선대로 두 장으로 자르고 가운데 점선에서 반 접으면 94×132mm 카드 두 장이 됩니다. 안쪽 흰 면에 인사말을 적으세요.",
+     "preview": "/cards/xmas-set-17-puppet/p1.jpg",
+     "small": "/cards/xmas-set-17-puppet/p1.jpg",
+     "print": "/cards/xmas-set-17-puppet/p1-print.jpg",
+     "social": "/cards/xmas-set-17-puppet/p1.jpg",
+     "download": "/cards/xmas-set-17-puppet/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "147×107mm",
+     "story": "실선을 따라 오려 점선으로 접고 양옆 날개와 아래 날개에 풀칠해 붙이면 147×107mm 봉투가 됩니다. 접은 카드를 가로로 넣어 보내세요.",
+     "preview": "/cards/xmas-set-17-puppet/p2.jpg",
+     "small": "/cards/xmas-set-17-puppet/p2.jpg",
+     "print": "/cards/xmas-set-17-puppet/p2-print.jpg",
+     "social": "/cards/xmas-set-17-puppet/p2.jpg",
+     "download": "/cards/xmas-set-17-puppet/set.pdf"
+    }
+   ]
   }
  ]
 }
