@@ -9,15 +9,15 @@
 <meta name="google-site-verification" content="gafyxybm6dpWY1dRDbk02J00e05KAD5QRgg34khfozM" />
 <meta name="naver-site-verification" content="0eb43c68eef0cfcdf16c60344a319bd20a1a4673" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2751064253088315" crossorigin="anonymous"></script>
-<title>color.uncle — 색칠도안 · 카드·편지지 · 두뇌놀이 · 칭찬스티커판 무료 프린트</title>
-<meta name="description" content="아이와 어르신을 위한 무료 프린트 놀이터. 색칠도안, 크리스마스 카드·편지지, 미로찾기·선잇기·점잇기 같은 두뇌놀이, 칭찬스티커판과 체크표를 A4로 바로 프린트해서 쓰세요.">
+<title>color.uncle — 색칠도안 · 카드·편지지 · 두뇌놀이 · 칭찬스티커판 · 2027 캘린더 무료 프린트</title>
+<meta name="description" content="아이와 어르신을 위한 무료 프린트 놀이터. 색칠도안, 카드·편지지, 미로찾기·선잇기·점잇기 같은 두뇌놀이, 칭찬스티커판과 체크표, 2027 정미년 캘린더를 A4로 바로 프린트해서 쓰세요.">
 <link rel="canonical" href="https://color.uncledison.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="color.uncle">
 <!-- 홈 공유 카드(2026-11-29): 승인 시안(1200×630)을 레포에 두고 /og-image.png 로 직접 서빙한다.
      Cloudinary 합성본은 카톡 미리보기에서 글자가 깨져 보여 교체했고, ?v= 로 캐시만 갱신한다. -->
 <meta property="og:title" content="color.uncle — 무료 A4 프린트 놀이터">
-<meta property="og:description" content="아이와 어르신을 위한 무료 프린트 놀이터. 색칠도안, 크리스마스 카드·편지지, 미로찾기·선잇기·점잇기, 칭찬스티커판을 A4로 바로 프린트하세요.">
+<meta property="og:description" content="아이와 어르신을 위한 무료 프린트 놀이터. 색칠도안, 카드·편지지, 미로찾기·선잇기·점잇기, 칭찬스티커판, 2027 정미년 캘린더를 A4로 바로 프린트하세요.">
 <meta property="og:image" content="https://color.uncledison.com/og-image.png?v=20261129">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -625,6 +625,7 @@ canvas.pv{pointer-events:none;-webkit-user-drag:none;user-select:none}
 @media(max-width:420px){
   .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card-grid>.coloring-card.is-card:not(.is-postcard){grid-column:1/-1}
+  .card-grid>.coloring-card.is-calendar{grid-column:1/-1}
 }
 
 .coloring-card{
@@ -643,6 +644,8 @@ canvas.pv{pointer-events:none;-webkit-user-drag:none;user-select:none}
 .coloring-card.is-card .card-img{aspect-ratio:141/100;background:var(--warm-2)}
 /* 엽서는 100×150mm 실물 비율(2:3) 세로로 */
 .coloring-card.is-postcard .card-img{aspect-ratio:2/3;background:var(--warm-2)}
+/* 캘린더는 A4 가로(297×210mm) 비율 그대로 — 가로로 길어 한 줄에 크게 보여준다 */
+.coloring-card.is-calendar .card-img{aspect-ratio:297/210;background:var(--warm-2)}
 .fmt-head{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:10px 2px 0;padding-bottom:8px;border-bottom:1px solid var(--border-2)}
 .fmt-head:first-child{margin-top:0}
 .fmt-head b{font-size:16px;font-weight:700;color:var(--ink)}
@@ -1108,6 +1111,7 @@ svg.coloring .no-fill{fill:none}
       <a class="nav-link" data-main="카드·편지지" href="#" onclick="return selectMain('카드·편지지')"><img class="nav-ico" src="/icons/card.webp" alt="" width="18" height="18">카드·편지지</a>
       <a class="nav-link" data-main="두뇌놀이" href="#" onclick="return selectMain('두뇌놀이')"><img class="nav-ico" src="/icons/brain.webp" alt="" width="18" height="18">두뇌놀이</a>
       <a class="nav-link" data-main="스티커판" href="#" onclick="return selectMain('스티커판')"><img class="nav-ico" src="/icons/sticker.webp" alt="" width="18" height="18">스티커판</a>
+      <a class="nav-link" data-main="캘린더" href="#" onclick="return selectMain('캘린더')"><img class="nav-ico" src="/icons/calendar.webp" alt="" width="18" height="18">캘린더</a>
     </nav>
     <audio id="bgmAudio" src="/bgm.mp3" loop preload="none"></audio>
     <button class="bgm-toggle" id="bgmToggle" onclick="toggleBgm()" aria-label="배경음악 재생/정지">
@@ -1168,7 +1172,7 @@ svg.coloring .no-fill{fill:none}
           아이와 어르신을 위한<br><em>무료 프린트 놀이터</em>
         </h1>
         <p class="hero-sub anim-3">
-          색칠도안 · 카드·편지지 · 두뇌놀이 · 칭찬스티커판을<br>
+          색칠도안 · 카드·편지지 · 두뇌놀이 · 칭찬스티커판 · 2027 캘린더를<br>
           A4로 바로 프린트해서 쓰세요.
         </p>
         <div class="hero-cats anim-4">
@@ -1176,9 +1180,10 @@ svg.coloring .no-fill{fill:none}
           <button class="hero-cat" onclick="selectMain('카드·편지지')"><img class="hero-ico" src="/icons/card.webp" alt="" width="26" height="26">카드·편지지</button>
           <button class="hero-cat" onclick="selectMain('두뇌놀이')"><img class="hero-ico" src="/icons/brain.webp" alt="" width="26" height="26">두뇌놀이</button>
           <button class="hero-cat" onclick="selectMain('스티커판')"><img class="hero-ico" src="/icons/sticker.webp" alt="" width="26" height="26">스티커판</button>
+          <button class="hero-cat" onclick="selectMain('캘린더')"><img class="hero-ico" src="/icons/calendar.webp" alt="" width="26" height="26">캘린더</button>
         </div>
         <div class="hero-stats anim-5">
-          <div><div class="stat-val">4가지</div><div class="stat-label">놀이 종류</div></div>
+          <div><div class="stat-val">5가지</div><div class="stat-label">놀이 종류</div></div>
           <div><div class="stat-val">무료</div><div class="stat-label">전체</div></div>
           <div><div class="stat-val">A4</div><div class="stat-label">인쇄 최적화</div></div>
           <div><div class="stat-val">매주</div><div class="stat-label">신규 업로드</div></div>
@@ -1487,7 +1492,7 @@ svg.coloring .no-fill{fill:none}
     <div class="footer-inner">
       <div>
         <div class="footer-brand-name"><span class="accent">color</span>.uncle</div>
-        <div class="footer-desc">아이와 어르신을 위한 무료 프린트 놀이터. 색칠도안 · 카드·편지지 · 두뇌놀이 · 칭찬스티커판을 매주 새로 올립니다.</div>
+        <div class="footer-desc">아이와 어르신을 위한 무료 프린트 놀이터. 색칠도안 · 카드·편지지 · 두뇌놀이 · 칭찬스티커판 · 2027 캘린더를 매주 새로 올립니다.</div>
       </div>
       <div>
         <div class="footer-col-title">놀이</div>
@@ -1496,6 +1501,7 @@ svg.coloring .no-fill{fill:none}
           <li><a href="#" onclick="return selectMain('카드·편지지')"><img class="foot-ico" src="/icons/card.webp" alt="" width="16" height="16">카드·편지지</a></li>
           <li><a href="#" onclick="return selectMain('두뇌놀이')"><img class="foot-ico" src="/icons/brain.webp" alt="" width="16" height="16">두뇌놀이</a></li>
           <li><a href="#" onclick="return selectMain('스티커판')"><img class="foot-ico" src="/icons/sticker.webp" alt="" width="16" height="16">스티커판</a></li>
+          <li><a href="#" onclick="return selectMain('캘린더')"><img class="foot-ico" src="/icons/calendar.webp" alt="" width="16" height="16">캘린더</a></li>
         </ul>
       </div>
       <div>
@@ -1754,14 +1760,15 @@ const stories={
   house:['작은 마을에 할아버지 빵집이 있었어요.','새벽 4시부터 빵 굽는 냄새가 퍼졌어요.','동그란 크림빵, 달콤한 단팥빵... 🍞','학교 가는 아이들이 빵을 사 갔어요.','고양이 한 마리가 빵집 앞에 앉아있었어요.','할아버지가 고양이에게 빵 조각을 줬어요. 💕','저녁 불빛이 따뜻하게 빛났어요.','오늘도 모든 빵이 팔렸어요. 할아버지가 웃었어요.','내일 메뉴를 생각하며 잠이 들었어요.','이 작은 마을의 빵집은 오늘도 행복했어요. 🏡']
 };
 
-/* ── 4대분류 카탈로그: data.json을 읽어 카드/시리즈 렌더 ── */
-const MAINS=['색칠도안','카드·편지지','두뇌놀이','스티커판']; // 순서 = pipeline/categories.mjs의 MAIN_ORDER
-const MAIN_ICON={'색칠도안':'/icons/color.webp','두뇌놀이':'/icons/brain.webp','스티커판':'/icons/sticker.webp','카드·편지지':'/icons/card.webp'};
+/* ── 5대분류 카탈로그: data.json을 읽어 카드/시리즈 렌더 ── */
+const MAINS=['색칠도안','카드·편지지','두뇌놀이','스티커판','캘린더']; // 순서 = pipeline/categories.mjs의 MAIN_ORDER
+const MAIN_ICON={'색칠도안':'/icons/color.webp','두뇌놀이':'/icons/brain.webp','스티커판':'/icons/sticker.webp','카드·편지지':'/icons/card.webp','캘린더':'/icons/calendar.webp'};
 const MAIN_SUB={
   '색칠도안':'동화 · 계절 · 자연 — 한 장부터 8~10장 시리즈까지',
   '두뇌놀이':'미로찾기 · 선잇기 · 점잇기 — 유아용부터 어르신 인지용까지',
   '스티커판':'칭찬스티커판 · 체크표 — 프린트해서 붙이는 칭찬·습관 스티커판',
-  '카드·편지지':'크리스마스 엽서 · 카드 세트 · 봉투 · 편지지 · 플립카드 — A4로 인쇄해 바로 쓰는 무료 도안'
+  '카드·편지지':'엽서 · 카드 세트 · 봉투 · 편지지 — A4로 인쇄해 바로 쓰는 무료 도안',
+  '캘린더':'2027 정미년 캘린더 1~4월 — 바로 인쇄해 쓰는 완성형 컬러와 직접 색칠하는 DIY (A4 가로)'
 };
 let RAW_ITEMS=[], DATA=[], byId={}, current=null, currentPage=0;
 let LAYOUT={heroPins:[],pins:{},demotedIds:[],hiddenIds:[]};
@@ -1773,7 +1780,7 @@ const isPostFmt=f=>f==='직사각 엽서'||f==='컷엽서';
 /* 작은 폰(1칸)에서도 세로형 엽서는 2칸 — 그림 높이를 가로형 카드와 비슷하게 맞춘다 */
 const colsFor=f=>{const c=gridCols();return c===1&&isPostFmt(f)?2:c};
 /* 카드·편지지 밖의 분류(세로형 도안)는 작은 폰에서도 2칸. 지금 목록이 한 줄에 몇 장인지 */
-const colsMain=m=>{const c=gridCols();return m!=='카드·편지지'&&c===1?2:c};
+const colsMain=m=>{const c=gridCols();return m==='캘린더'?c:(m!=='카드·편지지'&&c===1?2:c)};
 const tabCols=()=>TAB==='카드·편지지'?colsFor(FMT):colsMain(TAB);
 const rowsFor=f=>{
   const c=gridCols();
@@ -1790,16 +1797,18 @@ let SITE_URL=location.origin;
 
 /* data.json에 대분류가 비어 있어도(구버전 캐시 등) 화면이 비지 않도록 같은 규칙으로 한 번 더 보정 */
 const catKey=s=>String(s||'').toLowerCase().replace(/[\s·・.．\-_/()]/g,'');
-const MAIN_ALIAS={'색칠도안':'색칠도안','색칠':'색칠도안','도안':'색칠도안','coloring':'색칠도안','두뇌놀이':'두뇌놀이','두뇌':'두뇌놀이','brain':'두뇌놀이','퍼즐':'두뇌놀이','놀이':'두뇌놀이','생활학습판':'스티커판','생활':'스티커판','학습판':'스티커판','스티커판':'스티커판','스티커':'스티커판','sticker':'스티커판','life':'스티커판','카드편지지':'카드·편지지','카드':'카드·편지지','편지지':'카드·편지지','card':'카드·편지지','letter':'카드·편지지'};
+const MAIN_ALIAS={'색칠도안':'색칠도안','색칠':'색칠도안','도안':'색칠도안','coloring':'색칠도안','두뇌놀이':'두뇌놀이','두뇌':'두뇌놀이','brain':'두뇌놀이','퍼즐':'두뇌놀이','놀이':'두뇌놀이','생활학습판':'스티커판','생활':'스티커판','학습판':'스티커판','스티커판':'스티커판','스티커':'스티커판','sticker':'스티커판','life':'스티커판','카드편지지':'카드·편지지','카드':'카드·편지지','편지지':'카드·편지지','card':'카드·편지지','letter':'카드·편지지','캘린더':'캘린더','달력':'캘린더','calendar':'캘린더','만년달력':'캘린더'};
 const BRAIN_KEY=['미로','선잇기','점잇기','점선잇기','퍼즐','다른그림','틀린그림','숨은그림','낱말','퀴즈','기억','짝맞추기','같은그림','관찰','집중놀이','브레인'];
 const LIFE_KEY=['칭찬','스티커','체크표','체크리스트','생활','학습','계획표','일과표','이름표','달력','용돈','심부름','습관','스티커판','칭찬판','생활판','학습판'];
 const CARD_KEY=['카드','편지지','봉투','엽서','연하장','카드만들기','크리스마스카드'];
+/* '캘린더' 유추 키워드 — LIFE_KEY 에도 '달력'이 있으므로 LIFE 보다 먼저 본다 */
 function inferMain(raw,cat){
   const d=MAIN_ALIAS[catKey(raw)];
   if(d)return d;
   const c=catKey(cat);
   if(c){
     if(BRAIN_KEY.some(w=>c.includes(w)))return '두뇌놀이';
+    if(['캘린더','달력','calendar','만년달력'].some(w=>c.includes(w)))return '캘린더';
     if(CARD_KEY.some(w=>c.includes(w)))return '카드·편지지';
     if(LIFE_KEY.some(w=>c.includes(w)))return '스티커판';
   }
@@ -2025,12 +2034,13 @@ function selectMain(main){
 function goHome(){window.scrollTo({top:0,behavior:'smooth'});return false}
 
 function cardHTML(it){
-  const pages=it.mainCategory==='카드·편지지'?(it.boarding?('📄 A4 세로 1장 · 보딩패스 '+(it.pageCount*3)+'장'):it.postcard?(it.type==='series'?('📄 A4 '+it.pageCount+'장 · 엽서 '+(it.pageCount*2)+'장'):'📄 A4 1장 · 엽서 2장'):(it.type==='series'?('📄 '+it.pageCount+'장 세트'):'📄 A4 1장')):(it.landscape?'📄 A4 1장 · 엽서 2장':(it.type==='series'?('📄 '+it.pageCount+'장 세트'):'📄 1장'));
+  const pages=it.mainCategory==='캘린더'?('📄 A4 가로 '+it.pageCount+'장')
+    :it.mainCategory==='카드·편지지'?(it.boarding?('📄 A4 세로 1장 · 보딩패스 '+(it.pageCount*3)+'장'):it.postcard?(it.type==='series'?('📄 A4 '+it.pageCount+'장 · 엽서 '+(it.pageCount*2)+'장'):'📄 A4 1장 · 엽서 2장'):(it.type==='series'?('📄 '+it.pageCount+'장 세트'):'📄 A4 1장')):(it.landscape?'📄 A4 1장 · 엽서 2장':(it.type==='series'?('📄 '+it.pageCount+'장 세트'):'📄 1장'));
   const kind=it.categoryLabel||it.category||'';
   const card=it.mainCategory==='카드·편지지';
   /* 카드·편지지 세트는 카드 실물 비율(가로), 엽서는 엽서 실물 비율(세로) 캔버스로 보여준다 */
-  const thumbPv=card?(it.postcard?pvHTML(it.thumb,300,450,'',it.title):pvHTML(it.thumb,420,298,'',it.title)):pvHTML(it.thumb,300,420,'',it.title);
-  return '<div class="coloring-card'+(card?' is-card':'')+(it.postcard?' is-postcard':'')+'" data-id="'+esc(it.id)+'" onclick="openModal(\''+it.id+'\')">'
+  const thumbPv=it.mainCategory==='캘린더'?pvHTML(it.thumb,420,298,'',it.title):(card?(it.postcard?pvHTML(it.thumb,300,450,'',it.title):pvHTML(it.thumb,420,298,'',it.title)):pvHTML(it.thumb,300,420,'',it.title));
+  return '<div class="coloring-card'+(card?' is-card':'')+(it.postcard?' is-postcard':'')+(it.mainCategory==='캘린더'?' is-calendar':'')+'" data-id="'+esc(it.id)+'" onclick="openModal(\''+it.id+'\')">'
     +'<button class="heart-btn" onclick="event.stopPropagation();toggleHeart(this)">🤍</button>'
     +'<div class="card-img coloring-img">'+thumbPv+'<span class="shield"></span></div>'
     +'<div class="card-foot"><div class="card-category">'+esc(kind)+'</div>'
@@ -2268,7 +2278,7 @@ function updateModal(){
   document.getElementById('modalSvg').innerHTML=single
     ?'<div class="a4-frame'+(landSheet?' landscape':'')+'">'+pvHTML(pg.small||pg.preview,620,landSheet?438:877,'',current.title)+'</div>'
     :current.cardSet
-      ?(current.postcard
+      ?((current.postcard||current.landscape)
         /* 엽서 세트의 장은 A4 가로 시트 — 잘라 내지 말고 A4 가로 비율 그대로 보여준다(재단 점선까지 보임) */
         ?'<div class="a4-frame landscape">'+pvHTML(pg.small||pg.preview,620,438,'',current.title)+'</div>'
         :'<div class="card-frame">'+pvHTML(pg.small||pg.preview,620,877,'crop',current.title)+'</div>')

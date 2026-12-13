@@ -93,6 +93,12 @@ export function buildSeoTitle(it) {
       : fitTitle(t, ['| 유아 칭찬스티커판', '무료 인쇄']);
   }
 
+  if (main === MAIN.CALENDAR) {
+    // 2027 캘린더는 '2027 캘린더 / 2027 달력 / 무료 캘린더' 로 검색된다.
+    const diy = Array.isArray(it.tags) && it.tags.includes('색칠도안');
+    return fitTitle(t, diy ? ['| 2027 색칠 캘린더 도안'] : ['| 2027 캘린더 무료 인쇄']);
+  }
+
   if (main === MAIN.CARD) {
     // 카드·편지지 세트는 '카드 도안 / 편지지 도안', 엽서는 '엽서 도안' 검색어로 들어온다.
     // 시즌 낱말은 항목 태그에서 가져온다 — 2027 정미년 설날부터는 '설날' 카드·엽서가 들어온다.
@@ -124,6 +130,14 @@ export function buildSeoDescription(it) {
       ? 'A4로 바로 인쇄해 매일 체크하며 쓰는 생활습관 체크표예요.'
       : 'A4로 바로 인쇄해 칸마다 스티커를 붙이는 유아 칭찬스티커판이에요.';
     return composeDescription(it.desc, tail);
+  }
+
+  if (main === MAIN.CALENDAR) {
+    const diy = Array.isArray(it.tags) && it.tags.includes('색칠도안');
+    return composeDescription(
+      it.desc,
+      diy ? '2027년 무료 색칠 캘린더 도안입니다.' : '2027년 무료 캘린더 도안입니다.'
+    );
   }
 
   if (main === MAIN.CARD) {
@@ -203,6 +217,21 @@ export function buildSeoKeywords(it) {
     ]);
   }
 
+  if (main === MAIN.CALENDAR) {
+    const diy = Array.isArray(it.tags) && it.tags.includes('색칠도안');
+    return unique([
+      ...base,
+      '2027 캘린더',
+      '2027 달력',
+      '정미년 캘린더',
+      '무료 캘린더',
+      'A4 캘린더',
+      diy ? '색칠 캘린더' : '벽걸이 달력',
+      '1월 2월 3월 4월',
+      ...tags,
+    ]);
+  }
+
   if (main === MAIN.CARD) {
     const flip = it.type === 'single' && !it.fold;
     if (it.fold) {
@@ -268,6 +297,8 @@ export function buildSeoAlt(it) {
   const noun =
     main === MAIN.COLOR
       ? '색칠공부 도안'
+      : main === MAIN.CALENDAR
+      ? '2027 캘린더'
       : main === MAIN.BRAIN
         ? `${cat || '두뇌놀이'} 활동지`
         : main === MAIN.CARD

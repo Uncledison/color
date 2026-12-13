@@ -1,5 +1,5 @@
 // pipeline/categories.mjs
-// 4대분류(색칠도안 · 두뇌놀이 · 스티커판 · 카드·편지지) 표준화.
+// 5대분류(색칠도안 · 두뇌놀이 · 스티커판 · 카드·편지지 · 캘린더) 표준화.
 //
 // 2026-11-27: '카드·편지지' 대분류 추가 — 크리스마스 카드·봉투·편지지 4장 세트.
 //   노션에 이 대분류가 없어도 되도록, 카드·편지지 항목은 레포에 함께 커밋된
@@ -19,12 +19,13 @@ export const MAIN = {
   BRAIN: '두뇌놀이',
   LIFE: '스티커판', // ← '생활·학습판'에서 이름 변경
   CARD: '카드·편지지', // ← 2026-11-27 추가(크리스마스 카드·봉투·편지지 세트)
+  CALENDAR: '캘린더', // ← 2026-12-13 추가(2027 정미년 캘린더 · 완성형·DIY 색칠)
 };
 
 // 사이트에 보이는 대분류 순서(탭·네비·히어로·푸터·필터 공통).
 // 2026-11-27: '카드·편지지'를 2번째로 — 색칠도안 → 카드·편지지 → 두뇌놀이 → 스티커판.
 // (index.html 의 MAINS 배열과 반드시 같은 순서를 유지한다 — categories.test.mjs 가 확인)
-export const MAIN_ORDER = [MAIN.COLOR, MAIN.CARD, MAIN.BRAIN, MAIN.LIFE];
+export const MAIN_ORDER = [MAIN.COLOR, MAIN.CARD, MAIN.BRAIN, MAIN.LIFE, MAIN.CALENDAR];
 
 // 카드·편지지 형식 순서(영구 고정): 직사각 엽서 → 컷엽서 → 카드 세트 → 플립카드
 export const CARD_FORMAT_ORDER = ['직사각 엽서', '컷엽서', '카드 세트', '플립카드'];
@@ -55,6 +56,7 @@ export const MAIN_ICONS = {
   [MAIN.BRAIN]: '/icons/brain.webp',
   [MAIN.LIFE]: '/icons/sticker.webp',
   [MAIN.CARD]: '/icons/card.webp',
+  [MAIN.CALENDAR]: '/icons/calendar.webp',
 };
 
 // 사이트에서 완전히 내린 항목 — 노션·정적 데이터 어느 쪽에 들어 있어도
@@ -131,6 +133,13 @@ export const MAIN_COPY = {
     ogLabel: '무료 카드·편지지 도안',
     pageNoun: '카드·편지지 세트',
   },
+  [MAIN.CALENDAR]: {
+    emoji: '📅',
+    noun: '캘린더',
+    cta: '무료로 인쇄해서 벽에 걸어보세요!',
+    ogLabel: '무료 캘린더 도안',
+    pageNoun: '캘린더',
+  },
 };
 
 // 표기 흔들림 흡수: 공백·가운뎃점·하이픈·슬래시·점 제거 + 소문자
@@ -147,6 +156,8 @@ const MAIN_ALIASES = new Map([
   // 카드·편지지 (key()가 '·'를 지우므로 붙여 쓴 값도 함께)
   ['카드편지지', MAIN.CARD], ['카드', MAIN.CARD], ['편지지', MAIN.CARD],
   ['카드봉투', MAIN.CARD], ['card', MAIN.CARD], ['letter', MAIN.CARD],
+  // 캘린더 (2026-12-13)
+  ['캘린더', MAIN.CALENDAR], ['달력', MAIN.CALENDAR], ['calendar', MAIN.CALENDAR],
 ]);
 
 // '카테고리'만 보고 대분류를 유추할 때 쓰는 키워드
@@ -163,6 +174,8 @@ const LIFE_KEYWORDS = [
 const CARD_KEYWORDS = [
   '카드', '편지지', '봉투', '엽서', '연하장', '카드만들기', '크리스마스카드',
 ];
+// '캘린더'로 유추하는 키워드. LIFE_KEYWORDS 에도 '달력'이 있으므로 반드시 LIFE 보다 먼저 본다.
+const CALENDAR_KEYWORDS = ['캘린더', '달력', 'calendar', '만년달력'];
 
 const SENIOR_KEYWORDS = ['어르신', '어른신', '시니어', '인지', '치매', '요양', '노인', '경로', '실버', 'senior'];
 const KID_KEYWORDS = ['유아', '아이', '어린이', '키즈', '아동', '초등', 'kid'];
@@ -179,6 +192,7 @@ export function normalizeMain(rawMain, category = '') {
   const cat = key(category);
   if (cat) {
     if (BRAIN_KEYWORDS.some((k) => cat.includes(k))) return MAIN.BRAIN;
+    if (CALENDAR_KEYWORDS.some((k) => cat.includes(k))) return MAIN.CALENDAR;
     if (CARD_KEYWORDS.some((k) => cat.includes(k))) return MAIN.CARD;
     if (LIFE_KEYWORDS.some((k) => cat.includes(k))) return MAIN.LIFE;
   }
@@ -196,7 +210,7 @@ export function normalizeAudience(rawAudience, tags = [], mainCategory = MAIN.CO
     if (SENIOR_KEYWORDS.some((w) => k.includes(key(w)))) return AUDIENCES[1];
     if (KID_KEYWORDS.some((w) => k.includes(key(w)))) return AUDIENCES[0];
   }
-  if (mainCategory === MAIN.COLOR || mainCategory === MAIN.CARD) return '';
+  if (mainCategory === MAIN.COLOR || mainCategory === MAIN.CARD || mainCategory === MAIN.CALENDAR) return '';
 
   const hay = [category, ...(tags || [])].map(key).join('|');
   if (SENIOR_KEYWORDS.some((w) => hay.includes(key(w)))) return AUDIENCES[1];
@@ -270,6 +284,8 @@ export function isLandscapeSheet(it, mainCategory) {
   if (!it) return false;
   if (typeof it.landscape === 'boolean') return it.landscape;
   const main = mainCategory || it.mainCategory;
+  // 캘린더는 A4 가로 한 장이 기본 — 규격 문구가 없어도 가로 시트로 본다.
+  if (main === MAIN.CALENDAR) return true;
   if (main !== MAIN.COLOR || it.type === 'series') return false;
   return /A4\s*가로/.test(`${it.desc || ''} ${it.sizes || ''}`);
 }

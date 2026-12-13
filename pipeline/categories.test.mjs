@@ -27,6 +27,8 @@ test('기존 색칠도안 행(대분류 값 없음)은 모두 색칠도안으로
 
 test('대분류 값 정규화(표기 흔들림 허용)', () => {
   assert.equal(normalizeMain('색칠도안', ''), MAIN.COLOR);
+  assert.equal(normalizeMain('캘린더', ''), MAIN.CALENDAR);
+  assert.equal(normalizeMain('달력', ''), MAIN.CALENDAR);
   assert.equal(normalizeMain('두뇌놀이', ''), MAIN.BRAIN);
   assert.equal(normalizeMain('스티커판', ''), MAIN.LIFE);
   assert.equal(normalizeMain('스티커', ''), MAIN.LIFE);
@@ -69,8 +71,8 @@ test('normalizeItem 은 원본을 바꾸지 않는다', () => {
   assert.equal(out.audience, '유아용');
 });
 
-test('대분류 표시 순서: 색칠도안 → 카드·편지지 → 두뇌놀이 → 스티커판', () => {
-  assert.deepEqual(MAIN_ORDER, ['색칠도안', '카드·편지지', '두뇌놀이', '스티커판']);
+test('대분류 표시 순서: 색칠도안 → 카드·편지지 → 두뇌놀이 → 스티커판 → 캘린더', () => {
+  assert.deepEqual(MAIN_ORDER, ['색칠도안', '카드·편지지', '두뇌놀이', '스티커판', '캘린더']);
 
   // 홈 화면은 index.html 안에서 순서를 직접 적으므로, 여기서 어긋나면 바로 잡는다.
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');

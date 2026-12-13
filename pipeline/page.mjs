@@ -66,7 +66,7 @@ function sheetHtml(it, pg, index) {
   const label = `${it.title} ${pg.n}번째 장`;
   const story = String(pg.story || '').trim();
   // 엽서 세트는 한 장이 A4 가로(297×210)라 세로 칸에 넣으면 그림이 작아진다 — 칸도 가로 비율로.
-  const h = it.postcard ? 368 : 735;
+  const h = it.postcard || it.landscape ? 368 : 735;
   return `      <li class="sheet">
         <div class="thumb">
           <canvas class="pv" data-pv="${index}" width="520" height="${h}" role="img" aria-label="${esc(label)}"></canvas>
@@ -428,12 +428,12 @@ export function richPage(it, { seo, related = [], site } = {}) {
   const RES_B64 = Buffer.from(JSON.stringify(reserved), 'utf8').toString('base64');
 
   const facts = [
-    `<li><b>${foldSet ? `${pages.length}장`
+    `<li><b>${it.calendar ? `${pages.length}장` : foldSet ? `${pages.length}장`
       : series
       ? (it.postcard ? `${pages.length}장 · 일반 100×150mm · 미니 70×105mm` : `${pages.length}장`)
       : it.postcard ? (it.boarding ? '1장 · 보딩패스 카드 3장' : cutout ? '1장 · 컷 엽서 2장' : '1장 · 엽서 2장')
       : it.landscape ? '1장 · 엽서 2장'
-      : fold ? '1장 · 반 접어 카드' : '1장'}</b> A4 인쇄</li>`,
+      : fold ? '1장 · 반 접어 카드' : '1장'}</b> A4 ${it.calendar ? '가로 ' : ''}인쇄</li>`,
     it.category ? `<li><b>${esc(it.category)}</b></li>` : '',
     it.audience ? `<li><b>${esc(it.audience)}</b></li>` : '',
     it.difficulty ? `<li>난이도 ${difficultyDots(it.difficulty)}</li>` : '',
@@ -449,7 +449,9 @@ export function richPage(it, { seo, related = [], site } = {}) {
         <button class="btn btn-ghost half" type="button" onclick="copyShare()">🔗 링크 복사</button>`;
 
   const actsNote = it.cardSet
-    ? it.boarding
+    ? it.calendar
+      ? `PDF 한 부에 <b>${pages.length}장</b>(${pages.map((pg) => esc(pg.name)).join(' · ')})이 담겨 있어요. 모두 <b>A4 가로</b>로 인쇄해 한 달에 한 장씩 벽에 걸어 쓰세요. 메모를 적고 싶은 달은 아래 카드의 <b>인쇄</b> 버튼으로 한 장씩 뽑아도 됩니다. (버튼을 누르면 3초 후원 안내가 먼저 나옵니다)`
+      : it.boarding
       ? 'PDF 한 장에 <b>보딩패스 카드 3장</b>이 위아래로 들어 있어요. A4 <b>세로</b>로 인쇄해 점선을 따라 오린 뒤 뒤쪽 빈 면에 이름과 한마디를 적어 건네세요. (버튼을 누르면 3초 후원 안내가 먼저 나옵니다)'
       : it.postcard
       ? pages.length > 1
@@ -536,7 +538,10 @@ ${pages.map((pg, i) => sheetHtml(it, pg, i)).join('\n')}
       ${it.cardSet && it.sizes ? `<li>${pages.length > 1 ? '한 부 구성' : '규격'}: <b>${esc(it.sizes)}</b></li>` : ''}
       <li>인쇄: ${foldSet ? `<b>${pages.map((_, i) => i + 1).join('·')}페이지 모두 A4 · 세로</b>` : `용지 <b>A4 · ${land ? '가로' : '세로'}</b>`}, 여백 <b>없음</b>으로 뽑으면 한 장에 꼭 맞습니다.</li>
       ${it.cardSet
-        ? (pages.length > 1
+        ? (it.calendar
+          ? `<li>저장: <b>A4 PDF ${pages.length}장 한 번에 받기</b> 버튼을 누르면 1~${pages.length}월 PDF 한 부를 받아요. ${pages.map((pg, i) => `${i + 1}=${esc(pg.name)}`).join(', ')} 순서입니다.</li>
+      <li>한 달만 필요하면 아래 카드의 <b>인쇄</b> 버튼으로 그 달만 A4 가로에 뽑으면 됩니다. 여백 없이 인쇄하면 종이 끝까지 꽉 차게 나옵니다.</li>`
+          : pages.length > 1
           ? (it.postcard
             ? `<li>저장: <b>A4 PDF ${pages.length}장 한 번에 받기</b> 버튼을 누르면 PDF 한 부를 받아요. 1페이지가 일반 엽서, 2페이지가 미니 엽서 순서입니다.</li>
       <li>두 장 모두 <b>가운데 점선을 따라 자르면</b> 엽서가 됩니다. 잘라 낸 엽서는 뒤쪽 빈 면에 메시지를 적어 보내면 됩니다.</li>`

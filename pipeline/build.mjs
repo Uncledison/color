@@ -70,6 +70,20 @@ async function loadStaticCards() {
   }
 }
 
+// 레포에 고정된 '캘린더' 정적 데이터(노션과 무관) — 2027 정미년 캘린더 시리즈.
+async function loadStaticCalendars() {
+  const file = path.join(ROOT, 'data', 'calendars.json');
+  try {
+    const raw = await fs.readFile(file, 'utf8');
+    const list = JSON.parse(raw).items.map(normalizeItem);
+    console.log(`[build] 캘린더 정적 데이터 ${list.length}건 (data/calendars.json)`);
+    return list;
+  } catch (e) {
+    if (e.code !== 'ENOENT') console.warn('[build] data/calendars.json 읽기 실패 —', e.message);
+    return [];
+  }
+}
+
 // 레포에 고정된 '색칠도안' 정적 데이터(노션과 무관). 파일이 없으면 조용히 넘긴다.
 // data/cards.json(카드·편지지)과 같은 방식 — 노션 빌드가 다시 돌아도 이 시리즈는 남는다.
 async function loadStaticColoring() {
@@ -327,7 +341,7 @@ async function publishNewItemsToPinterest(items) {
 async function main() {
   const layout = await loadLayout();
   const hiddenAll = new Set([...HIDDEN_IDS, ...(layout.hiddenIds || [])]);
-  const all = [...(await loadItems()), ...(await loadStaticCards()), ...(await loadStaticColoring())];
+  const all = [...(await loadItems()), ...(await loadStaticCards()), ...(await loadStaticColoring()), ...(await loadStaticCalendars())];
   // 내리기로 한 도안(HIDDEN_IDS + layout.hiddenIds)은 어느 소스에 있든 여기서 빠진다 → data.json·홈·sitemap 모두 제외
   // 정렬: 그룹별 즐겨찾기 고정(pins) → 최신순 → 뒤로 밀기(demotedIds)
   const items = sortWithLayout(
@@ -352,6 +366,13 @@ async function main() {
   // 색칠도안 정적 자산(미리보기·인쇄·다운로드·OG) — 레포 assets/coloring → public/coloring
   try {
     await fs.cp(path.join(ROOT, 'assets', 'coloring'), path.join(OUT, 'coloring'), { recursive: true });
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+  }
+
+  // 캘린더 정적 자산(월별 미리보기·인쇄용·A4 PDF) — 레포 assets/calendars → public/calendars
+  try {
+    await fs.cp(path.join(ROOT, 'assets', 'calendars'), path.join(OUT, 'calendars'), { recursive: true });
   } catch (e) {
     if (e.code !== 'ENOENT') throw e;
   }

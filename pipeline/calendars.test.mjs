@@ -1,0 +1,184 @@
+// pipeline/calendars.test.mjs — 캘린더 정적 데이터(data/calendars.json) 점검
+//
+// 지키려는 것
+// 1) 2027 정미년 캘린더 1탄(1~4월) 완성형·DIY 두 항목이 data/calendars.json 에 있고,
+//    대분류가 '캘린더'로 정규화되며 A4 가로 4장 시리즈로 잡힌다.
+// 2) 달력 날짜가 실제 2027년 1~4월과 맞는다(1일 시작 요일·마지막 날·공휴일).
+// 3) 가리키는 미리보기·인쇄·PDF 파일이 저장소에 있다.
+// 4) 제목에 화풍 이름이 없고, 규격(spec)은 12자 이내·이야기(story)는 200자 이내다.
+// 5) /p 페이지는 4장 미리보기 + A4 가로 인쇄 + PDF 한 부 받기를 만들고,
+//    방문자에게 보이는 글에 작업·검수 문구가 없다.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { MAIN, normalizeMain, normalizeItem, buildShareText } from './categories.mjs';
+import { buildSeo, SEO_LIMITS } from './seo.mjs';
+import { richPage } from './page.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.join(__dirname, '..');
+const SITE = 'https://color.uncledison.com';
+const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'calendars.json'), 'utf8'));
+const raw = DATA.items;
+
+const COLOR = raw.find((it) => it.id === 'cal-2027-color-01-04');
+const DIY = raw.find((it) => it.id === 'cal-2027-diy-01-04');
+
+// 2027년 1~4월 — 1일 시작 요일(0=일 … 6=토), 마지막 날
+const MONTHS = [
+  { m: 1, firstDow: 5, last: 31 },
+  { m: 2, firstDow: 1, last: 28 },
+  { m: 3, firstDow: 1, last: 31 },
+  { m: 4, firstDow: 4, last: 30 },
+];
+const HOLIDAYS = [
+  [1, 1, '신정'],
+  [2, 6, '설날 연휴'],
+  [2, 7, '설날'],
+  [2, 8, '설날 연휴'],
+  [2, 9, '대체공휴일'],
+  [3, 1, '삼일절'],
+];
+
+test('캘린더 대분류: 스티커판 옆 ' + "'캘린더'" + ' 탭', () => {
+  assert.equal(MAIN.CALENDAR, '캘린더');
+  assert.equal(normalizeMain('캘린더', ''), MAIN.CALENDAR);
+  assert.equal(normalizeMain('달력', ''), MAIN.CALENDAR);
+  assert.equal(normalizeMain('Calendar', ''), MAIN.CALENDAR);
+  // 카테고리만으로도 캘린더로 유추되고, 옛 '달력' 스티커판 항목이 캘린더로 새지 않도록
+  // 대분류가 '스티커판'으로 명시된 행은 그대로 스티커판이다.
+  assert.equal(normalizeMain('', '2027 정미년'), MAIN.COLOR);
+  assert.equal(normalizeMain('스티커판', '주간 달력'), MAIN.LIFE);
+});
+
+test('캘린더 정적 데이터: 완성형·DIY 두 항목, A4 가로 4장', () => {
+  assert.equal(raw.length, 2);
+  for (const it of raw) {
+    const norm = normalizeItem(it);
+    assert.equal(norm.mainCategory, MAIN.CALENDAR, `${it.id} 대분류`);
+    assert.equal(norm.audience, '', `${it.id} 대상 없음`);
+    assert.equal(norm.landscape === undefined ? true : norm.landscape, true, `${it.id} A4 가로`);
+    assert.equal(norm.type, 'series');
+    assert.equal(norm.cardSet, true);
+    assert.equal(norm.calendar, true);
+    assert.equal(norm.pageCount, 4);
+    assert.equal(norm.pages.length, 4);
+    assert.equal(norm.sizes, 'A4 가로 · 4장');
+    for (const [i, pg] of norm.pages.entries()) {
+      assert.equal(pg.n, i + 1);
+      assert.equal(pg.name, `${i + 1}월`);
+      assert.equal(pg.spec, 'A4 가로');
+      assert.ok(pg.story.length > 10, `${it.id} ${i + 1}월 이야기`);
+      assert.ok(pg.story.length <= 200, `${it.id} ${i + 1}월 이야기 200자 초과`);
+    }
+  }
+  assert.ok(COLOR.title.includes('2027') && COLOR.title.includes('1~4월'));
+  assert.ok(DIY.title.includes('색칠'));
+});
+
+test('제목에 화풍 이름을 넣지 않는다', () => {
+  const styles = ['수채화', '과슈', '오일파스텔', '크레파스', '동화책', '볼드 라인', '매드', '캐리커처'];
+  for (const it of raw) {
+    for (const s of styles) assert.ok(!it.title.includes(s), `${it.id} 제목에 화풍명 '${s}'`);
+  }
+});
+
+test('달력 데이터: 2027년 1~4월 1일 시작 요일·마지막 날·공휴일', () => {
+  // 2027-01-01 은 금요일, 2027-04-30 은 금요일 — Node 의 Date 로 한 번 더 확인
+  assert.equal(new Date(Date.UTC(2027, 0, 1)).getUTCDay(), 5);
+  assert.equal(new Date(Date.UTC(2027, 1, 1)).getUTCDay(), 1);
+  assert.equal(new Date(Date.UTC(2027, 2, 1)).getUTCDay(), 1);
+  assert.equal(new Date(Date.UTC(2027, 3, 1)).getUTCDay(), 4);
+  for (const { m, firstDow, last } of MONTHS) {
+    assert.equal(new Date(Date.UTC(2027, m - 1, 1)).getUTCDay(), firstDow, `${m}월 1일 요일`);
+    assert.equal(new Date(Date.UTC(2027, m, 0)).getUTCDate(), last, `${m}월 마지막 날`);
+  }
+  // 각 달 이야기 카드에 그 달 공휴일이 실제로 적혀 있는지
+  for (const it of raw) {
+    for (const [m, day, name] of HOLIDAYS) {
+      const story = it.pages[m - 1].story;
+      assert.ok(story.includes(name), `${it.id} ${m}월 이야기에 '${name}' 없음`);
+      assert.ok(story.includes(`${m}월 ${day}일`), `${it.id} ${m}월 ${day}일 표기 없음`);
+    }
+  }
+});
+
+test('캘린더 정적 데이터가 가리키는 파일이 저장소에 있다', () => {
+  for (const it of raw) {
+    const files = [it.cover, it.thumb, it.og, it.promo, it.setPdf];
+    for (const pg of it.pages) files.push(pg.preview, pg.small, pg.print, pg.social, pg.download);
+    for (const f of files) {
+      assert.ok(f.startsWith('/calendars/'), `${it.id}: /calendars/ 경로가 아님 (${f})`);
+      const abs = path.join(ROOT, 'assets', f.replace(/^\//, ''));
+      assert.ok(fs.existsSync(abs), `${it.id}: 파일 없음 ${f}`);
+      assert.ok(fs.statSync(abs).size < 25 * 1024 * 1024, `${f}: Cloudflare 25MB 제한 초과`);
+    }
+  }
+});
+
+test('공유 문구: 캘린더 문구(무료 인쇄)로 분기', () => {
+  const text = buildShareText(normalizeItem(COLOR), SITE);
+  assert.match(text, /📅 2027 정미년 붉은 양 캘린더 1~4월/);
+  assert.match(text, /무료로 인쇄해서 벽에 걸어보세요/);
+  assert.ok(text.includes(`${SITE}/p/cal-2027-color-01-04`));
+});
+
+function enriched(it) {
+  const norm = normalizeItem(it);
+  return {
+    ...norm,
+    cloud: 'dhfobwnfc',
+    categoryLabel: norm.category,
+    url: `${SITE}/p/${norm.id}`,
+    og: `${SITE}${norm.og}`,
+    thumb: norm.thumb,
+    cover: norm.cover,
+    promo: norm.promo,
+    pages: norm.pages.map((pg, i) => ({ ...pg, n: Number(pg.n) || i + 1 })),
+    shareText: buildShareText(norm, SITE),
+  };
+}
+
+function resOf(html) {
+  const m = html.match(/const RES="([A-Za-z0-9+/=]+)"/);
+  assert.ok(m, 'RES(게이트 뒤 주소) 누락');
+  return JSON.parse(Buffer.from(m[1], 'base64').toString('utf8'));
+}
+
+test('/p 캘린더: 4장 미리보기 + A4 가로 인쇄 + PDF 한 부', () => {
+  for (const it of raw) {
+    const e = enriched(it);
+    const html = richPage(e, { seo: buildSeo(e, { site: SITE }), related: [] });
+    assert.equal((html.match(/<canvas class="pv" data-pv="\d+"/g) || []).length, 4);
+    assert.match(html, /A4LANDSCAPE=true/, `${it.id}: A4 가로 인쇄`);
+    assert.match(html, /askSetPdf\(\)/, `${it.id}: PDF 한 부 받기 버튼`);
+    assert.match(html, /A4 PDF 4장 한 번에 받기/);
+    for (const pg of e.pages) {
+      assert.ok(html.includes(pg.small), `${it.id} ${pg.n}장 미리보기 주소 누락`);
+      assert.ok(html.includes(pg.story), `${it.id} ${pg.n}장 이야기 누락`);
+    }
+    const res = resOf(html);
+    assert.equal(res.length, 4);
+    assert.equal(res[0].set, e.setPdf);
+    assert.equal(res[0].setName, e.downloadName);
+    assert.ok(!html.includes(e.pages[0].print), '인쇄용 주소가 HTML 에 노출됨');
+    // 방문자에게 보이는 글에 작업·검수 문구가 없어야 한다
+    for (const word of ['검수', 'dpi', 'AI 생성', '업로드', '테스트']) {
+      assert.ok(!html.includes(word), `${it.id}: 금지 문구 '${word}'`);
+    }
+  }
+});
+
+test('/p 캘린더: SEO 제목·설명 길이와 2027 검색어', () => {
+  for (const it of raw) {
+    const seo = buildSeo(normalizeItem(it), { site: SITE });
+    assert.ok(seo.title.length <= SEO_LIMITS.title, `${it.id} 제목 ${seo.title.length}자`);
+    assert.ok(seo.description.length <= SEO_LIMITS.description, `${it.id} 설명 ${seo.description.length}자`);
+    assert.match(seo.title, /2027/);
+    assert.ok(seo.keywords.includes('2027 캘린더'));
+    assert.match(seo.alt, /2027 캘린더/);
+  }
+});
