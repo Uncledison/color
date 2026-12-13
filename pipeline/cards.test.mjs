@@ -24,8 +24,8 @@ const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cards.json'), '
 const raw = DATA.items;
 const ids = raw.map((it) => it.id);
 
-test('카드·편지지 정적 데이터: 221종(4장 세트 68 · 2장 카드 세트 1 · 엽서 98[그중 일반+미니 2장 세트 44 · 보딩패스 8] · 1장 뒤집기 22 · 접이식 13 · 카드+봉투 세트 20), 모두 카드·편지지 대분류', () => {
-  assert.equal(raw.length, 221);
+test('카드·편지지 정적 데이터: 224종(4장 세트 68 · 2장 카드 세트 1 · 엽서 100[그중 일반+미니 2장 세트 45 · 보딩패스 8] · 1장 뒤집기 22 · 접이식 13 · 카드+봉투 세트 21), 모두 카드·편지지 대분류', () => {
+  assert.equal(raw.length, 224);
   const sets = raw.filter((it) => it.type === 'series' && !it.postcard && !it.foldSet);
   const foldSets = raw.filter((it) => it.foldSet);
   const flips = raw.filter((it) => it.type === 'single' && !it.postcard && !it.fold);
@@ -35,9 +35,9 @@ test('카드·편지지 정적 데이터: 221종(4장 세트 68 · 2장 카드 �
   assert.equal(sets.length, 68);
   assert.equal(flips.length, 22);
   assert.equal(folds.length, 13);
-  assert.equal(postcards.length, 98);
-  assert.equal(postSets.length, 44);
-  assert.equal(foldSets.length, 20);
+  assert.equal(postcards.length, 100);
+  assert.equal(postSets.length, 45);
+  assert.equal(foldSets.length, 21);
   for (const it of raw) {
     const norm = normalizeItem(it);
     assert.equal(norm.mainCategory, MAIN.CARD, it.id);
@@ -198,6 +198,7 @@ test('카드·편지지 정적 데이터: 221종(4장 세트 68 · 2장 카드 �
       'postcard-storybook-21-ferris',
       'postcard-storybook-22-teahouse',
       'postcard-storybook-23-pouch-sheep',
+      'postcard-storybook-24-ricecake-soup',
     ]
   );
 });
@@ -206,7 +207,9 @@ test('최신순 정렬: 2027-02-06 4종이 맨 위, 그다음 2027-02-05 4종, �
   const ALL = sortNewestFirst(raw.map(normalizeItem));
   assert.equal(ALL.length, raw.length);
   // 2026-12-12 신규 4종은 아래 별도 테스트에서 확인하고, 이 테스트는 기존 순서 회귀만 본다
-  const NEW4 = ['seollal-set-01-pouch-sheep', 'postcard-cut-20-pouch-sheep',
+  const NEW4 = ['seollal-set-02-kite', 'postcard-cut-21-ricecake-soup',
+    'postcard-storybook-24-ricecake-soup',
+    'seollal-set-01-pouch-sheep', 'postcard-cut-20-pouch-sheep',
     'postcard-storybook-23-pouch-sheep',
     'xmas-set-19-teahouse', 'postcard-cut-19-coffee', 'postcard-storybook-22-teahouse',
     'postcard-rect-13-boarding-pass-8',
