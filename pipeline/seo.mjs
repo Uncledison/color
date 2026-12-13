@@ -65,6 +65,11 @@ function fitTitle(title, phrases, brand = SITE_NAME) {
 }
 
 /** <title> — 도안 제목 + 대분류/대상에 맞는 검색 키워드 */
+// 카드·편지지의 시즌 낱말 — 태그에 '설날'이 있으면 설날, 그 밖에는 크리스마스(기존 카드 전체).
+function cardSeason(it) {
+  return (it?.tags || []).includes('설날') ? '설날' : '크리스마스';
+}
+
 export function buildSeoTitle(it) {
   const t = norm(it.title);
   const main = it.mainCategory;
@@ -89,8 +94,10 @@ export function buildSeoTitle(it) {
   }
 
   if (main === MAIN.CARD) {
-    // 카드·편지지 세트는 '크리스마스 카드 도안 / 편지지 도안', 엽서는 '크리스마스 엽서 도안' 검색어로 들어온다.
-    return fitTitle(t, [`| ${it.postcard && !it.boarding ? '크리스마스 엽서 도안' : '크리스마스 카드 도안'}`, 'A4 무료 인쇄']);
+    // 카드·편지지 세트는 '카드 도안 / 편지지 도안', 엽서는 '엽서 도안' 검색어로 들어온다.
+    // 시즌 낱말은 항목 태그에서 가져온다 — 2027 정미년 설날부터는 '설날' 카드·엽서가 들어온다.
+    const season = cardSeason(it);
+    return fitTitle(t, [`| ${it.postcard && !it.boarding ? `${season} 엽서 도안` : `${season} 카드 도안`}`, 'A4 무료 인쇄']);
   }
 
   const count = it.type === 'series' && pages > 1 ? `${pages}장` : '';
@@ -201,8 +208,8 @@ export function buildSeoKeywords(it) {
     if (it.fold) {
       return unique([
         ...base,
-        '크리스마스 카드 도안',
-        '크리스마스 카드 만들기',
+        `${cardSeason(it)} 카드 도안`,
+        `${cardSeason(it)} 카드 만들기`,
         '접이식 카드',
         '폴딩 카드',
         '카드 도안',
@@ -214,8 +221,8 @@ export function buildSeoKeywords(it) {
     if (it.postcard) {
       return unique([
         ...base,
-        '크리스마스 엽서',
-        '크리스마스 엽서 도안',
+        `${cardSeason(it)} 엽서`,
+        `${cardSeason(it)} 엽서 도안`,
         '엽서 만들기',
         '손편지 엽서',
         '다이컷 엽서',
@@ -226,9 +233,9 @@ export function buildSeoKeywords(it) {
     }
     return unique([
       ...base,
-      '크리스마스 카드 도안',
-      '크리스마스 카드 만들기',
-      flip ? '플립카드' : '크리스마스 편지지',
+      `${cardSeason(it)} 카드 도안`,
+      `${cardSeason(it)} 카드 만들기`,
+      flip ? '플립카드' : `${cardSeason(it)} 편지지`,
       flip ? '뒤집기 카드' : '',
       flip ? '카드 도안' : '편지지 도안',
       flip ? '' : '카드 봉투 도안',
