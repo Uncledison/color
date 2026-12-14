@@ -1768,7 +1768,7 @@ const MAIN_SUB={
   '두뇌놀이':'미로찾기 · 선잇기 · 점잇기 — 유아용부터 어르신 인지용까지',
   '스티커판':'칭찬스티커판 · 체크표 — 프린트해서 붙이는 칭찬·습관 스티커판',
   '카드·편지지':'엽서 · 카드 세트 · 봉투 · 편지지 — A4로 인쇄해 바로 쓰는 무료 도안',
-  '캘린더':'2027 정미년 캘린더 1~4월 — 바로 인쇄해 쓰는 완성형 컬러와 직접 색칠하는 DIY (A4 가로)'
+  '캘린더':'2027 정미년 캘린더 1~8월 — 바로 인쇄해 쓰는 완성형 컬러와 직접 색칠하는 DIY (A4 가로)'
 };
 let RAW_ITEMS=[], DATA=[], byId={}, current=null, currentPage=0;
 let LAYOUT={heroPins:[],pins:{},demotedIds:[],hiddenIds:[]};
@@ -1816,7 +1816,7 @@ function inferMain(raw,cat){
 }
 function inferAud(it){
   if(it.audience)return it.audience;
-  if(it.mainCategory==='색칠도안'||it.mainCategory==='카드·편지지')return '';
+  if(it.mainCategory==='색칠도안'||it.mainCategory==='카드·편지지'||it.mainCategory==='캘린더')return '';
   const hay=catKey([it.category,...(it.tags||[])].join('|'));
   if(['어르신','어른신','시니어','인지','치매','요양','노인','경로','실버'].some(w=>hay.includes(catKey(w))))return '어르신 인지용';
   if(['유아','아이','어린이','키즈','아동','초등'].some(w=>hay.includes(catKey(w))))return '유아용';

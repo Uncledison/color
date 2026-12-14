@@ -1,5 +1,5 @@
 {
- "_comment": "캘린더 — 노션 빌드와 무관하게 저장소에 고정된 정적 데이터. build.mjs 가 함께 읽어 붙인다. 미리보기·인쇄·PDF 는 assets/calendars/<id>/ 아래에 함께 커밋되어 있다. 2027 정미년 1~4월(1탄)은 2026-12-14 제작.",
+ "_comment": "캘린더 — 노션 빌드와 무관하게 저장소에 고정된 정적 데이터. build.mjs 가 함께 읽어 붙인다. 미리보기·인쇄·PDF 는 assets/calendars/<id>/ 아래에 함께 커밋되어 있다. 2027 정미년 1~4월(1탄)은 2026-12-14, 5~8월(2탄)은 2026-12-15 제작.",
  "items": [
   {
    "id": "cal-2027-color-01-04",
@@ -154,6 +154,163 @@
      "print": "/calendars/cal-2027-diy-01-04/p4-print.jpg",
      "social": "/calendars/cal-2027-diy-01-04/p4.jpg",
      "download": "/calendars/cal-2027-diy-01-04/p4-print.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cal-2027-color-05-08",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "calendar": true,
+   "landscape": true,
+   "mainCategory": "캘린더",
+   "category": "2027 정미년",
+   "title": "2027 정미년 붉은 양 캘린더 5~8월",
+   "desc": "정미년 붉은 양 가족이 카네이션 봄날부터 해바라기 여름휴가까지 계절을 따라 인사하는 2027년 5~8월 캘린더예요. A4 가로 네 장을 인쇄해 한 달에 한 장씩 걸어 두세요.",
+   "tags": [
+    "2027",
+    "캘린더",
+    "달력",
+    "정미년",
+    "양띠",
+    "여름",
+    "어린이날",
+    "여름휴가",
+    "A4 가로"
+   ],
+   "pageCount": 4,
+   "cover": "/calendars/cal-2027-color-05-08/cover.jpg",
+   "thumb": "/calendars/cal-2027-color-05-08/thumb.jpg",
+   "og": "/calendars/cal-2027-color-05-08/og.jpg",
+   "promo": "/calendars/cal-2027-color-05-08/p1.jpg",
+   "setPdf": "/calendars/cal-2027-color-05-08/set.pdf",
+   "downloadName": "cal-2027-color-05-08-a4-4p.pdf",
+   "sizes": "A4 가로 · 4장",
+   "updated": "2026-12-15T04:40:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "5월",
+     "spec": "A4 가로",
+     "story": "5월 1일 노동절과 5월 5일 어린이날, 5월 13일 부처님오신날이 있는 가정의 달입니다. 5월 3일은 대체공휴일이에요. 카네이션을 안고 봄 마당을 걷는 붉은 양 가족과 함께 시작해 보세요.",
+     "preview": "/calendars/cal-2027-color-05-08/p1.jpg",
+     "small": "/calendars/cal-2027-color-05-08/p1.jpg",
+     "print": "/calendars/cal-2027-color-05-08/p1-print.jpg",
+     "social": "/calendars/cal-2027-color-05-08/p1.jpg",
+     "download": "/calendars/cal-2027-color-05-08/p1-print.jpg"
+    },
+    {
+     "n": 2,
+     "name": "6월",
+     "spec": "A4 가로",
+     "story": "6월 6일 현충일이 있는 초여름 달입니다. 장맛비가 내리는 길에서 빨간 우산을 쓰고 걸어 보세요.",
+     "preview": "/calendars/cal-2027-color-05-08/p2.jpg",
+     "small": "/calendars/cal-2027-color-05-08/p2.jpg",
+     "print": "/calendars/cal-2027-color-05-08/p2-print.jpg",
+     "social": "/calendars/cal-2027-color-05-08/p2.jpg",
+     "download": "/calendars/cal-2027-color-05-08/p2-print.jpg"
+    },
+    {
+     "n": 3,
+     "name": "7월",
+     "spec": "A4 가로",
+     "story": "7월 17일 제헌절이 있는 한여름 달입니다. 7월 19일은 대체공휴일이에요. 바닷가 모래사장에서 물놀이를 즐겨 보세요.",
+     "preview": "/calendars/cal-2027-color-05-08/p3.jpg",
+     "small": "/calendars/cal-2027-color-05-08/p3.jpg",
+     "print": "/calendars/cal-2027-color-05-08/p3-print.jpg",
+     "social": "/calendars/cal-2027-color-05-08/p3.jpg",
+     "download": "/calendars/cal-2027-color-05-08/p3-print.jpg"
+    },
+    {
+     "n": 4,
+     "name": "8월",
+     "spec": "A4 가로",
+     "story": "8월 15일 광복절이 있는 여름의 끝 달입니다. 8월 16일은 대체공휴일이에요. 해바라기 밭에서 여름휴가를 보내 보세요.",
+     "preview": "/calendars/cal-2027-color-05-08/p4.jpg",
+     "small": "/calendars/cal-2027-color-05-08/p4.jpg",
+     "print": "/calendars/cal-2027-color-05-08/p4-print.jpg",
+     "social": "/calendars/cal-2027-color-05-08/p4.jpg",
+     "download": "/calendars/cal-2027-color-05-08/p4-print.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cal-2027-diy-05-08",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "calendar": true,
+   "landscape": true,
+   "mainCategory": "캘린더",
+   "category": "2027 정미년",
+   "title": "2027 정미년 색칠 캘린더 5~8월",
+   "desc": "아이와 어르신이 직접 색칠해 나만의 2027년 달력을 만드는 5~8월 색칠 캘린더예요. 왼쪽 그림을 색칠하고 오른쪽 날짜 칸에 기념일과 메모를 적어 완성해 보세요.",
+   "tags": [
+    "2027",
+    "캘린더",
+    "달력",
+    "색칠도안",
+    "색칠공부",
+    "정미년",
+    "양띠",
+    "여름",
+    "DIY",
+    "A4 가로"
+   ],
+   "pageCount": 4,
+   "cover": "/calendars/cal-2027-diy-05-08/cover.jpg",
+   "thumb": "/calendars/cal-2027-diy-05-08/thumb.jpg",
+   "og": "/calendars/cal-2027-diy-05-08/og.jpg",
+   "promo": "/calendars/cal-2027-diy-05-08/p1.jpg",
+   "setPdf": "/calendars/cal-2027-diy-05-08/set.pdf",
+   "downloadName": "cal-2027-diy-05-08-a4-4p.pdf",
+   "sizes": "A4 가로 · 4장",
+   "updated": "2026-12-15T04:41:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "5월",
+     "spec": "A4 가로",
+     "story": "5월 1일 노동절과 5월 5일 어린이날, 5월 13일 부처님오신날이 있는 가정의 달입니다. 5월 3일은 대체공휴일이에요. 카네이션을 안고 봄 마당을 걷는 붉은 양 가족과 함께 시작해 보세요. 왼쪽 그림을 색칠하고 오른쪽 날짜 칸에 기념일과 메모를 적어 나만의 달력을 완성해 보세요.",
+     "preview": "/calendars/cal-2027-diy-05-08/p1.jpg",
+     "small": "/calendars/cal-2027-diy-05-08/p1.jpg",
+     "print": "/calendars/cal-2027-diy-05-08/p1-print.jpg",
+     "social": "/calendars/cal-2027-diy-05-08/p1.jpg",
+     "download": "/calendars/cal-2027-diy-05-08/p1-print.jpg"
+    },
+    {
+     "n": 2,
+     "name": "6월",
+     "spec": "A4 가로",
+     "story": "6월 6일 현충일이 있는 초여름 달입니다. 장맛비가 내리는 길에서 빨간 우산을 쓰고 걸어 보세요. 왼쪽 그림을 색칠하고 오른쪽 날짜 칸에 기념일과 메모를 적어 나만의 달력을 완성해 보세요.",
+     "preview": "/calendars/cal-2027-diy-05-08/p2.jpg",
+     "small": "/calendars/cal-2027-diy-05-08/p2.jpg",
+     "print": "/calendars/cal-2027-diy-05-08/p2-print.jpg",
+     "social": "/calendars/cal-2027-diy-05-08/p2.jpg",
+     "download": "/calendars/cal-2027-diy-05-08/p2-print.jpg"
+    },
+    {
+     "n": 3,
+     "name": "7월",
+     "spec": "A4 가로",
+     "story": "7월 17일 제헌절이 있는 한여름 달입니다. 7월 19일은 대체공휴일이에요. 바닷가 모래사장에서 물놀이를 즐겨 보세요. 왼쪽 그림을 색칠하고 오른쪽 날짜 칸에 기념일과 메모를 적어 나만의 달력을 완성해 보세요.",
+     "preview": "/calendars/cal-2027-diy-05-08/p3.jpg",
+     "small": "/calendars/cal-2027-diy-05-08/p3.jpg",
+     "print": "/calendars/cal-2027-diy-05-08/p3-print.jpg",
+     "social": "/calendars/cal-2027-diy-05-08/p3.jpg",
+     "download": "/calendars/cal-2027-diy-05-08/p3-print.jpg"
+    },
+    {
+     "n": 4,
+     "name": "8월",
+     "spec": "A4 가로",
+     "story": "8월 15일 광복절이 있는 여름의 끝 달입니다. 8월 16일은 대체공휴일이에요. 해바라기 밭에서 여름휴가를 보내 보세요. 왼쪽 그림을 색칠하고 오른쪽 날짜 칸에 기념일과 메모를 적어 나만의 달력을 완성해 보세요.",
+     "preview": "/calendars/cal-2027-diy-05-08/p4.jpg",
+     "small": "/calendars/cal-2027-diy-05-08/p4.jpg",
+     "print": "/calendars/cal-2027-diy-05-08/p4-print.jpg",
+     "social": "/calendars/cal-2027-diy-05-08/p4.jpg",
+     "download": "/calendars/cal-2027-diy-05-08/p4-print.jpg"
     }
    ]
   }

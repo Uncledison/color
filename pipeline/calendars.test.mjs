@@ -1,11 +1,11 @@
 // pipeline/calendars.test.mjs — 캘린더 정적 데이터(data/calendars.json) 점검
 //
 // 지키려는 것
-// 1) 2027 정미년 캘린더 1탄(1~4월) 완성형·DIY 두 항목이 data/calendars.json 에 있고,
-//    대분류가 '캘린더'로 정규화되며 A4 가로 4장 시리즈로 잡힌다.
-// 2) 달력 날짜가 실제 2027년 1~4월과 맞는다(1일 시작 요일·마지막 날·공휴일).
+// 1) 2027 정미년 캘린더 시리즈(① 1탄 1~4월 · ② 2탄 5~8월) 완성형·DIY 항목이
+//    data/calendars.json 에 있고, 대분류가 '캘린더'로 정규화되며 A4 가로 4장 시리즈로 잡힌다.
+// 2) 달력 날짜가 실제 2027년 월별과 맞는다(1일 시작 요일·마지막 날·공휴일).
 // 3) 가리키는 미리보기·인쇄·PDF 파일이 저장소에 있다.
-// 4) 제목에 화풍 이름이 없고, 규격(spec)은 12자 이내·이야기(story)는 200자 이내다.
+// 4) 제목에 화풍 이름이 없고, 규격(spec)은 짧고 이야기(story)는 200자 이내다.
 // 5) /p 페이지는 4장 미리보기 + A4 가로 인쇄 + PDF 한 부 받기를 만들고,
 //    방문자에게 보이는 글에 작업·검수 문구가 없다.
 import test from 'node:test';
@@ -24,24 +24,55 @@ const SITE = 'https://color.uncledison.com';
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'calendars.json'), 'utf8'));
 const raw = DATA.items;
 
-const COLOR = raw.find((it) => it.id === 'cal-2027-color-01-04');
-const DIY = raw.find((it) => it.id === 'cal-2027-diy-01-04');
+// 2027년 월별 — 1일 시작 요일(0=일 … 6=토), 마지막 날, 공휴일 [월, 일, 이름]
+const SETS = [
+  {
+    months: [1, 2, 3, 4],
+    range: '1~4월',
+    ids: { color: 'cal-2027-color-01-04', diy: 'cal-2027-diy-01-04' },
+    info: [
+      { m: 1, firstDow: 5, last: 31 },
+      { m: 2, firstDow: 1, last: 28 },
+      { m: 3, firstDow: 1, last: 31 },
+      { m: 4, firstDow: 4, last: 30 },
+    ],
+    holidays: [
+      [1, 1, '신정'],
+      [2, 6, '설날 연휴'],
+      [2, 7, '설날'],
+      [2, 8, '설날 연휴'],
+      [2, 9, '대체공휴일'],
+      [3, 1, '삼일절'],
+    ],
+  },
+  {
+    months: [5, 6, 7, 8],
+    range: '5~8월',
+    ids: { color: 'cal-2027-color-05-08', diy: 'cal-2027-diy-05-08' },
+    info: [
+      { m: 5, firstDow: 6, last: 31 },
+      { m: 6, firstDow: 2, last: 30 },
+      { m: 7, firstDow: 4, last: 31 },
+      { m: 8, firstDow: 0, last: 31 },
+    ],
+    holidays: [
+      [5, 1, '노동절'],
+      [5, 3, '대체공휴일'],
+      [5, 5, '어린이날'],
+      [5, 13, '부처님오신날'],
+      [6, 6, '현충일'],
+      [7, 17, '제헌절'],
+      [7, 19, '대체공휴일'],
+      [8, 15, '광복절'],
+      [8, 16, '대체공휴일'],
+    ],
+  },
+];
 
-// 2027년 1~4월 — 1일 시작 요일(0=일 … 6=토), 마지막 날
-const MONTHS = [
-  { m: 1, firstDow: 5, last: 31 },
-  { m: 2, firstDow: 1, last: 28 },
-  { m: 3, firstDow: 1, last: 31 },
-  { m: 4, firstDow: 4, last: 30 },
-];
-const HOLIDAYS = [
-  [1, 1, '신정'],
-  [2, 6, '설날 연휴'],
-  [2, 7, '설날'],
-  [2, 8, '설날 연휴'],
-  [2, 9, '대체공휴일'],
-  [3, 1, '삼일절'],
-];
+for (const set of SETS) {
+  set.color = raw.find((it) => it.id === set.ids.color);
+  set.diy = raw.find((it) => it.id === set.ids.diy);
+}
 
 test('캘린더 대분류: 스티커판 옆 ' + "'캘린더'" + ' 탭', () => {
   assert.equal(MAIN.CALENDAR, '캘린더');
@@ -54,8 +85,8 @@ test('캘린더 대분류: 스티커판 옆 ' + "'캘린더'" + ' 탭', () => {
   assert.equal(normalizeMain('스티커판', '주간 달력'), MAIN.LIFE);
 });
 
-test('캘린더 정적 데이터: 완성형·DIY 두 항목, A4 가로 4장', () => {
-  assert.equal(raw.length, 2);
+test('캘린더 정적 데이터: 1~4월·5~8월 각 완성형·DIY, A4 가로 4장', () => {
+  assert.equal(raw.length, 4);
   for (const it of raw) {
     const norm = normalizeItem(it);
     assert.equal(norm.mainCategory, MAIN.CALENDAR, `${it.id} 대분류`);
@@ -69,14 +100,25 @@ test('캘린더 정적 데이터: 완성형·DIY 두 항목, A4 가로 4장', ()
     assert.equal(norm.sizes, 'A4 가로 · 4장');
     for (const [i, pg] of norm.pages.entries()) {
       assert.equal(pg.n, i + 1);
-      assert.equal(pg.name, `${i + 1}월`);
       assert.equal(pg.spec, 'A4 가로');
-      assert.ok(pg.story.length > 10, `${it.id} ${i + 1}월 이야기`);
-      assert.ok(pg.story.length <= 200, `${it.id} ${i + 1}월 이야기 200자 초과`);
+      assert.ok(pg.story.length > 10, `${it.id} ${pg.name} 이야기`);
+      assert.ok(pg.story.length <= 200, `${it.id} ${pg.name} 이야기 200자 초과`);
+      assert.ok(pg.story.length > 10, `${it.id} ${i + 1}번째 장 이야기`);
     }
   }
-  assert.ok(COLOR.title.includes('2027') && COLOR.title.includes('1~4월'));
-  assert.ok(DIY.title.includes('색칠'));
+  for (const set of SETS) {
+    assert.ok(set.color, `완성형 없음 ${set.ids.color}`);
+    assert.ok(set.diy, `DIY 없음 ${set.ids.diy}`);
+    for (const it of [set.color, set.diy]) {
+      assert.deepEqual(
+        it.pages.map((pg) => pg.name),
+        set.months.map((m) => `${m}월`),
+        `${it.id} 장 이름`,
+      );
+    }
+    assert.ok(set.color.title.includes('2027') && set.color.title.includes(set.range), set.color.id);
+    assert.ok(set.diy.title.includes('색칠') && set.diy.title.includes(set.range), set.diy.id);
+  }
 });
 
 test('제목에 화풍 이름을 넣지 않는다', () => {
@@ -86,22 +128,35 @@ test('제목에 화풍 이름을 넣지 않는다', () => {
   }
 });
 
-test('달력 데이터: 2027년 1~4월 1일 시작 요일·마지막 날·공휴일', () => {
-  // 2027-01-01 은 금요일, 2027-04-30 은 금요일 — Node 의 Date 로 한 번 더 확인
-  assert.equal(new Date(Date.UTC(2027, 0, 1)).getUTCDay(), 5);
-  assert.equal(new Date(Date.UTC(2027, 1, 1)).getUTCDay(), 1);
-  assert.equal(new Date(Date.UTC(2027, 2, 1)).getUTCDay(), 1);
-  assert.equal(new Date(Date.UTC(2027, 3, 1)).getUTCDay(), 4);
-  for (const { m, firstDow, last } of MONTHS) {
+test('달력 데이터: 2027년 1일 시작 요일·마지막 날·공휴일', () => {
+  // Node 의 Date 로 한 번 더 확인 (0=일 … 6=토)
+  const expect = [
+    [1, 5, 31],
+    [2, 1, 28],
+    [3, 1, 31],
+    [4, 4, 30],
+    [5, 6, 31],
+    [6, 2, 30],
+    [7, 4, 31],
+    [8, 0, 31],
+  ];
+  for (const [m, firstDow, last] of expect) {
     assert.equal(new Date(Date.UTC(2027, m - 1, 1)).getUTCDay(), firstDow, `${m}월 1일 요일`);
     assert.equal(new Date(Date.UTC(2027, m, 0)).getUTCDate(), last, `${m}월 마지막 날`);
   }
-  // 각 달 이야기 카드에 그 달 공휴일이 실제로 적혀 있는지
-  for (const it of raw) {
-    for (const [m, day, name] of HOLIDAYS) {
-      const story = it.pages[m - 1].story;
-      assert.ok(story.includes(name), `${it.id} ${m}월 이야기에 '${name}' 없음`);
-      assert.ok(story.includes(`${m}월 ${day}일`), `${it.id} ${m}월 ${day}일 표기 없음`);
+  for (const set of SETS) {
+    for (const { m, firstDow, last } of set.info) {
+      assert.equal(new Date(Date.UTC(2027, m - 1, 1)).getUTCDay(), firstDow, `${m}월 1일 요일`);
+      assert.equal(new Date(Date.UTC(2027, m, 0)).getUTCDate(), last, `${m}월 마지막 날`);
+    }
+    // 각 달 이야기 카드에 그 달 공휴일이 실제로 적혀 있는지
+    for (const it of [set.color, set.diy]) {
+      if (!it) continue;
+      for (const [m, day, name] of set.holidays) {
+        const story = it.pages[m - set.months[0]].story;
+        assert.ok(story.includes(name), `${it.id} ${m}월 이야기에 '${name}' 없음`);
+        assert.ok(story.includes(`${m}월 ${day}일`), `${it.id} ${m}월 ${day}일 표기 없음`);
+      }
     }
   }
 });
@@ -120,10 +175,13 @@ test('캘린더 정적 데이터가 가리키는 파일이 저장소에 있다',
 });
 
 test('공유 문구: 캘린더 문구(무료 인쇄)로 분기', () => {
-  const text = buildShareText(normalizeItem(COLOR), SITE);
-  assert.match(text, /📅 2027 정미년 붉은 양 캘린더 1~4월/);
-  assert.match(text, /무료로 인쇄해서 벽에 걸어보세요/);
-  assert.ok(text.includes(`${SITE}/p/cal-2027-color-01-04`));
+  for (const set of SETS) {
+    const text = buildShareText(normalizeItem(set.color), SITE);
+    assert.match(text, /📅 2027 정미년 붉은 양 캘린더/);
+    assert.ok(text.includes(set.range), `${set.color.id} 공유 문구에 ${set.range}`);
+    assert.match(text, /무료로 인쇄해서 벽에 걸어보세요/);
+    assert.ok(text.includes(`${SITE}/p/${set.color.id}`));
+  }
 });
 
 function enriched(it) {
@@ -156,6 +214,11 @@ test('/p 캘린더: 4장 미리보기 + A4 가로 인쇄 + PDF 한 부', () => {
     assert.match(html, /A4LANDSCAPE=true/, `${it.id}: A4 가로 인쇄`);
     assert.match(html, /askSetPdf\(\)/, `${it.id}: PDF 한 부 받기 버튼`);
     assert.match(html, /A4 PDF 4장 한 번에 받기/);
+    // PDF 안내문이 그 세트의 월 범위를 말한다(1탄 1~4월 / 2탄 5~8월)
+    assert.ok(
+      html.includes(`${e.pages[0].name}~${e.pages[e.pages.length - 1].name} PDF 한 부`),
+      `${it.id}: PDF 안내문 월 범위`,
+    );
     for (const pg of e.pages) {
       assert.ok(html.includes(pg.small), `${it.id} ${pg.n}장 미리보기 주소 누락`);
       assert.ok(html.includes(pg.story), `${it.id} ${pg.n}장 이야기 누락`);
@@ -180,5 +243,9 @@ test('/p 캘린더: SEO 제목·설명 길이와 2027 검색어', () => {
     assert.match(seo.title, /2027/);
     assert.ok(seo.keywords.includes('2027 캘린더'));
     assert.match(seo.alt, /2027 캘린더/);
+    // 검색어에 그 세트의 월 이름이 들어간다
+    for (const pg of it.pages) {
+      assert.ok(seo.keywords.some((k) => k.includes(pg.name)), `${it.id} 키워드에 ${pg.name}`);
+    }
   }
 });

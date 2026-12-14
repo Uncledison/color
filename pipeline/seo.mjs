@@ -227,7 +227,7 @@ export function buildSeoKeywords(it) {
       '무료 캘린더',
       'A4 캘린더',
       diy ? '색칠 캘린더' : '벽걸이 달력',
-      '1월 2월 3월 4월',
+      (it.pages || []).map((pg) => pg.name).join(' '),
       ...tags,
     ]);
   }

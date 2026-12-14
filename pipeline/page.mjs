@@ -539,7 +539,7 @@ ${pages.map((pg, i) => sheetHtml(it, pg, i)).join('\n')}
       <li>인쇄: ${foldSet ? `<b>${pages.map((_, i) => i + 1).join('·')}페이지 모두 A4 · 세로</b>` : `용지 <b>A4 · ${land ? '가로' : '세로'}</b>`}, 여백 <b>없음</b>으로 뽑으면 한 장에 꼭 맞습니다.</li>
       ${it.cardSet
         ? (it.calendar
-          ? `<li>저장: <b>A4 PDF ${pages.length}장 한 번에 받기</b> 버튼을 누르면 1~${pages.length}월 PDF 한 부를 받아요. ${pages.map((pg, i) => `${i + 1}=${esc(pg.name)}`).join(', ')} 순서입니다.</li>
+          ? `<li>저장: <b>A4 PDF ${pages.length}장 한 번에 받기</b> 버튼을 누르면 ${esc(pages[0].name)}~${esc(pages[pages.length - 1].name)} PDF 한 부를 받아요. ${pages.map((pg, i) => `${i + 1}=${esc(pg.name)}`).join(', ')} 순서입니다.</li>
       <li>한 달만 필요하면 아래 카드의 <b>인쇄</b> 버튼으로 그 달만 A4 가로에 뽑으면 됩니다. 여백 없이 인쇄하면 종이 끝까지 꽉 차게 나옵니다.</li>`
           : pages.length > 1
           ? (it.postcard
