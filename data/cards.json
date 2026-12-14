@@ -12570,6 +12570,151 @@
      "download": "/cards/seollal-set-04-seolbim/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-27-lamb-yard",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "설날",
+   "title": "정미년 설날 초가 마당의 아기 양 엽서",
+   "desc": "눈 내린 초가집 마당에서 어미 양과 아기 양이 새해 아침을 맞이합니다. 굴뚝에는 연기가 오르고 담장 너머로 붉은 해가 떠오릅니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄하고, 아래 띠에 새해 인사를 담았습니다.",
+   "tags": [
+    "설날",
+    "새해",
+    "엽서",
+    "아기 양",
+    "겨울"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-27-lamb-yard/cover.jpg",
+   "thumb": "/cards/postcard-storybook-27-lamb-yard/cover.jpg",
+   "og": "/cards/postcard-storybook-27-lamb-yard/og.jpg",
+   "promo": "/cards/postcard-storybook-27-lamb-yard/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-27-lamb-yard/set.pdf",
+   "downloadName": "postcard-storybook-27-lamb-yard-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-15T05:20:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 180g 종이에 실제 크기로 인쇄하세요.",
+     "preview": "/cards/postcard-storybook-27-lamb-yard/p1.jpg",
+     "small": "/cards/postcard-storybook-27-lamb-yard/p1.jpg",
+     "print": "/cards/postcard-storybook-27-lamb-yard/p1-print.jpg",
+     "social": "/cards/postcard-storybook-27-lamb-yard/p1.jpg",
+     "download": "/cards/postcard-storybook-27-lamb-yard/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. A7 봉투에 들어갑니다.",
+     "preview": "/cards/postcard-storybook-27-lamb-yard/p2.jpg",
+     "small": "/cards/postcard-storybook-27-lamb-yard/p2.jpg",
+     "print": "/cards/postcard-storybook-27-lamb-yard/p2-print.jpg",
+     "social": "/cards/postcard-storybook-27-lamb-yard/p2.jpg",
+     "download": "/cards/postcard-storybook-27-lamb-yard/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-24-lantern",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "설날",
+   "title": "새해를 밝히는 청사초롱 모양 컷 엽서",
+   "desc": "붉은 비단과 쪽빛 비단을 번갈아 두른 청사초롱이 따뜻한 불빛을 머금고 매화 무늬를 단 채 매달려 있습니다. 바깥 점선을 따라 가위로 오리면 초롱 모양 엽서가 되고, A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "설날",
+    "새해",
+    "엽서",
+    "컷엽서",
+    "청사초롱",
+    "겨울"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-24-lantern/cover.jpg",
+   "thumb": "/cards/postcard-cut-24-lantern/cover.jpg",
+   "og": "/cards/postcard-cut-24-lantern/og.jpg",
+   "promo": "/cards/postcard-cut-24-lantern/p1.jpg",
+   "setPdf": "/cards/postcard-cut-24-lantern/set.pdf",
+   "downloadName": "postcard-cut-24-lantern-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-15T05:21:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장",
+     "story": "A4 세로 한 장에 컷 엽서 두 장이 들어 있습니다. 바깥 점선을 따라 가위로 오리면 청사초롱 모양 엽서가 되니 여유를 조금 남겨 오리세요.",
+     "preview": "/cards/postcard-cut-24-lantern/p1.jpg",
+     "small": "/cards/postcard-cut-24-lantern/p1.jpg",
+     "print": "/cards/postcard-cut-24-lantern/p1-print.jpg",
+     "social": "/cards/postcard-cut-24-lantern/p1.jpg",
+     "download": "/cards/postcard-cut-24-lantern/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "seollal-set-05-snowy-dog-yard",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "설날",
+   "title": "정미년 설날 눈 내린 마당 강아지 가족 카드 세트",
+   "desc": "눈 쌓인 한옥 마당에서 크림빛 어미 개와 새끼 강아지가 나란히 새해 아침을 맞이합니다. 뒤편 창호지 문으로는 온돌방 불빛이 새어 나옵니다. 1페이지는 가로 접는 카드 두 장, 2페이지는 맞춤 봉투 전개도입니다.",
+   "tags": [
+    "설날",
+    "새해",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "강아지"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/seollal-set-05-snowy-dog-yard/cover.jpg",
+   "thumb": "/cards/seollal-set-05-snowy-dog-yard/cover.jpg",
+   "og": "/cards/seollal-set-05-snowy-dog-yard/og.jpg",
+   "promo": "/cards/seollal-set-05-snowy-dog-yard/p1.jpg",
+   "setPdf": "/cards/seollal-set-05-snowy-dog-yard/set.pdf",
+   "downloadName": "seollal-set-05-snowy-dog-yard-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-15T05:22:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "94×132mm",
+     "story": "A4 세로 한 장을 바깥 실선대로 두 장으로 자르고 가운데 점선에서 반 접으면 94×132mm 카드 두 장이 됩니다. 안쪽 흰 면에 새해 인사를 적으세요.",
+     "preview": "/cards/seollal-set-05-snowy-dog-yard/p1.jpg",
+     "small": "/cards/seollal-set-05-snowy-dog-yard/p1.jpg",
+     "print": "/cards/seollal-set-05-snowy-dog-yard/p1-print.jpg",
+     "social": "/cards/seollal-set-05-snowy-dog-yard/p1.jpg",
+     "download": "/cards/seollal-set-05-snowy-dog-yard/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "147×107mm",
+     "story": "실선을 따라 오려 점선으로 접고 양옆 날개와 아래 날개에 풀칠해 붙이면 147×107mm 봉투가 됩니다. 접은 카드를 가로로 넣어 보내세요.",
+     "preview": "/cards/seollal-set-05-snowy-dog-yard/p2.jpg",
+     "small": "/cards/seollal-set-05-snowy-dog-yard/p2.jpg",
+     "print": "/cards/seollal-set-05-snowy-dog-yard/p2-print.jpg",
+     "social": "/cards/seollal-set-05-snowy-dog-yard/p2.jpg",
+     "download": "/cards/seollal-set-05-snowy-dog-yard/set.pdf"
+    }
+   ]
   }
  ]
 }
