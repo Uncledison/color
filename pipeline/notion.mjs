@@ -4,7 +4,7 @@
 
 import { Client } from '@notionhq/client';
 import { toPublicId } from './cloudinary.mjs';
-import { normalizeItem } from './categories.mjs';
+import { normalizeItem, buildPages } from './categories.mjs';
 
 const notion = new Client({ auth: process.env.NOTION_TOKEN });
 
@@ -54,14 +54,11 @@ export async function fetchPublishedItems() {
     const p = row.properties || {};
     const id = txt(p[P.id]).trim();
     const type = sel(p[P.type]) === '단일' ? 'single' : 'series';
-    const imgs = lines(txt(p[P.image]));     // 붙여넣은 URL/public_id 목록(페이지 순서)
+    const imgs = lines(txt(p[P.image])).map((line) => toPublicId(line)); // 붙여넣은 URL/public_id 목록(페이지 순서)
     const stories = lines(txt(p[P.story]));
 
-    const pages = imgs.map((line, i) => ({
-      n: i + 1,
-      publicId: toPublicId(line),
-      story: stories[i] || '',
-    }));
+    // 홍보용 합본(-grid) 줄은 페이지가 아니다 — '이미지' 칸에 섞여 있어도 빼고 번호를 매긴다.
+    const pages = buildPages(imgs, stories);
 
     // '대분류'/'대상' 컬럼이 DB에 없으면 p[...] 가 undefined → txt/sel 이 '' 를 돌려주고
     // normalizeItem 이 카테고리 유추·기본값으로 채운다. 컬럼 추가 전에도 빌드가 깨지지 않음.

@@ -11,7 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   normalizeMain, normalizeAudience, normalizeItem, normalizeCategory, buildShareText, MAIN, MAIN_ORDER, CARD_FORMAT_ORDER, HIDDEN_IDS, sortNewestFirst, sortWithLayout,
-  isCutPostcard, formatOf, groupOf,
+  isCutPostcard, formatOf, groupOf, isPromoGrid, buildPages,
 } from './categories.mjs';
 
 const SITE = 'https://color.uncledison.com';
@@ -253,4 +253,21 @@ test('색칠 엽서: 소개에 "A4 가로"라고 적은 단일 색칠도안은 �
 
   // 카드·편지지 엽서는 postcard 로 이미 처리되므로 landscape 를 붙이지 않는다
   assert.equal(normalizeItem({ ...base, id: 'c', mainCategory: MAIN.CARD, postcard: true }).landscape, undefined);
+});
+
+// 2026-12-16: 노션 '이미지' 칸에 홍보용 합본(<id>-grid) 줄이 섞여 페이지 수가 한 장 더
+// 세어지던 문제(제목·'수록된 도안'이 '5장', 빈 5번째 칸) — 합본은 페이지로 세지 않는다.
+test('홍보용 합본(-grid) 줄은 페이지 수에 넣지 않는다', () => {
+  assert.equal(isPromoGrid('uncledison/coloring/x/x-grid'), true);
+  assert.equal(isPromoGrid('uncledison/coloring/x/x_01'), false);
+  assert.equal(isPromoGrid(''), false);
+
+  const pages = buildPages(
+    ['x_01', 'x_02', 'x_03', 'x_04', 'x-grid'],
+    ['하나', '둘', '셋', '넷', '마무리 팁'],
+  );
+  assert.equal(pages.length, 4, '4컷 + 합본 = 4장');
+  assert.deepEqual(pages.map((pg) => pg.n), [1, 2, 3, 4]);
+  assert.deepEqual(pages.map((pg) => pg.story), ['하나', '둘', '셋', '넷']);
+  assert.deepEqual(pages.map((pg) => pg.publicId), ['x_01', 'x_02', 'x_03', 'x_04']);
 });

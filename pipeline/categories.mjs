@@ -300,6 +300,23 @@ export function normalizeItem(it) {
 }
 
 /** 공유 문구 — 대분류에 맞는 문구로 분기(색칠도안 문구는 기존과 동일). */
+// 홍보용 합본(그리드) 판별 — `<id>-grid` 는 네 컷을 한 장에 모은 홍보용 합본이라
+// 색칠도안 한 장이 아니다. 노션 '이미지' 칸에 이 줄이 섞이면 페이지 수가 한 장 더 세어져
+// 제목·'수록된 도안'이 '5장'으로 표기되고 빈 5번째 칸이 생긴다(2026-12-16 수정).
+export const isPromoGrid = (publicId) => /-grid$/i.test(String(publicId ?? '').trim());
+
+/**
+ * 노션 '이미지' 줄 + '스토리' 줄 → 페이지 목록.
+ * 홍보용 합본(-grid) 줄은 빼고 1..n 으로 다시 번호를 매긴다.
+ * 스토리는 원래 줄 순서에 맞춰 붙이므로, 합본 줄이 빠져도 1~4번째 장 설명이 밀리지 않는다.
+ */
+export function buildPages(imgs = [], stories = []) {
+  return imgs
+    .map((img, i) => ({ publicId: String(img ?? '').trim(), story: stories[i] || '' }))
+    .filter((pg) => pg.publicId && !isPromoGrid(pg.publicId))
+    .map((pg, i) => ({ n: i + 1, ...pg }));
+}
+
 export function buildShareText(it, siteUrl) {
   const copy = MAIN_COPY[it.mainCategory] || MAIN_COPY[MAIN.COLOR];
   const url = `${siteUrl}/p/${it.id}`;
