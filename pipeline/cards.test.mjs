@@ -24,8 +24,8 @@ const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cards.json'), '
 const raw = DATA.items;
 const ids = raw.map((it) => it.id);
 
-test('카드·편지지 정적 데이터: 239종(4장 세트 68 · 2장 카드 세트 1 · 엽서 110[그중 일반+미니 2장 세트 50 · 보딩패스 8] · 1장 뒤집기 22 · 접이식 13 · 카드+봉투 세트 26), 모두 카드·편지지 대분류', () => {
-  assert.equal(raw.length, 239);
+test('카드·편지지 정적 데이터: 242종(4장 세트 68 · 2장 카드 세트 1 · 엽서 112[그중 일반+미니 2장 세트 51 · 보딩패스 8] · 1장 뒤집기 22 · 접이식 13 · 카드+봉투 세트 27), 모두 카드·편지지 대분류', () => {
+  assert.equal(raw.length, 242);
   const sets = raw.filter((it) => it.type === 'series' && !it.postcard && !it.foldSet);
   const foldSets = raw.filter((it) => it.foldSet);
   const flips = raw.filter((it) => it.type === 'single' && !it.postcard && !it.fold);
@@ -35,9 +35,9 @@ test('카드·편지지 정적 데이터: 239종(4장 세트 68 · 2장 카드 �
   assert.equal(sets.length, 68);
   assert.equal(flips.length, 22);
   assert.equal(folds.length, 13);
-  assert.equal(postcards.length, 110);
-  assert.equal(postSets.length, 50);
-  assert.equal(foldSets.length, 26);
+  assert.equal(postcards.length, 112);
+  assert.equal(postSets.length, 51);
+  assert.equal(foldSets.length, 27);
   for (const it of raw) {
     const norm = normalizeItem(it);
     assert.equal(norm.mainCategory, MAIN.CARD, it.id);
@@ -204,6 +204,7 @@ test('카드·편지지 정적 데이터: 239종(4장 세트 68 · 2장 카드 �
       'postcard-storybook-27-lamb-yard',
       'postcard-storybook-28-grandma-alley',
       'postcard-storybook-29-sparrow-wall',
+      'postcard-storybook-30-five-grain-rice',
     ]
   );
 });
@@ -212,7 +213,9 @@ test('최신순 정렬: 2027-02-06 4종이 맨 위, 그다음 2027-02-05 4종, �
   const ALL = sortNewestFirst(raw.map(normalizeItem));
   assert.equal(ALL.length, raw.length);
   // 2026-12-12 신규 4종은 아래 별도 테스트에서 확인하고, 이 테스트는 기존 순서 회귀만 본다
-  const NEW4 = ['seollal-set-07-jangdok-squirrel', 'postcard-cut-26-pine-deer',
+  const NEW4 = ['seollal-set-08-deowi-palgi', 'postcard-cut-27-full-moon-child',
+    'postcard-storybook-30-five-grain-rice',
+    'seollal-set-07-jangdok-squirrel', 'postcard-cut-26-pine-deer',
     'postcard-storybook-29-sparrow-wall',
     'seollal-set-06-family-ondol', 'postcard-cut-25-bundle-child',
     'postcard-storybook-28-grandma-alley',
