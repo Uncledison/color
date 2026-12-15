@@ -12860,6 +12860,151 @@
      "download": "/cards/seollal-set-06-family-ondol/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-29-sparrow-wall",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "설날",
+   "title": "정미년 설날 눈 내린 담장 위 참새 엽서",
+   "desc": "설날 아침 눈을 인 담장 위에 참새 다섯 마리가 앉아 있습니다. 세 마리는 눈 쌓인 담장에 나란히 앉고, 한 마리는 담장 너머로 뻗은 홍매 가지에, 한 마리는 마당 눈밭에 내려와 있습니다. 뒤로 기와지붕과 눈 덮인 마을이 보이고 새해 해가 담장 위로 떠오릅니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄하고, 아래 띠에 새해 인사를 담았습니다.",
+   "tags": [
+    "설날",
+    "새해",
+    "엽서",
+    "참새",
+    "겨울"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-29-sparrow-wall/cover.jpg",
+   "thumb": "/cards/postcard-storybook-29-sparrow-wall/cover.jpg",
+   "og": "/cards/postcard-storybook-29-sparrow-wall/og.jpg",
+   "promo": "/cards/postcard-storybook-29-sparrow-wall/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-29-sparrow-wall/set.pdf",
+   "downloadName": "postcard-storybook-29-sparrow-wall-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-15T22:40:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 180g 종이에 실제 크기로 인쇄하세요.",
+     "preview": "/cards/postcard-storybook-29-sparrow-wall/p1.jpg",
+     "small": "/cards/postcard-storybook-29-sparrow-wall/p1.jpg",
+     "print": "/cards/postcard-storybook-29-sparrow-wall/p1-print.jpg",
+     "social": "/cards/postcard-storybook-29-sparrow-wall/p1.jpg",
+     "download": "/cards/postcard-storybook-29-sparrow-wall/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. A7 봉투에 들어갑니다.",
+     "preview": "/cards/postcard-storybook-29-sparrow-wall/p2.jpg",
+     "small": "/cards/postcard-storybook-29-sparrow-wall/p2.jpg",
+     "print": "/cards/postcard-storybook-29-sparrow-wall/p2-print.jpg",
+     "social": "/cards/postcard-storybook-29-sparrow-wall/p2.jpg",
+     "download": "/cards/postcard-storybook-29-sparrow-wall/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-26-pine-deer",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "설날",
+   "title": "눈 덮인 소나무 아래 사슴 모양 컷 엽서",
+   "desc": "눈을 소복이 인 소나무 가지 아래에 어린 사슴이 서 있습니다. 사슴은 밝은 갈색 털에 크림색 배와 귀를 하고 조용히 이쪽을 바라보고, 가지에는 솔방울이 하나 매달려 있습니다. 바깥 점선을 따라 가위로 오리면 소나무 아래 사슴 모양 엽서가 되고, A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "설날",
+    "새해",
+    "엽서",
+    "컷엽서",
+    "사슴",
+    "겨울"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-26-pine-deer/cover.jpg",
+   "thumb": "/cards/postcard-cut-26-pine-deer/cover.jpg",
+   "og": "/cards/postcard-cut-26-pine-deer/og.jpg",
+   "promo": "/cards/postcard-cut-26-pine-deer/p1.jpg",
+   "setPdf": "/cards/postcard-cut-26-pine-deer/set.pdf",
+   "downloadName": "postcard-cut-26-pine-deer-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-15T22:41:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장",
+     "story": "A4 세로 한 장에 컷 엽서 두 장이 들어 있습니다. 바깥 점선을 따라 가위로 오리면 눈 덮인 소나무 아래 사슴 모양 엽서가 되니 여유를 조금 남겨 오리세요.",
+     "preview": "/cards/postcard-cut-26-pine-deer/p1.jpg",
+     "small": "/cards/postcard-cut-26-pine-deer/p1.jpg",
+     "print": "/cards/postcard-cut-26-pine-deer/p1-print.jpg",
+     "social": "/cards/postcard-cut-26-pine-deer/p1.jpg",
+     "download": "/cards/postcard-cut-26-pine-deer/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "seollal-set-07-jangdok-squirrel",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "설날",
+   "title": "정미년 설날 장독대 곁 다람쥐 카드 세트",
+   "desc": "설날 아침 눈을 인 장독대 곁에 다람쥐 한 마리가 서 있습니다. 크고 작은 장독 세 개에 눈이 소복하고, 다람쥐는 솔방울을 두 앞발로 안고 방긋 웃습니다. 뒤로는 눈 쌓인 마당과 기와지붕, 담장 너머로 새해 아침 하늘이 보입니다. 1페이지는 가로 접는 카드 두 장, 2페이지는 맞춤 봉투 전개도입니다.",
+   "tags": [
+    "설날",
+    "새해",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "다람쥐"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/seollal-set-07-jangdok-squirrel/cover.jpg",
+   "thumb": "/cards/seollal-set-07-jangdok-squirrel/cover.jpg",
+   "og": "/cards/seollal-set-07-jangdok-squirrel/og.jpg",
+   "promo": "/cards/seollal-set-07-jangdok-squirrel/p1.jpg",
+   "setPdf": "/cards/seollal-set-07-jangdok-squirrel/set.pdf",
+   "downloadName": "seollal-set-07-jangdok-squirrel-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-15T22:42:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "94×132mm",
+     "story": "A4 세로 한 장을 바깥 실선대로 두 장으로 자르고 가운데 점선에서 반 접으면 94×132mm 카드 두 장이 됩니다. 안쪽 흰 면에 새해 인사를 적으세요.",
+     "preview": "/cards/seollal-set-07-jangdok-squirrel/p1.jpg",
+     "small": "/cards/seollal-set-07-jangdok-squirrel/p1.jpg",
+     "print": "/cards/seollal-set-07-jangdok-squirrel/p1-print.jpg",
+     "social": "/cards/seollal-set-07-jangdok-squirrel/p1.jpg",
+     "download": "/cards/seollal-set-07-jangdok-squirrel/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "147×107mm",
+     "story": "실선을 따라 오려 점선으로 접고 양옆 날개와 아래 날개에 풀칠해 붙이면 147×107mm 봉투가 됩니다. 접은 카드를 가로로 넣어 보내세요.",
+     "preview": "/cards/seollal-set-07-jangdok-squirrel/p2.jpg",
+     "small": "/cards/seollal-set-07-jangdok-squirrel/p2.jpg",
+     "print": "/cards/seollal-set-07-jangdok-squirrel/p2-print.jpg",
+     "social": "/cards/seollal-set-07-jangdok-squirrel/p2.jpg",
+     "download": "/cards/seollal-set-07-jangdok-squirrel/set.pdf"
+    }
+   ]
   }
  ]
 }
