@@ -13297,6 +13297,152 @@
      "download": "/cards/seollal-set-09-daljip-raccoon/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-32-school-morning",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "새 학기",
+   "title": "새 학기 아침 골목에서 배웅하는 엄마와 아이 엽서",
+   "desc": "새 학기 아침, 눈이 녹은 골목에서 엄마가 대문 앞에 서서 책가방을 멘 아이에게 손을 흔듭니다. 아이는 돌아보며 웃고, 골목 끝에는 기와지붕과 앙상한 감나무가 보입니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄하고, 아래 띠에 새 학기 인사를 담았습니다.",
+   "tags": [
+    "새 학기",
+    "입학",
+    "봄",
+    "엽서",
+    "엄마",
+    "학교"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-32-school-morning/cover.jpg",
+   "thumb": "/cards/postcard-storybook-32-school-morning/cover.jpg",
+   "og": "/cards/postcard-storybook-32-school-morning/og.jpg",
+   "promo": "/cards/postcard-storybook-32-school-morning/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-32-school-morning/set.pdf",
+   "downloadName": "postcard-storybook-32-school-morning-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-16T21:45:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 180g 종이에 실제 크기로 인쇄하세요.",
+     "preview": "/cards/postcard-storybook-32-school-morning/p1.jpg",
+     "small": "/cards/postcard-storybook-32-school-morning/p1.jpg",
+     "print": "/cards/postcard-storybook-32-school-morning/p1-print.jpg",
+     "social": "/cards/postcard-storybook-32-school-morning/p1.jpg",
+     "download": "/cards/postcard-storybook-32-school-morning/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. A7 봉투에 들어갑니다.",
+     "preview": "/cards/postcard-storybook-32-school-morning/p2.jpg",
+     "small": "/cards/postcard-storybook-32-school-morning/p2.jpg",
+     "print": "/cards/postcard-storybook-32-school-morning/p2-print.jpg",
+     "social": "/cards/postcard-storybook-32-school-morning/p2.jpg",
+     "download": "/cards/postcard-storybook-32-school-morning/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-29-school-books",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "새 학기",
+   "title": "새 학기 책을 안고 웃는 아이 모양 컷 엽서",
+   "desc": "새 학기 새 책 세 권을 두 팔로 안고 방긋 웃는 아이를 그렸습니다. 점선을 따라 가위로 오리면 아이 모양 그대로 서는 엽서가 됩니다. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "새 학기",
+    "입학",
+    "봄",
+    "엽서",
+    "컷엽서",
+    "아이"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-29-school-books/cover.jpg",
+   "thumb": "/cards/postcard-cut-29-school-books/cover.jpg",
+   "og": "/cards/postcard-cut-29-school-books/og.jpg",
+   "promo": "/cards/postcard-cut-29-school-books/p1.jpg",
+   "setPdf": "/cards/postcard-cut-29-school-books/set.pdf",
+   "downloadName": "postcard-cut-29-school-books-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-16T21:46:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장",
+     "story": "A4 세로 한 장에 컷 엽서 두 장이 들어 있습니다. 점선을 따라 가위로 오리면 책을 안은 아이 모양 엽서가 되니 여유를 조금 남겨 오리세요.",
+     "preview": "/cards/postcard-cut-29-school-books/p1.jpg",
+     "small": "/cards/postcard-cut-29-school-books/p1.jpg",
+     "print": "/cards/postcard-cut-29-school-books/p1-print.jpg",
+     "social": "/cards/postcard-cut-29-school-books/p1.jpg",
+     "download": "/cards/postcard-cut-29-school-books/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "school-set-01-graduation-flowers",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "졸업",
+   "title": "졸업식 날 손녀에게 꽃다발 건네는 할머니 카드 세트",
+   "desc": "졸업식 오후, 마당에서 할머니가 국화 꽃다발을 안고 서 있고 교복을 입은 손녀가 달려와 안깁니다. 기와 담장과 감나무 아래, 돌계단에는 가방과 봉투가 놓여 있습니다. 1페이지는 가로 접는 카드 두 장, 2페이지는 맞춤 봉투 전개도입니다.",
+   "tags": [
+    "졸업",
+    "새 학기",
+    "봄",
+    "카드세트",
+    "접는카드",
+    "봉투"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/school-set-01-graduation-flowers/cover.jpg",
+   "thumb": "/cards/school-set-01-graduation-flowers/cover.jpg",
+   "og": "/cards/school-set-01-graduation-flowers/og.jpg",
+   "promo": "/cards/school-set-01-graduation-flowers/p1.jpg",
+   "setPdf": "/cards/school-set-01-graduation-flowers/set.pdf",
+   "downloadName": "school-set-01-graduation-flowers-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-16T21:47:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "94×132mm",
+     "story": "A4 세로 한 장을 바깥 실선대로 두 장으로 자르고 가운데 점선에서 반 접으면 94×132mm 카드 두 장이 됩니다. 안쪽 흰 면에 축하 인사를 적으세요.",
+     "preview": "/cards/school-set-01-graduation-flowers/p1.jpg",
+     "small": "/cards/school-set-01-graduation-flowers/p1.jpg",
+     "print": "/cards/school-set-01-graduation-flowers/p1-print.jpg",
+     "social": "/cards/school-set-01-graduation-flowers/p1.jpg",
+     "download": "/cards/school-set-01-graduation-flowers/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "147×107mm",
+     "story": "실선을 따라 오려 점선으로 접고 양옆 날개와 아래 날개에 풀칠해 붙이면 147×107mm 봉투가 됩니다. 접은 카드를 가로로 넣어 보내세요.",
+     "preview": "/cards/school-set-01-graduation-flowers/p2.jpg",
+     "small": "/cards/school-set-01-graduation-flowers/p2.jpg",
+     "print": "/cards/school-set-01-graduation-flowers/p2-print.jpg",
+     "social": "/cards/school-set-01-graduation-flowers/p2.jpg",
+     "download": "/cards/school-set-01-graduation-flowers/set.pdf"
+    }
+   ]
   }
  ]
 }

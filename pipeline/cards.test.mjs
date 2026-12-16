@@ -24,8 +24,8 @@ const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cards.json'), '
 const raw = DATA.items;
 const ids = raw.map((it) => it.id);
 
-test('카드·편지지 정적 데이터: 245종(4장 세트 68 · 2장 카드 세트 1 · 엽서 114[그중 일반+미니 2장 세트 52 · 보딩패스 8] · 1장 뒤집기 22 · 접이식 13 · 카드+봉투 세트 28), 모두 카드·편지지 대분류', () => {
-  assert.equal(raw.length, 245);
+test('카드·편지지 정적 데이터: 248종(4장 세트 68 · 2장 카드 세트 1 · 엽서 116[그중 일반+미니 2장 세트 53 · 보딩패스 8] · 1장 뒤집기 22 · 접이식 13 · 카드+봉투 세트 29), 모두 카드·편지지 대분류', () => {
+  assert.equal(raw.length, 248);
   const sets = raw.filter((it) => it.type === 'series' && !it.postcard && !it.foldSet);
   const foldSets = raw.filter((it) => it.foldSet);
   const flips = raw.filter((it) => it.type === 'single' && !it.postcard && !it.fold);
@@ -35,16 +35,17 @@ test('카드·편지지 정적 데이터: 245종(4장 세트 68 · 2장 카드 �
   assert.equal(sets.length, 68);
   assert.equal(flips.length, 22);
   assert.equal(folds.length, 13);
-  assert.equal(postcards.length, 114);
-  assert.equal(postSets.length, 52);
-  assert.equal(foldSets.length, 28);
+  assert.equal(postcards.length, 116);
+  assert.equal(postSets.length, 53);
+  assert.equal(foldSets.length, 29);
   for (const it of raw) {
     const norm = normalizeItem(it);
     assert.equal(norm.mainCategory, MAIN.CARD, it.id);
     assert.equal(norm.audience, '', `${it.id}: 카드에는 대상 구분을 쓰지 않는다`);
     assert.equal(norm.cardSet, true, `${it.id}: 카드 세트 표시 누락`);
-    assert.ok(it.tags.includes('크리스마스') || it.tags.includes('설날'),
-      `${it.id}: 시즌 태그(크리스마스·설날) 누락`);
+    assert.ok(it.tags.includes('크리스마스') || it.tags.includes('설날') ||
+      it.tags.includes('새 학기') || it.tags.includes('졸업'),
+      `${it.id}: 시즌 태그(크리스마스·설날·새 학기·졸업) 누락`);
     for (const pg of norm.pages) {
       assert.ok(pg.story && pg.spec, `${it.id} ${pg.n}장: 설명·규격 누락`);
       // 배지가 길면 '1번째 장 · 접는 카드' 제목이 여러 줄로 꺾인다 — 짧은 크기 표기만
