@@ -65,9 +65,15 @@ function fitTitle(title, phrases, brand = SITE_NAME) {
 }
 
 /** <title> — 도안 제목 + 대분류/대상에 맞는 검색 키워드 */
-// 카드·편지지의 시즌 낱말 — 태그에 '설날'이 있으면 설날, 그 밖에는 크리스마스(기존 카드 전체).
+// 카드·편지지의 시즌 낱말 — 태그/카테고리의 시즌을 쓰고, 없으면 크리스마스(기존 카드 전체).
 function cardSeason(it) {
-  return (it?.tags || []).includes('설날') ? '설날' : '크리스마스';
+  const tags = it?.tags || [];
+  if (tags.includes('설날')) return '설날';
+  const cat = String(it?.category || '').trim();
+  if (cat === '새 학기' || cat === '졸업') return cat;
+  if (tags.includes('새 학기')) return '새 학기';
+  if (tags.includes('졸업')) return '졸업';
+  return '크리스마스';
 }
 
 export function buildSeoTitle(it) {
