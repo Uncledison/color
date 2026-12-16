@@ -13588,6 +13588,152 @@
      "download": "/cards/spring-set-01-azalea-rabbits/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-34-bicycle-dandelion",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 강변길 자전거 나들이 아빠와 딸 엽서",
+   "desc": "봄날 오후 강변길에서 아빠와 딸이 자전거를 세우고 길가에 핀 민들레를 함께 보고 있습니다. 언덕에는 진달래가 피고 강물이 반짝입니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄하고, 아래 띠에 봄 인사를 담았습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "자전거",
+    "민들레",
+    "봄나들이",
+    "가족"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-34-bicycle-dandelion/cover.jpg",
+   "thumb": "/cards/postcard-storybook-34-bicycle-dandelion/cover.jpg",
+   "og": "/cards/postcard-storybook-34-bicycle-dandelion/og.jpg",
+   "promo": "/cards/postcard-storybook-34-bicycle-dandelion/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-34-bicycle-dandelion/set.pdf",
+   "downloadName": "postcard-storybook-34-bicycle-dandelion-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-16T23:58:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 180g 종이에 실제 크기로 인쇄하세요.",
+     "preview": "/cards/postcard-storybook-34-bicycle-dandelion/p1.jpg",
+     "small": "/cards/postcard-storybook-34-bicycle-dandelion/p1.jpg",
+     "print": "/cards/postcard-storybook-34-bicycle-dandelion/p1-print.jpg",
+     "social": "/cards/postcard-storybook-34-bicycle-dandelion/p1.jpg",
+     "download": "/cards/postcard-storybook-34-bicycle-dandelion/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. A7 봉투에 들어갑니다.",
+     "preview": "/cards/postcard-storybook-34-bicycle-dandelion/p2.jpg",
+     "small": "/cards/postcard-storybook-34-bicycle-dandelion/p2.jpg",
+     "print": "/cards/postcard-storybook-34-bicycle-dandelion/p2-print.jpg",
+     "social": "/cards/postcard-storybook-34-bicycle-dandelion/p2.jpg",
+     "download": "/cards/postcard-storybook-34-bicycle-dandelion/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-31-dandelion-girl",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "민들레 꽃다발 안은 아이 모양 컷 엽서",
+   "desc": "봄 들길에서 노란 민들레를 한 아름 꺾어 안은 아이가 환하게 웃고 있습니다. 점선을 따라 가위로 오리면 아이 모양 그대로 서는 엽서가 됩니다. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "컷엽서",
+    "민들레",
+    "아이"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-31-dandelion-girl/cover.jpg",
+   "thumb": "/cards/postcard-cut-31-dandelion-girl/cover.jpg",
+   "og": "/cards/postcard-cut-31-dandelion-girl/og.jpg",
+   "promo": "/cards/postcard-cut-31-dandelion-girl/p1.jpg",
+   "setPdf": "/cards/postcard-cut-31-dandelion-girl/set.pdf",
+   "downloadName": "postcard-cut-31-dandelion-girl-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-16T23:58:30",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장",
+     "story": "A4 세로 한 장에 컷 엽서 두 장이 들어 있습니다. 점선을 따라 가위로 오리면 민들레 꽃다발을 안은 아이 모양 엽서가 되니 여유를 조금 남겨 오리세요.",
+     "preview": "/cards/postcard-cut-31-dandelion-girl/p1.jpg",
+     "small": "/cards/postcard-cut-31-dandelion-girl/p1.jpg",
+     "print": "/cards/postcard-cut-31-dandelion-girl/p1-print.jpg",
+     "social": "/cards/postcard-cut-31-dandelion-girl/p1.jpg",
+     "download": "/cards/postcard-cut-31-dandelion-girl/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "spring-set-02-spring-greens",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄나물 캐는 할머니와 손자 카드 세트",
+   "desc": "봄볕이 따뜻한 들길에서 할머니와 손자가 봄나물을 캐고 있습니다. 할머니는 호미로 흙을 파고, 손자는 두 손에 냉이를 한 줌 들고 웃습니다. 1페이지는 가로 접는 카드 두 장, 2페이지는 맞춤 봉투 전개도입니다.",
+   "tags": [
+    "봄",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "봄나물",
+    "할머니",
+    "손자"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/spring-set-02-spring-greens/cover.jpg",
+   "thumb": "/cards/spring-set-02-spring-greens/cover.jpg",
+   "og": "/cards/spring-set-02-spring-greens/og.jpg",
+   "promo": "/cards/spring-set-02-spring-greens/p1.jpg",
+   "setPdf": "/cards/spring-set-02-spring-greens/set.pdf",
+   "downloadName": "spring-set-02-spring-greens-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-16T23:59:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "94×132mm",
+     "story": "A4 세로 한 장을 바깥 실선대로 두 장으로 자르고 가운데 점선에서 반 접으면 94×132mm 카드 두 장이 됩니다. 안쪽 흰 면에 봄 인사를 적으세요.",
+     "preview": "/cards/spring-set-02-spring-greens/p1.jpg",
+     "small": "/cards/spring-set-02-spring-greens/p1.jpg",
+     "print": "/cards/spring-set-02-spring-greens/p1-print.jpg",
+     "social": "/cards/spring-set-02-spring-greens/p1.jpg",
+     "download": "/cards/spring-set-02-spring-greens/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "147×107mm",
+     "story": "실선을 따라 오려 점선으로 접고 양옆 날개와 아래 날개에 풀칠해 붙이면 147×107mm 봉투가 됩니다. 접은 카드를 가로로 넣어 보내세요.",
+     "preview": "/cards/spring-set-02-spring-greens/p2.jpg",
+     "small": "/cards/spring-set-02-spring-greens/p2.jpg",
+     "print": "/cards/spring-set-02-spring-greens/p2-print.jpg",
+     "social": "/cards/spring-set-02-spring-greens/p2.jpg",
+     "download": "/cards/spring-set-02-spring-greens/set.pdf"
+    }
+   ]
   }
  ]
 }
