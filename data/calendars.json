@@ -805,6 +805,233 @@
      "download": "/calendars/cal-2027-diy-all/p12-print.jpg"
     }
    ]
+  },
+  {
+   "id": "cal2-2027-color-01-02",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "calendar": true,
+   "landscape": true,
+   "mainCategory": "캘린더",
+   "category": "2027 정미년",
+   "title": "2027 정미년 새해와 설날 캘린더 1~2월",
+   "desc": "한복 입은 가족이 새해 세배를 올리고 눈 내린 마을에서 연을 날리는 2027년 1~2월 캘린더예요. A4 가로 두 장을 인쇄해 한 달에 한 장씩 걸어 두세요.",
+   "tags": [
+    "2027",
+    "캘린더",
+    "달력",
+    "정미년",
+    "양띠",
+    "새해",
+    "설날",
+    "세배",
+    "연날리기",
+    "A4 가로"
+   ],
+   "pageCount": 2,
+   "cover": "/calendars/cal2-2027-color-01-02/cover.jpg",
+   "thumb": "/calendars/cal2-2027-color-01-02/thumb.jpg",
+   "og": "/calendars/cal2-2027-color-01-02/og.jpg",
+   "promo": "/calendars/cal2-2027-color-01-02/p1.jpg",
+   "setPdf": "/calendars/cal2-2027-color-01-02/set.pdf",
+   "downloadName": "cal2-2027-color-01-02-a4-2p.pdf",
+   "sizes": "A4 가로 · 2장",
+   "updated": "2026-12-17T04:55:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "1월",
+     "spec": "A4 가로",
+     "story": "1월 1일 신정으로 한 해가 시작됩니다. 한복 입은 가족이 세배를 올리고 떡국 한 그릇으로 새해를 맞이하는 달이에요.",
+     "preview": "/calendars/cal2-2027-color-01-02/p1.jpg",
+     "small": "/calendars/cal2-2027-color-01-02/p1.jpg",
+     "print": "/calendars/cal2-2027-color-01-02/p1-print.jpg",
+     "social": "/calendars/cal2-2027-color-01-02/p1.jpg",
+     "download": "/calendars/cal2-2027-color-01-02/p1-print.jpg"
+    },
+    {
+     "n": 2,
+     "name": "2월",
+     "spec": "A4 가로",
+     "story": "설날은 2월 7일이고, 2월 6일·2월 8일은 설날 연휴, 2월 9일은 대체공휴일입니다. 눈 내린 마을에서 연을 날려 보세요.",
+     "preview": "/calendars/cal2-2027-color-01-02/p2.jpg",
+     "small": "/calendars/cal2-2027-color-01-02/p2.jpg",
+     "print": "/calendars/cal2-2027-color-01-02/p2-print.jpg",
+     "social": "/calendars/cal2-2027-color-01-02/p2.jpg",
+     "download": "/calendars/cal2-2027-color-01-02/p2-print.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cal2-2027-color-03-04",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "calendar": true,
+   "landscape": true,
+   "mainCategory": "캘린더",
+   "category": "2027 정미년",
+   "title": "2027 정미년 봄꽃 캘린더 3~4월",
+   "desc": "개나리와 진달래가 핀 마을에서 봄을 맞이하고 벚꽃길을 걷는 2027년 3~4월 캘린더예요. A4 가로 두 장을 인쇄해 걸어 두세요.",
+   "tags": [
+    "2027",
+    "캘린더",
+    "달력",
+    "정미년",
+    "봄",
+    "삼일절",
+    "개나리",
+    "진달래",
+    "벚꽃",
+    "A4 가로"
+   ],
+   "pageCount": 2,
+   "cover": "/calendars/cal2-2027-color-03-04/cover.jpg",
+   "thumb": "/calendars/cal2-2027-color-03-04/thumb.jpg",
+   "og": "/calendars/cal2-2027-color-03-04/og.jpg",
+   "promo": "/calendars/cal2-2027-color-03-04/p1.jpg",
+   "setPdf": "/calendars/cal2-2027-color-03-04/set.pdf",
+   "downloadName": "cal2-2027-color-03-04-a4-2p.pdf",
+   "sizes": "A4 가로 · 2장",
+   "updated": "2026-12-17T04:56:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "3월",
+     "spec": "A4 가로",
+     "story": "3월 1일 삼일절이 있는 봄의 달입니다. 개나리 꽃다발을 들고 봄 햇살을 만나 보세요.",
+     "preview": "/calendars/cal2-2027-color-03-04/p1.jpg",
+     "small": "/calendars/cal2-2027-color-03-04/p1.jpg",
+     "print": "/calendars/cal2-2027-color-03-04/p1-print.jpg",
+     "social": "/calendars/cal2-2027-color-03-04/p1.jpg",
+     "download": "/calendars/cal2-2027-color-03-04/p1-print.jpg"
+    },
+    {
+     "n": 2,
+     "name": "4월",
+     "spec": "A4 가로",
+     "story": "공휴일 없이 벚꽃이 흐드러지는 4월입니다. 벚꽃길 산책 날짜를 적어 두기 좋아요.",
+     "preview": "/calendars/cal2-2027-color-03-04/p2.jpg",
+     "small": "/calendars/cal2-2027-color-03-04/p2.jpg",
+     "print": "/calendars/cal2-2027-color-03-04/p2-print.jpg",
+     "social": "/calendars/cal2-2027-color-03-04/p2.jpg",
+     "download": "/calendars/cal2-2027-color-03-04/p2-print.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cal2-2027-diy-01-02",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "calendar": true,
+   "landscape": true,
+   "mainCategory": "캘린더",
+   "category": "2027 정미년",
+   "title": "2027 정미년 새해와 설날 색칠 캘린더 1~2월",
+   "desc": "세배하는 아이와 연날리는 아이를 직접 색칠해 나만의 2027년 1~2월 달력을 만드는 도안이에요. 왼쪽 그림을 색칠하고 오른쪽 날짜 칸에 기념일과 메모를 적어 보세요.",
+   "tags": [
+    "2027",
+    "캘린더",
+    "달력",
+    "색칠도안",
+    "색칠공부",
+    "정미년",
+    "설날",
+    "DIY",
+    "A4 가로"
+   ],
+   "pageCount": 2,
+   "cover": "/calendars/cal2-2027-diy-01-02/cover.jpg",
+   "thumb": "/calendars/cal2-2027-diy-01-02/thumb.jpg",
+   "og": "/calendars/cal2-2027-diy-01-02/og.jpg",
+   "promo": "/calendars/cal2-2027-diy-01-02/p1.jpg",
+   "setPdf": "/calendars/cal2-2027-diy-01-02/set.pdf",
+   "downloadName": "cal2-2027-diy-01-02-a4-2p.pdf",
+   "sizes": "A4 가로 · 2장",
+   "updated": "2026-12-17T04:57:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "1월",
+     "spec": "A4 가로",
+     "story": "1월 1일 신정으로 한 해가 시작됩니다. 세배하는 아이를 색칠하고 오른쪽 날짜 칸에 새해 계획을 적어 보세요.",
+     "preview": "/calendars/cal2-2027-diy-01-02/p1.jpg",
+     "small": "/calendars/cal2-2027-diy-01-02/p1.jpg",
+     "print": "/calendars/cal2-2027-diy-01-02/p1-print.jpg",
+     "social": "/calendars/cal2-2027-diy-01-02/p1.jpg",
+     "download": "/calendars/cal2-2027-diy-01-02/p1-print.jpg"
+    },
+    {
+     "n": 2,
+     "name": "2월",
+     "spec": "A4 가로",
+     "story": "설날은 2월 7일이고, 2월 6일·2월 8일은 설날 연휴, 2월 9일은 대체공휴일입니다. 연날리는 아이를 색칠해 보세요.",
+     "preview": "/calendars/cal2-2027-diy-01-02/p2.jpg",
+     "small": "/calendars/cal2-2027-diy-01-02/p2.jpg",
+     "print": "/calendars/cal2-2027-diy-01-02/p2-print.jpg",
+     "social": "/calendars/cal2-2027-diy-01-02/p2.jpg",
+     "download": "/calendars/cal2-2027-diy-01-02/p2-print.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cal2-2027-diy-03-04",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "calendar": true,
+   "landscape": true,
+   "mainCategory": "캘린더",
+   "category": "2027 정미년",
+   "title": "2027 정미년 봄꽃 색칠 캘린더 3~4월",
+   "desc": "개나리 꽃다발을 든 아이와 벚꽃나무 아래 소풍 그림을 색칠해 나만의 2027년 3~4월 달력을 만드는 도안이에요. 왼쪽 그림을 색칠하고 날짜 칸에 메모를 적어 보세요.",
+   "tags": [
+    "2027",
+    "캘린더",
+    "달력",
+    "색칠도안",
+    "색칠공부",
+    "정미년",
+    "봄",
+    "벚꽃",
+    "DIY",
+    "A4 가로"
+   ],
+   "pageCount": 2,
+   "cover": "/calendars/cal2-2027-diy-03-04/cover.jpg",
+   "thumb": "/calendars/cal2-2027-diy-03-04/thumb.jpg",
+   "og": "/calendars/cal2-2027-diy-03-04/og.jpg",
+   "promo": "/calendars/cal2-2027-diy-03-04/p1.jpg",
+   "setPdf": "/calendars/cal2-2027-diy-03-04/set.pdf",
+   "downloadName": "cal2-2027-diy-03-04-a4-2p.pdf",
+   "sizes": "A4 가로 · 2장",
+   "updated": "2026-12-17T04:58:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "3월",
+     "spec": "A4 가로",
+     "story": "3월 1일 삼일절이 있는 봄의 달입니다. 개나리 꽃다발을 색칠하고 봄날 계획을 적어 보세요.",
+     "preview": "/calendars/cal2-2027-diy-03-04/p1.jpg",
+     "small": "/calendars/cal2-2027-diy-03-04/p1.jpg",
+     "print": "/calendars/cal2-2027-diy-03-04/p1-print.jpg",
+     "social": "/calendars/cal2-2027-diy-03-04/p1.jpg",
+     "download": "/calendars/cal2-2027-diy-03-04/p1-print.jpg"
+    },
+    {
+     "n": 2,
+     "name": "4월",
+     "spec": "A4 가로",
+     "story": "공휴일 없이 벚꽃이 흐드러지는 4월입니다. 벚꽃나무 아래 소풍 그림을 색칠해 보세요.",
+     "preview": "/calendars/cal2-2027-diy-03-04/p2.jpg",
+     "small": "/calendars/cal2-2027-diy-03-04/p2.jpg",
+     "print": "/calendars/cal2-2027-diy-03-04/p2-print.jpg",
+     "social": "/calendars/cal2-2027-diy-03-04/p2.jpg",
+     "download": "/calendars/cal2-2027-diy-03-04/p2-print.jpg"
+    }
+   ]
   }
  ]
 }

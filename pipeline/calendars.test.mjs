@@ -74,6 +74,9 @@ const SETS = [
   { months: [5, 6, 7, 8], range: '5~8월', ids: { color: 'cal-2027-color-05-08', diy: 'cal-2027-diy-05-08' } },
   { months: [9, 10, 11, 12], range: '9~12월', ids: { color: 'cal-2027-color-09-12', diy: 'cal-2027-diy-09-12' } },
   { months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], range: '1~12월', ids: { color: 'cal-2027-color-all', diy: 'cal-2027-diy-all' } },
+  // 2차 세트(2026-12-17) — 1~4월을 두 달씩 나눈 4종
+  { months: [1, 2], range: '1~2월', ids: { color: 'cal2-2027-color-01-02', diy: 'cal2-2027-diy-01-02' } },
+  { months: [3, 4], range: '3~4월', ids: { color: 'cal2-2027-color-03-04', diy: 'cal2-2027-diy-03-04' } },
 ];
 
 for (const set of SETS) {
@@ -94,8 +97,8 @@ test('캘린더 대분류: 스티커판 옆 ' + "'캘린더'" + ' 탭', () => {
   assert.equal(normalizeMain('스티커판', '주간 달력'), MAIN.LIFE);
 });
 
-test('캘린더 정적 데이터: 1~4월·5~8월·9~12월·1~12월 통합 각 완성형·DIY, A4 가로', () => {
-  assert.equal(raw.length, 8);
+test('캘린더 정적 데이터: 1차 4세트 + 2차 1~4월 2세트 각 완성형·DIY, A4 가로', () => {
+  assert.equal(raw.length, 12);
   for (const it of raw) {
     const norm = normalizeItem(it);
     const n = it.pages.length;
@@ -176,7 +179,7 @@ test('캘린더 정적 데이터가 가리키는 파일이 저장소에 있다',
 test('공유 문구: 캘린더 문구(무료 인쇄)로 분기', () => {
   for (const set of SETS) {
     const text = buildShareText(normalizeItem(set.color), SITE);
-    assert.match(text, /📅 2027 정미년 붉은 양 캘린더/);
+    assert.match(text, /📅 2027 정미년 .*캘린더/);
     assert.ok(text.includes(set.range), `${set.color.id} 공유 문구에 ${set.range}`);
     assert.match(text, /무료로 인쇄해서 벽에 걸어보세요/);
     assert.ok(text.includes(`${SITE}/p/${set.color.id}`));
