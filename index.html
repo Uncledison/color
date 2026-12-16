@@ -1110,8 +1110,8 @@ svg.coloring .no-fill{fill:none}
       <a class="nav-link active" data-main="색칠도안" href="#" onclick="return selectMain('색칠도안')"><img class="nav-ico" src="/icons/color.webp" alt="" width="18" height="18">색칠도안</a>
       <a class="nav-link" data-main="카드·편지지" href="#" onclick="return selectMain('카드·편지지')"><img class="nav-ico" src="/icons/card.webp" alt="" width="18" height="18">카드·편지지</a>
       <a class="nav-link" data-main="두뇌놀이" href="#" onclick="return selectMain('두뇌놀이')"><img class="nav-ico" src="/icons/brain.webp" alt="" width="18" height="18">두뇌놀이</a>
-      <a class="nav-link" data-main="스티커판" href="#" onclick="return selectMain('스티커판')"><img class="nav-ico" src="/icons/sticker.webp" alt="" width="18" height="18">스티커판</a>
       <a class="nav-link" data-main="캘린더" href="#" onclick="return selectMain('캘린더')"><img class="nav-ico" src="/icons/calendar.webp" alt="" width="18" height="18">캘린더</a>
+      <a class="nav-link" data-main="스티커판" href="#" onclick="return selectMain('스티커판')"><img class="nav-ico" src="/icons/sticker.webp" alt="" width="18" height="18">스티커판</a>
     </nav>
     <audio id="bgmAudio" src="/bgm.mp3" loop preload="none"></audio>
     <button class="bgm-toggle" id="bgmToggle" onclick="toggleBgm()" aria-label="배경음악 재생/정지">
@@ -1172,15 +1172,15 @@ svg.coloring .no-fill{fill:none}
           아이와 어르신을 위한<br><em>무료 프린트 놀이터</em>
         </h1>
         <p class="hero-sub anim-3">
-          색칠도안 · 카드·편지지 · 두뇌놀이 · 칭찬스티커판 · 2027 캘린더를<br>
+          색칠도안 · 카드·편지지 · 두뇌놀이 · 2027 캘린더 · 칭찬스티커판을<br>
           A4로 바로 프린트해서 쓰세요.
         </p>
         <div class="hero-cats anim-4">
           <button class="hero-cat" onclick="selectMain('색칠도안')"><img class="hero-ico" src="/icons/color.webp" alt="" width="26" height="26">색칠도안</button>
           <button class="hero-cat" onclick="selectMain('카드·편지지')"><img class="hero-ico" src="/icons/card.webp" alt="" width="26" height="26">카드·편지지</button>
           <button class="hero-cat" onclick="selectMain('두뇌놀이')"><img class="hero-ico" src="/icons/brain.webp" alt="" width="26" height="26">두뇌놀이</button>
-          <button class="hero-cat" onclick="selectMain('스티커판')"><img class="hero-ico" src="/icons/sticker.webp" alt="" width="26" height="26">스티커판</button>
           <button class="hero-cat" onclick="selectMain('캘린더')"><img class="hero-ico" src="/icons/calendar.webp" alt="" width="26" height="26">캘린더</button>
+          <button class="hero-cat" onclick="selectMain('스티커판')"><img class="hero-ico" src="/icons/sticker.webp" alt="" width="26" height="26">스티커판</button>
         </div>
         <div class="hero-stats anim-5">
           <div><div class="stat-val">5가지</div><div class="stat-label">놀이 종류</div></div>
@@ -1492,7 +1492,7 @@ svg.coloring .no-fill{fill:none}
     <div class="footer-inner">
       <div>
         <div class="footer-brand-name"><span class="accent">color</span>.uncle</div>
-        <div class="footer-desc">아이와 어르신을 위한 무료 프린트 놀이터. 색칠도안 · 카드·편지지 · 두뇌놀이 · 칭찬스티커판 · 2027 캘린더를 매주 새로 올립니다.</div>
+        <div class="footer-desc">아이와 어르신을 위한 무료 프린트 놀이터. 색칠도안 · 카드·편지지 · 두뇌놀이 · 2027 캘린더 · 칭찬스티커판을 매주 새로 올립니다.</div>
       </div>
       <div>
         <div class="footer-col-title">놀이</div>
@@ -1500,8 +1500,8 @@ svg.coloring .no-fill{fill:none}
           <li><a href="#" onclick="return selectMain('색칠도안')"><img class="foot-ico" src="/icons/color.webp" alt="" width="16" height="16">색칠도안</a></li>
           <li><a href="#" onclick="return selectMain('카드·편지지')"><img class="foot-ico" src="/icons/card.webp" alt="" width="16" height="16">카드·편지지</a></li>
           <li><a href="#" onclick="return selectMain('두뇌놀이')"><img class="foot-ico" src="/icons/brain.webp" alt="" width="16" height="16">두뇌놀이</a></li>
-          <li><a href="#" onclick="return selectMain('스티커판')"><img class="foot-ico" src="/icons/sticker.webp" alt="" width="16" height="16">스티커판</a></li>
           <li><a href="#" onclick="return selectMain('캘린더')"><img class="foot-ico" src="/icons/calendar.webp" alt="" width="16" height="16">캘린더</a></li>
+          <li><a href="#" onclick="return selectMain('스티커판')"><img class="foot-ico" src="/icons/sticker.webp" alt="" width="16" height="16">스티커판</a></li>
         </ul>
       </div>
       <div>
@@ -1761,7 +1761,7 @@ const stories={
 };
 
 /* ── 5대분류 카탈로그: data.json을 읽어 카드/시리즈 렌더 ── */
-const MAINS=['색칠도안','카드·편지지','두뇌놀이','스티커판','캘린더']; // 순서 = pipeline/categories.mjs의 MAIN_ORDER
+const MAINS=['색칠도안','카드·편지지','두뇌놀이','캘린더','스티커판']; // 순서 = pipeline/categories.mjs의 MAIN_ORDER
 const MAIN_ICON={'색칠도안':'/icons/color.webp','두뇌놀이':'/icons/brain.webp','스티커판':'/icons/sticker.webp','카드·편지지':'/icons/card.webp','캘린더':'/icons/calendar.webp'};
 const MAIN_SUB={
   '색칠도안':'동화 · 계절 · 자연 — 한 장부터 8~10장 시리즈까지',
@@ -2060,7 +2060,7 @@ function visibleItems(){
 }
 
 /* ── 홈(전체): 모든 분류를 위에서 아래로 이어서 보여 준다 ──
-   위 메뉴를 못 보고 지나치는 분이 많아서, 스크롤만 내려도 색칠도안 → 카드·편지지 → 두뇌놀이 → 스티커판이 차례로 나온다.
+   위 메뉴를 못 보고 지나치는 분이 많아서, 스크롤만 내려도 색칠도안 → 카드·편지지 → 두뇌놀이 → 캘린더 → 스티커판이 차례로 나온다.
    색칠도안·두뇌놀이·스티커판은 2줄(PC 8개), 카드·편지지는 형식별(직사각 엽서·컷엽서·카드 세트·플립카드) 구분 라벨 + 1줄(PC 4개)씩 보이고, '전체 보기'로 전체 목록으로 들어간다. */
 const gridCols=()=>innerWidth>1000?4:innerWidth>700?3:innerWidth>420?2:1; /* .card-grid 의 열 수와 같게 */
 const OVERVIEW_FORMATS=['직사각 엽서','컷엽서','카드 세트','플립카드'];

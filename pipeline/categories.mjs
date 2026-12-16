@@ -24,8 +24,9 @@ export const MAIN = {
 
 // 사이트에 보이는 대분류 순서(탭·네비·히어로·푸터·필터 공통).
 // 2026-11-27: '카드·편지지'를 2번째로 — 색칠도안 → 카드·편지지 → 두뇌놀이 → 스티커판.
+// 2026-12-16: '캘린더'와 '스티커판'의 자리를 맞바꿈 — 색칠도안 → 카드·편지지 → 두뇌놀이 → 캘린더 → 스티커판(맨 뒤).
 // (index.html 의 MAINS 배열과 반드시 같은 순서를 유지한다 — categories.test.mjs 가 확인)
-export const MAIN_ORDER = [MAIN.COLOR, MAIN.CARD, MAIN.BRAIN, MAIN.LIFE, MAIN.CALENDAR];
+export const MAIN_ORDER = [MAIN.COLOR, MAIN.CARD, MAIN.BRAIN, MAIN.CALENDAR, MAIN.LIFE];
 
 // 카드·편지지 형식 순서(영구 고정): 직사각 엽서 → 컷엽서 → 카드 세트 → 플립카드
 export const CARD_FORMAT_ORDER = ['직사각 엽서', '컷엽서', '카드 세트', '플립카드'];

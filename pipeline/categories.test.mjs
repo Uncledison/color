@@ -71,8 +71,8 @@ test('normalizeItem 은 원본을 바꾸지 않는다', () => {
   assert.equal(out.audience, '유아용');
 });
 
-test('대분류 표시 순서: 색칠도안 → 카드·편지지 → 두뇌놀이 → 스티커판 → 캘린더', () => {
-  assert.deepEqual(MAIN_ORDER, ['색칠도안', '카드·편지지', '두뇌놀이', '스티커판', '캘린더']);
+test('대분류 표시 순서: 색칠도안 → 카드·편지지 → 두뇌놀이 → 캘린더 → 스티커판', () => {
+  assert.deepEqual(MAIN_ORDER, ['색칠도안', '카드·편지지', '두뇌놀이', '캘린더', '스티커판']);
 
   // 홈 화면은 index.html 안에서 순서를 직접 적으므로, 여기서 어긋나면 바로 잡는다.
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
