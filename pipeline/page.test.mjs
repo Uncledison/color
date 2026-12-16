@@ -358,3 +358,98 @@ test('/p 색칠 엽서(A4 가로 2장): 미리보기·인쇄가 가로이고 100
   assert.equal((html.match(/class="sheet"/g) || []).length, 0); // 단일은 큰 미리보기 한 장
   assert.equal(resOf(html)[0].print, it.pages[0].print);
 });
+
+// ── 화면에서 색칠하기 · 화면에서 풀어보기 (2026-12-16) ─────────────────────────
+// 지키려는 것
+// 1) 색칠도안에는 '화면에서 색칠하기', 두뇌놀이에는 '화면에서 풀어보기'가 있고 나머지 대분류에는 없다.
+// 2) 페인트통이 기본 도구이고, 색은 팝업 없이 큰 동그라미 12개가 바로 보인다(터치 44px 이상).
+// 3) 칠한 그림은 localStorage에 도안·컷마다 따로 남고, PNG 저장에는 3초 게이트를 걸지 않는다.
+// 4) 도안 이미지는 crossOrigin 으로 받아 캔버스에서 픽셀을 읽는다(CORS).
+// 5) 인쇄해도 색칠 화면은 종이에 나가지 않는다.
+
+test('/p 색칠도안: 화면에서 색칠하기 버튼 + 페인트통 기본 + 12색 큰 팔레트', () => {
+  const it = makeItem(); // 8컷 색칠도안
+  const html = render(it);
+
+  // 상단 버튼과 컷마다 버튼
+  assert.match(html, /🎨 화면에서 색칠하기/);
+  assert.match(html, /onclick="openPaint\(0\)"/);
+  for (let i = 0; i < 8; i++) assert.ok(html.includes(`onclick="openPaint(${i})"`), `${i}번 컷 색칠 버튼 누락`);
+
+  // 판(모달)과 캔버스
+  assert.match(html, /<div class="paint" id="paintModal"/);
+  assert.match(html, /id="paintCanvas"/);
+  assert.match(html, /class="pt on" type="button" data-tool="fill"/);   // 페인트통이 기본
+  assert.match(html, /onclick="closePaint\(\)"/);
+  assert.match(html, /onclick="paintUndo\(\)"/);
+  assert.match(html, /onclick="paintReset\(\)"/);
+  assert.match(html, /onclick="paintSave\(\)"/);
+
+  // 12색 팔레트(팝업 없이 바로) — 기본 원색 + 살구 + 파스텔
+  const pal = html.match(/var PAINT_PALETTE=(\[\[.*?\]\]);/);
+  assert.ok(pal, '팔레트 누락');
+  const colors = JSON.parse(pal[1]);
+  assert.equal(colors.length, 12);
+  for (const [hex, name] of colors) assert.match(hex, /^#[0-9a-f]{6}$/, `${name} 색 형식`);
+  const names = colors.map((c) => c[1]);
+  for (const need of ['빨강', '주황', '노랑', '연두', '초록', '하늘', '파랑', '보라', '연분홍', '살구', '갈색']) {
+    assert.ok(names.includes(need), `${need} 색 누락`);
+  }
+  // 터치 영역 44px 이상
+  assert.match(html, /\.sw\{[^}]*min-width:44px[^}]*min-height:44px/);
+  assert.match(html, /grid-template-columns:repeat\(6,1fr\)/);
+  assert.match(html, /grid-template-columns:repeat\(12,1fr\)/);
+});
+
+test('/p 색칠도안: 페인트통은 선을 보호하고(테스트된 floodFillPaint 인라인) CORS 로 픽셀을 읽는다', () => {
+  const html = render(makeItem());
+  assert.match(html, /var floodFillPaint=function floodFillPaint\(/);
+  assert.match(html, /lineLum:150/, '칠할 수 있는 빈 영역 기준(선 보호)이 없다');
+  assert.match(html, /edgeLum:60/, '경계 회색 한 겹(흰 테 방지) 설정이 없다');
+  assert.match(html, /im\.crossOrigin='anonymous'/);
+  // 원본 선화 위에 multiply 로 색칠 레이어를 얹어 검은 선이 살아 있게
+  assert.match(html, /globalCompositeOperation=\(PAINT\.mode==='draw'\)\?'source-over':'multiply'/);
+});
+
+test('/p 색칠도안: 칠한 그림은 localStorage 에 도안·컷마다 남고, PNG 저장은 후원 게이트를 걸지 않는다', () => {
+  const html = render(makeItem());
+  assert.match(html, /function paintKey\(\)\{return 'cu:paint:'\+PAINT_ID\+':'\+PAINT\.mode\+':'\+PAINT\.idx\}/);
+  assert.match(html, /localStorage\.setItem\(k,url\)/);
+  assert.match(html, /function paintRestore\(\)/);
+  assert.match(html, /지난번에 칠하던 그림을 이어서 불러왔어요/);
+  // 저장은 캔버스 PNG 직접 — 3초 게이트(unlockUrls)를 거치지 않는다
+  assert.match(html, /url=PAINT\.cv\.toDataURL\('image\/png'\)/);
+  assert.match(html, /function paintSave\(\)\{\n  if\(!PAINT\.ready\)/);
+  const saveFn = html.match(/function paintSave\(\)[\s\S]{0,600}?\n\}/)[0];
+  assert.ok(!/openGate/.test(saveFn), '색칠 그림 저장에 게이트가 걸려 있다');
+});
+
+test('/p 두뇌놀이: 화면에서 풀어보기 + 펜 기본 + 색 4종·굵기', () => {
+  const it = makeItem({ id: 'maze-seollal-pouch', type: 'single', pages: 1, mainCategory: MAIN.BRAIN, category: '미로' });
+  const html = render(it);
+  assert.match(html, /✏️ 화면에서 풀어보기/);
+  assert.match(html, /onclick="openPaint\(0\)"/);
+  assert.match(html, /id="paintSizes"/);
+  // 펜이 기본 도구이고 페인트통 버튼은 없다
+  assert.match(html, /class="pt on" type="button" data-tool="pen"/);
+  assert.ok(!/data-tool="fill"/.test(html), '두뇌놀이에는 페인트통을 두지 않는다');
+  const pal = html.match(/var PAINT_PALETTE=(\[\[.*?\]\]);/);
+  const colors = JSON.parse(pal[1]);
+  assert.deepEqual(colors.map((c) => c[1]), ['검정', '빨강', '파랑', '초록']);
+  const sizes = JSON.parse(html.match(/var PAINT_SIZES=(\[\[.*?\]\]);/)[1]);
+  assert.deepEqual(sizes.map((s2) => s2[1]), ['가늘게', '보통', '굵게']);
+  assert.match(html, /PAINT\.mode==='draw'/);
+});
+
+test('/p 카드·캘린더: 색칠·풀어보기 판을 넣지 않는다', () => {
+  const card = render(makeItem({ id: 'postcard-x', type: 'single', pages: 1, mainCategory: MAIN.CARD, cardSet: true, postcard: true }));
+  assert.ok(!/id="paintModal"/.test(card), '카드·편지지에 색칠 판이 들어갔다');
+  assert.ok(!/openPaint\(/.test(card));
+  const cal = render(makeItem({ id: 'cal-2027', type: 'single', pages: 1, mainCategory: MAIN.CALENDAR, calendar: true, cardSet: true }));
+  assert.ok(!/id="paintModal"/.test(cal), '캘린더에 색칠 판이 들어갔다');
+});
+
+test('/p: 색칠 화면은 인쇄·Ctrl+P 로 종이에 나가지 않는다', () => {
+  const html = render(makeItem());
+  assert.match(html, /@media print\{\.paint\{display:none!important\}\}/);
+});

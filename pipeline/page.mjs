@@ -14,6 +14,7 @@
 
 import { MAIN, MAIN_COPY, categoryLabel } from './categories.mjs';
 import { buildSeo, jsonLdScript } from './seo.mjs';
+import { floodFillPaint, hexToRgb } from './webpaint.mjs';
 
 export function esc(s = '') {
   return String(s)
@@ -62,7 +63,7 @@ function difficultyDots(n) {
  * 크롬 일괄 다운로드 확장이 그 주소를 전부 긁어가기 때문이다. 캔버스는 저해상 썸네일(w_560)을
  * 받아 화면에만 그리고, 인쇄·저장용 고화질 주소는 게이트(3초) 뒤에만 풀린다.
  * 위에는 투명 shield를 덮어 우클릭·길게 누르기가 이미지에 닿지 않게 한다. */
-function sheetHtml(it, pg, index) {
+function sheetHtml(it, pg, index, paintMode) {
   const label = `${it.title} ${pg.n}번째 장`;
   const story = String(pg.story || '').trim();
   // 엽서 세트는 한 장이 A4 가로(297×210)라 세로 칸에 넣으면 그림이 작아진다 — 칸도 가로 비율로.
@@ -76,7 +77,7 @@ function sheetHtml(it, pg, index) {
           <div class="sheet-head"><span class="num">${esc(pg.n)}</span><span class="sheet-label">${pg.n}번째 장${pg.name ? ` · ${esc(pg.name)}` : ''}</span>${pg.spec ? `<span class="spec">${esc(pg.spec)}</span>` : ''}</div>
           ${story ? `<p class="story">${esc(story)}</p>` : ''}
           <div class="mini-acts">
-            <button class="mini" type="button" onclick="askPrint(${pg.n})">🖨 인쇄</button>${it.cardSet ? '' : `<button class="mini primary" type="button" onclick="askDownload(${pg.n})">⬇ 저장</button>`}
+            ${paintMode ? `<button class="mini" type="button" onclick="openPaint(${index})">${paintMode === 'draw' ? '✏️ 풀어보기' : '🎨 색칠하기'}</button>` : ''}<button class="mini" type="button" onclick="askPrint(${pg.n})">🖨 인쇄</button>${it.cardSet ? '' : `<button class="mini primary" type="button" onclick="askDownload(${pg.n})">⬇ 저장</button>`}
           </div>
         </div>
       </li>`;
@@ -203,6 +204,56 @@ const STYLE = `
     .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
     .grid.solo{grid-template-columns:1fr}
   }
+
+  /* ── 화면에서 색칠하기 · 화면에서 풀어보기 ──
+     어르신·아이 기준: 화면을 가득 채우고, 도구는 한 줄, 색은 12개 큰 동그라미로 바로 노출한다. */
+  .paint{position:fixed;inset:0;z-index:900;display:none;flex-direction:column;background:#efe9df}
+  .paint.open{display:flex}
+  .paint-head{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--border)}
+  .paint-name{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+  .paint-cuts{display:none;gap:5px;overflow-x:auto;flex:1 1 auto;min-width:0;justify-content:flex-end}
+  .paint-cut{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:#fff;
+             font-size:13px;font-weight:700;color:var(--ink-2);cursor:pointer;padding:0}
+  .paint-cut.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .paint-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:#fff;
+           font-size:17px;line-height:1;cursor:pointer;margin-left:auto}
+  .paint-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+  #paintCanvas{max-width:100%;max-height:100%;width:auto;height:auto;background:#fff;border-radius:8px;
+               box-shadow:0 4px 18px rgba(0,0,0,.12);touch-action:none;cursor:crosshair}
+  .paint-note{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;
+              background:rgba(255,255,255,.9);font-size:14px;color:var(--ink-2);text-align:center;line-height:1.7}
+  .paint-note.on{display:flex}
+  .paint-bar{flex:none;background:#fff;border-top:1px solid var(--border);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+  .paint-inner{max-width:600px;margin:0 auto}
+  .paint-tools{display:flex;gap:6px;margin-bottom:8px}
+  .pt{flex:1 1 0;min-width:0;height:52px;border-radius:12px;border:1px solid var(--border);background:#fff;
+      font-size:11px;font-weight:700;color:var(--ink-2);display:flex;flex-direction:column;align-items:center;
+      justify-content:center;gap:1px;padding:0 2px;cursor:pointer;line-height:1.15;word-break:keep-all}
+  .pt i{font-style:normal;font-size:16px;line-height:1}
+  .pt.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .paint-colors{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:8px}
+  .sw{aspect-ratio:1/1;border-radius:50%;border:2px solid rgba(61,43,31,.18);background:var(--c,#fff);
+      padding:0;min-width:44px;min-height:44px;cursor:pointer}
+  .sw.on{border-color:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+  .paint-sizes{display:flex;gap:7px;margin-bottom:8px}
+  .ps{flex:1;height:40px;border-radius:10px;border:1px solid var(--border);background:#fff;display:flex;
+      align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .ps span{display:block;background:var(--ink);border-radius:50%}
+  .ps.on{background:var(--ink);border-color:var(--ink)}
+  .ps.on span{background:#fff}
+  .paint-hint{font-size:11.5px;color:var(--ink-3);margin-bottom:6px;text-align:center;line-height:1.4}
+  .paint-acts{display:flex;gap:8px}
+  .paint-save{flex:2 1 0;height:52px;border:none;border-radius:100px;background:var(--accent);color:#fff;
+              font-size:15px;font-weight:700;cursor:pointer}
+  .paint-close2{flex:1 1 0;height:52px;border-radius:100px;border:1px solid var(--border);background:#fff;
+                font-size:15px;font-weight:700;cursor:pointer}
+  .paint-save:active,.paint-close2:active{transform:translateY(1px)}
+  @media (min-width:600px){
+    .paint-colors{grid-template-columns:repeat(12,1fr)}
+    .pt{flex-direction:row;gap:5px;font-size:13px;height:48px}
+    .pt i{font-size:17px}
+  }
+  @media print{.paint{display:none!important}}
 
   /* Ctrl+P 로는 아무것도 인쇄되지 않는다 — 도안은 장마다 [인쇄] 버튼(3초 게이트)으로만 나간다.
      (게이트를 거친 인쇄는 숨은 iframe 문서 안에서 이뤄지므로 이 규칙과 무관하다) */
@@ -389,6 +440,368 @@ function copyShare(){
 `;
 
 /**
+ * 화면에서 색칠 · 풀어보기 — 마크업
+ * @param {'color'|'draw'} mode
+ */
+function paintHtml(mode) {
+  const draw = mode === 'draw';
+  const label = draw ? '화면에서 풀어보기' : '화면에서 색칠하기';
+  return `<!-- ${label} — 어르신·아이도 한눈에 쓸 수 있게 화면을 가득 채우는 판 -->
+<div class="paint" id="paintModal" aria-hidden="true" role="dialog" aria-label="${label}">
+  <div class="paint-head">
+    <span class="paint-name">${draw ? '✏️' : '🎨'} ${label}</span>
+    <div class="paint-cuts" id="paintCuts"></div>
+    <button class="paint-x" type="button" onclick="closePaint()" aria-label="닫기">✕</button>
+  </div>
+  <div class="paint-stage">
+    <canvas id="paintCanvas" width="560" height="792" aria-label="${draw ? '풀이하는 그림' : '색칠하는 그림'}"></canvas>
+    <div class="paint-note" id="paintNote">그림을 불러오는 중이에요…</div>
+  </div>
+  <div class="paint-bar"><div class="paint-inner">
+    <p class="paint-hint">${draw ? '색을 고르고 화면에 손가락으로 그어 보세요' : '색을 고르고 그림 안을 톡 누르면 칠해져요'}</p>
+    <div class="paint-tools">
+      ${draw
+        ? ''
+        : '<button class="pt on" type="button" data-tool="fill"><i>🪣</i>페인트통</button>'}
+      <button class="pt${draw ? ' on' : ''}" type="button" data-tool="pen"><i>✏️</i>펜</button>
+      <button class="pt" type="button" data-tool="erase"><i>🧽</i>지우개</button>
+      <button class="pt" type="button" onclick="paintUndo()"><i>↩️</i>되돌리기</button>
+      <button class="pt" type="button" onclick="paintReset()"><i>🔄</i>처음부터</button>
+    </div>
+    <div class="paint-colors" id="paintColors"></div>
+    ${draw ? '<div class="paint-sizes" id="paintSizes"></div>' : ''}
+    <div class="paint-acts">
+      <button class="paint-save" type="button" onclick="paintSave()">⬇ 그림 저장</button>
+      <button class="paint-close2" type="button" onclick="closePaint()">닫기</button>
+    </div>
+  </div></div>
+</div>`;
+}
+
+/**
+ * 화면에서 색칠 · 풀어보기 — 스크립트
+ *
+ * - 페인트통은 webpaint.mjs 의 함수 **소스를 그대로 인라인**해 테스트한 구현을 쓴다.
+ * - 선화(base)와 색칠 레이어(layer)를 나누고, 화면에는 base 위에 layer 를 multiply 로 얹는다.
+ *   그래서 검은 선은 어떤 색을 칠해도 선명하게 남고(검정×색=검정), 경계 회색은 조금 어두운
+ *   같은 색이 되어 흰 테가 남지 않는다.
+ * - 되돌리기는 레이어 스냅샷 12단계. "처음부터"도 되돌릴 수 있다.
+ * - 칠한 상태는 localStorage 에 자동 저장해 창을 닫았다 열어도 이어진다(도안·컷마다 따로).
+ * - 그림 저장은 지금 칠한 그대로의 PNG. 인쇄·다운로드와 달리 후원 게이트를 두지 않는다
+ *   (저해상 썸네일 위에 칠한 결과물이라 고화질 원본을 대신하지 못한다).
+ */
+function paintScript(mode) {
+  const draw = mode === 'draw';
+  /* 팔레트: 팝업 없이 화면 아래에 큰 동그라미로 바로 노출(기본 원색 + 살구 + 파스텔 연분홍·하늘·연두) */
+  const palette = draw
+    ? [['#2b2b2b', '검정'], ['#e23b2e', '빨강'], ['#2f6fd0', '파랑'], ['#2f9e5a', '초록']]
+    : [
+        ['#e23b2e', '빨강'], ['#f0801f', '주황'], ['#f5c518', '노랑'], ['#8cc63f', '연두'],
+        ['#2f9e5a', '초록'], ['#5ec8e8', '하늘'], ['#2f6fd0', '파랑'], ['#8557c8', '보라'],
+        ['#f7a8c4', '연분홍'], ['#f9c9a6', '살구'], ['#8a5a3b', '갈색'], ['#fffdf5', '아이보리'],
+      ];
+  const sizes = [[5, '가늘게'], [9, '보통'], [14, '굵게']];
+  return `
+/* ── 화면에서 ${draw ? '풀어보기' : '색칠하기'} ── */
+var hexToRgb=${hexToRgb.toString()};
+var floodFillPaint=${floodFillPaint.toString()};
+var PAINT_PALETTE=${JSON.stringify(palette)};
+var PAINT_SIZES=${JSON.stringify(sizes)};
+var PAINT_ID=SHEET_DATA.id||'sheet';
+var PAINT={mode:'${draw ? 'draw' : 'color'}',idx:-1,tool:'${draw ? 'pen' : 'fill'}',color:PAINT_PALETTE[0][0],
+           size:${draw ? 9 : 12},ready:false,noPixel:false,done:false,
+           cv:null,ctx:null,base:null,bctx:null,layer:null,lctx:null,baseData:null,
+           stack:[],drawing:false,last:null,saveTimer:null};
+
+function paintEl(id){return document.getElementById(id)}
+function paintBuild(){
+  var cv=paintEl('paintCanvas'); if(!cv)return;
+  PAINT.cv=cv; PAINT.ctx=cv.getContext('2d');
+  PAINT.base=document.createElement('canvas'); PAINT.bctx=PAINT.base.getContext('2d');
+  PAINT.layer=document.createElement('canvas'); PAINT.lctx=PAINT.layer.getContext('2d');
+
+  var box=paintEl('paintColors'),html='',i;
+  for(i=0;i<PAINT_PALETTE.length;i++){
+    html+='<button class="sw'+(i===0?' on':'')+'" type="button" data-color="'+PAINT_PALETTE[i][0]+'" style="--c:'+PAINT_PALETTE[i][0]+'" aria-label="'+PAINT_PALETTE[i][1]+'" title="'+PAINT_PALETTE[i][1]+'"></button>';
+  }
+  box.innerHTML=html;
+  box.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.sw'):null; if(!b)return;
+    paintColor(b.getAttribute('data-color'));
+  });
+
+  var sbox=paintEl('paintSizes');
+  if(sbox){
+    var sh='';
+    for(i=0;i<PAINT_SIZES.length;i++){
+      var d=PAINT_SIZES[i][0];
+      sh+='<button class="ps'+(d===PAINT.size?' on':'')+'" type="button" data-size="'+d+'" aria-label="'+PAINT_SIZES[i][1]+'">'
+        +'<span style="width:'+d+'px;height:'+d+'px"></span></button>';
+    }
+    sbox.innerHTML=sh;
+    sbox.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('.ps'):null; if(!b)return;
+      paintSize(+b.getAttribute('data-size'));
+    });
+  }
+
+  var tools=document.querySelectorAll('.pt[data-tool]');
+  for(i=0;i<tools.length;i++){
+    tools[i].addEventListener('click',function(e){
+      paintTool(e.currentTarget.getAttribute('data-tool'));
+    });
+  }
+  cv.addEventListener('pointerdown',paintDown);
+  cv.addEventListener('pointermove',paintMove);
+  cv.addEventListener('pointerup',paintUp);
+  cv.addEventListener('pointercancel',paintUp);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closePaint()});
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&PAINT.ready)paintStore()});
+  window.addEventListener('pagehide',function(){if(PAINT.ready)paintStore()});
+}
+
+function paintTool(t){
+  if(!t)return;
+  PAINT.tool=t;
+  var bs=document.querySelectorAll('.pt[data-tool]'),i;
+  for(i=0;i<bs.length;i++){if(bs[i].getAttribute('data-tool')===t)bs[i].classList.add('on');else bs[i].classList.remove('on')}
+}
+function paintColor(c){
+  if(!c)return;
+  PAINT.color=c;
+  var bs=document.querySelectorAll('.sw'),i;
+  for(i=0;i<bs.length;i++){if(bs[i].getAttribute('data-color')===c)bs[i].classList.add('on');else bs[i].classList.remove('on')}
+  if(PAINT.tool==='erase')paintTool('${draw ? 'pen' : 'fill'}');
+}
+function paintSize(d){
+  if(!d)return;
+  PAINT.size=d;
+  var bs=document.querySelectorAll('.ps'),i;
+  for(i=0;i<bs.length;i++){if(+bs[i].getAttribute('data-size')===d)bs[i].classList.add('on');else bs[i].classList.remove('on')}
+  if(PAINT.tool==='erase')paintTool('pen');
+}
+
+function openPaint(idx){
+  if(!PAINT.cv)paintBuild();
+  var m=paintEl('paintModal'); if(!m)return;
+  m.classList.add('open'); m.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  paintGo(idx||0);
+}
+function closePaint(){
+  var m=paintEl('paintModal'); if(!m||!m.classList.contains('open'))return;
+  if(PAINT.ready)paintStore();
+  m.classList.remove('open'); m.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+  PAINT.ready=false; PAINT.stack=[];
+}
+function paintGo(i){
+  var n=PV.length; i=Math.max(0,Math.min(n-1,i|0));
+  if(PAINT.ready&&i===PAINT.idx)return;
+  if(PAINT.ready)paintStore();
+  PAINT.idx=i; PAINT.ready=false; PAINT.stack=[]; PAINT.baseData=null;
+  paintCuts(); paintLoad(i);
+}
+function paintCuts(){
+  var box=paintEl('paintCuts'); if(!box)return;
+  if(PV.length<2){box.style.display='none';return}
+  box.style.display='flex';
+  var h='',i;
+  for(i=0;i<PV.length;i++)h+='<button class="paint-cut'+(i===PAINT.idx?' on':'')+'" type="button" data-cut="'+i+'" aria-label="'+(i+1)+'번째 컷">'+(i+1)+'</button>';
+  box.innerHTML=h;
+  if(!box.getAttribute('data-wired')){
+    box.setAttribute('data-wired','1');
+    box.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('.paint-cut'):null; if(!b)return;
+      paintGo(+b.getAttribute('data-cut'));
+    });
+  }
+}
+
+function paintLoad(i){
+  var note=paintEl('paintNote');
+  if(note){note.className='paint-note on';note.textContent='그림을 불러오는 중이에요…'}
+  var url=PV[i];
+  var im=new Image();
+  /* Cloudinary(res.cloudinary.com)는 Access-Control-Allow-Origin: * 를 내려주므로
+     crossOrigin 을 걸면 캔버스에서 픽셀을 읽어(페인트통) 저장할 수 있다. */
+  im.crossOrigin='anonymous';
+  im.onload=function(){paintSetup(im,false)};
+  im.onerror=function(){
+    /* 혹시 CORS 가 막히면 그림은 그리고 펜·지우개만 쓰게 한다(읽기만 막힌다) */
+    var im2=new Image();
+    im2.onload=function(){paintSetup(im2,true)};
+    im2.onerror=function(){if(note)note.textContent='그림을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'};
+    im2.src=url;
+  };
+  im.src=url;
+}
+function paintSetup(im,noPixel){
+  var w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;
+  var cv=PAINT.cv;
+  if(!w||!h){return}
+  cv.width=w; cv.height=h;
+  PAINT.base.width=w; PAINT.base.height=h;
+  PAINT.layer.width=w; PAINT.layer.height=h;
+  PAINT.bctx.setTransform(1,0,0,1,0,0);
+  PAINT.bctx.clearRect(0,0,w,h);
+  PAINT.bctx.drawImage(im,0,0,w,h);
+  PAINT.lctx.setTransform(1,0,0,1,0,0);
+  PAINT.lctx.clearRect(0,0,w,h);
+  PAINT.noPixel=!!noPixel; PAINT.baseData=null; PAINT.stack=[];
+  PAINT.ready=true;
+  paintSync();
+  var note=paintEl('paintNote'); if(note)note.className='paint-note';
+  if(noPixel)paintTool('pen');
+  paintRestore();
+}
+
+/* 화면 = 원본 선화 위에 색칠 레이어. 색칠 모드는 multiply 라 선이 살아 있다. */
+function paintSync(){
+  if(!PAINT.ready)return;
+  var c=PAINT.ctx,cv=PAINT.cv;
+  c.setTransform(1,0,0,1,0,0);
+  c.globalCompositeOperation='source-over';
+  c.clearRect(0,0,cv.width,cv.height);
+  c.drawImage(PAINT.base,0,0);
+  c.globalCompositeOperation=(PAINT.mode==='draw')?'source-over':'multiply';
+  c.drawImage(PAINT.layer,0,0);
+  c.globalCompositeOperation='source-over';
+}
+
+function paintPos(e){
+  var cv=PAINT.cv,r=cv.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*cv.width/Math.max(1,r.width),
+          y:(e.clientY-r.top)*cv.height/Math.max(1,r.height)};
+}
+function paintDown(e){
+  if(!PAINT.ready)return;
+  if(e.pointerType==='mouse'&&e.button)return;
+  e.preventDefault();
+  var p=paintPos(e);
+  if(PAINT.tool==='fill'){
+    if(PAINT.noPixel){toast('이 그림은 페인트통을 쓸 수 없어요. 펜으로 칠해 주세요');return}
+    paintFillAt(p.x,p.y); return;
+  }
+  PAINT.drawing=true; PAINT.last=p;
+  paintPush();
+  paintStroke(p,p);
+  try{PAINT.cv.setPointerCapture(e.pointerId)}catch(err){}
+}
+function paintMove(e){
+  if(!PAINT.drawing)return;
+  e.preventDefault();
+  var p=paintPos(e);
+  paintStroke(PAINT.last,p);
+  PAINT.last=p;
+}
+function paintUp(){
+  if(!PAINT.drawing)return;
+  PAINT.drawing=false;
+  paintSync(); paintStoreSoon();
+}
+function paintStroke(a,b){
+  var l=PAINT.lctx,k=PAINT.cv.width/560;
+  l.lineCap='round'; l.lineJoin='round';
+  if(PAINT.tool==='erase'){
+    l.globalCompositeOperation='destination-out';
+    l.strokeStyle='#000'; l.lineWidth=PAINT.size*2.6*k;
+  }else{
+    l.globalCompositeOperation='source-over';
+    l.strokeStyle=PAINT.color; l.lineWidth=PAINT.size*k;
+  }
+  l.beginPath(); l.moveTo(a.x,a.y); l.lineTo(b.x,b.y); l.stroke();
+  l.globalCompositeOperation='source-over';
+  paintSync();
+}
+function paintFillAt(px,py){
+  var w=PAINT.cv.width,h=PAINT.cv.height;
+  try{
+    if(!PAINT.baseData)PAINT.baseData=PAINT.bctx.getImageData(0,0,w,h).data;
+    var img=PAINT.lctx.getImageData(0,0,w,h);
+    var ok=floodFillPaint(img.data,PAINT.baseData,w,h,Math.round(px),Math.round(py),hexToRgb(PAINT.color),
+                          {lineLum:150,edgeLum:60,search:5});
+    if(!ok){toast('여기는 칠할 수 없어요. 흰 곳을 눌러 주세요');return}
+    paintPush();
+    PAINT.lctx.putImageData(img,0,0);
+    paintSync(); paintStoreSoon();
+  }catch(err){
+    PAINT.noPixel=true; paintTool('pen');
+    toast('이 그림은 페인트통을 쓸 수 없어요. 펜으로 칠해 주세요');
+  }
+}
+
+function paintPush(){
+  if(!PAINT.ready)return;
+  try{
+    PAINT.stack.push(PAINT.lctx.getImageData(0,0,PAINT.cv.width,PAINT.cv.height));
+    while(PAINT.stack.length>12)PAINT.stack.shift();
+  }catch(err){}
+}
+function paintUndo(){
+  if(!PAINT.ready){return}
+  var img=PAINT.stack.pop();
+  if(!img){toast('되돌릴 것이 없어요');return}
+  PAINT.lctx.putImageData(img,0,0);
+  paintSync(); paintStoreSoon();
+}
+function paintReset(){
+  if(!PAINT.ready)return;
+  paintPush();
+  PAINT.lctx.clearRect(0,0,PAINT.cv.width,PAINT.cv.height);
+  paintSync(); paintStoreSoon();
+  toast('처음부터 다시 칠할 수 있어요');
+}
+
+/* 컷·도안마다 따로 임시 저장 — 창을 닫았다 열어도 이어진다 */
+function paintKey(){return 'cu:paint:'+PAINT_ID+':'+PAINT.mode+':'+PAINT.idx}
+function paintStoreSoon(){clearTimeout(PAINT.saveTimer);PAINT.saveTimer=setTimeout(paintStore,600)}
+function paintStore(){
+  if(!PAINT.ready||!PAINT.layer)return;
+  try{
+    var url=PAINT.layer.toDataURL('image/png');
+    var list=[];
+    try{list=JSON.parse(localStorage.getItem('cu:paint:list')||'[]')}catch(e){list=[]}
+    if(!(list instanceof Array))list=[];
+    var k=paintKey();
+    var out=[];
+    for(var i=0;i<list.length;i++)if(list[i]!==k)out.push(list[i]);
+    out.push(k);
+    while(out.length>8){try{localStorage.removeItem(out.shift())}catch(e){}}
+    localStorage.setItem(k,url);
+    localStorage.setItem('cu:paint:list',JSON.stringify(out));
+  }catch(e){}
+}
+function paintRestore(){
+  var url=null;
+  try{url=localStorage.getItem(paintKey())}catch(e){url=null}
+  if(!url)return;
+  var im=new Image();
+  im.onload=function(){
+    if(!PAINT.ready)return;
+    PAINT.lctx.clearRect(0,0,PAINT.cv.width,PAINT.cv.height);
+    PAINT.lctx.drawImage(im,0,0,PAINT.cv.width,PAINT.cv.height);
+    paintSync();
+    toast('지난번에 칠하던 그림을 이어서 불러왔어요');
+  };
+  im.src=url;
+}
+
+/* 그림 저장 — 지금 칠한 그대로의 PNG */
+function paintSave(){
+  if(!PAINT.ready){toast('잠시만요, 그림을 불러오는 중이에요');return}
+  var url;
+  try{url=PAINT.cv.toDataURL('image/png')}catch(err){toast('이 그림은 저장할 수 없어요');return}
+  var a=document.createElement('a');
+  a.href=url;
+  a.download=PAINT_ID+'-'+(PAINT.idx+1)+(PAINT.mode==='draw'?'-풀이':'-색칠')+'.png';
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('그림을 저장했어요. 사진첩·다운로드에서 확인해 보세요');
+}
+`;
+}
+
+/**
  * /p/<id> — 검색·SNS에서 바로 들어온 방문자가 그 자리에서 인쇄·저장·공유까지 하는 상세 페이지.
  * @param {object} it   enrich()를 거친 항목(url·pages[].preview/print/download/small·shareText 포함)
  * @param {object} opts seo(미리 계산한 SEO 묶음), related(관련 도안), site
@@ -406,10 +819,13 @@ export function richPage(it, { seo, related = [], site } = {}) {
   const foldCardSize = (foldSpec.match(/(\d+)\s*×\s*(\d+)\s*mm/) || [, '130', '190']).slice(1, 3).join(' × ');
 
   const land = !!((it.postcard && !it.boarding) || it.landscape || (fold && !foldPortrait));  // A4 가로 한 장을 그대로 쓰는 카드·색칠 엽서
+  /* 화면에서 직접 칠하기(색칠도안) · 풀어보기(두뇌놀이) — 카드·캘린더·스티커판은 해당 없음 */
+  const paintMode = it.mainCategory === MAIN.COLOR ? 'color' : it.mainCategory === MAIN.BRAIN ? 'draw' : '';
   const pages = it.pages.map((pg, i) => ({ ...pg, n: Number(pg.n) || i + 1, small: pg.small || pg.preview }));
 
   /* 화면에 쓰는 것은 제목·주소·장 번호뿐. 인쇄·저장용 고화질 주소는 아래 RES(base64)에만 들어간다. */
   const sheetData = {
+    id: it.id,
     title: it.title,
     url: it.url,
     sheets: pages.map((pg) => ({ n: pg.n })),
@@ -439,14 +855,25 @@ export function richPage(it, { seo, related = [], site } = {}) {
     it.difficulty ? `<li>난이도 ${difficultyDots(it.difficulty)}</li>` : '',
   ].filter(Boolean).join('\n      ');
 
+  const paintBtn = paintMode
+    ? `<button class="btn btn-ghost wide" type="button" onclick="openPaint(0)">${paintMode === 'draw' ? '✏️ 화면에서 풀어보기' : '🎨 화면에서 색칠하기'}</button>`
+    : '';
+
   const acts = it.cardSet
     ? `<button class="btn btn-primary wide" type="button" onclick="askSetPdf()">📄 ${pages.length > 1 ? `A4 PDF ${pages.length}장 한 번에 받기` : 'A4 PDF 1장 받기'}</button>
         <button class="btn btn-ghost half" type="button" onclick="copyShare()">🔗 링크 복사</button>`
     : series
-      ? `<button class="btn btn-ghost" type="button" onclick="copyShare()">🔗 링크 복사</button>`
+      ? `<button class="btn btn-ghost" type="button" onclick="copyShare()">🔗 링크 복사</button>${paintBtn}`
       : `<button class="btn btn-primary wide" type="button" onclick="askPrint(1)">🖨 A4로 인쇄</button>
+        ${paintBtn}
         <button class="btn btn-ghost half" type="button" onclick="askDownload(1)">⬇ 다운로드</button>
         <button class="btn btn-ghost half" type="button" onclick="copyShare()">🔗 링크 복사</button>`;
+
+  const paintNote = paintMode
+    ? paintMode === 'draw'
+      ? `<b>화면에서 풀어보기</b>를 누르면 손가락으로 미로·짝을 바로 그어 보고, <b>그림 저장</b>으로 결과를 PNG로 받을 수 있어요. `
+      : `<b>화면에서 색칠하기</b>를 누르면 프린트 없이 손가락으로 칠하고, <b>그림 저장</b>으로 완성한 그림을 PNG로 받을 수 있어요(창을 닫아도 칠하던 그림이 남아 있어요). `
+    : '';
 
   const actsNote = it.cardSet
     ? it.calendar
@@ -472,7 +899,7 @@ export function richPage(it, { seo, related = [], site } = {}) {
     ? `<section class="sheets" id="sheets">
     <h2>수록된 도안 <span class="cnt">${pages.length}장</span></h2>
     <ol class="grid">
-${pages.map((pg, i) => sheetHtml(it, pg, i)).join('\n')}
+${pages.map((pg, i) => sheetHtml(it, pg, i, paintMode)).join('\n')}
     </ol>
   </section>`
     : `<section class="sheets" id="sheets">
@@ -528,7 +955,7 @@ ${pages.map((pg, i) => sheetHtml(it, pg, i)).join('\n')}
   <div class="acts">
     ${acts}
   </div>
-  <p class="acts-note">${actsNote}</p>
+  <p class="acts-note">${paintNote}${actsNote}</p>
 
   ${gallery}
 
@@ -592,6 +1019,8 @@ ${pages.map((pg, i) => sheetHtml(it, pg, i)).join('\n')}
   </div>
 </div>
 
+${paintMode ? paintHtml(paintMode) : ''}
+
 <noscript>
   <style>.acts,.acts-note,.mini-acts{display:none!important}</style>
   <p style="padding:0 18px 24px;font-size:13px;color:#8a7860">브라우저에서 자바스크립트를 켜면 인쇄·저장 버튼을 쓸 수 있어요.</p>
@@ -603,6 +1032,7 @@ const PV=${jsonSafe(previews)};
 const RES="${RES_B64}";
 const A4LANDSCAPE=${land ? 'true' : 'false'};
 ${SCRIPT}
+${paintMode ? paintScript(paintMode) : ''}
 </script>
 </body></html>`;
 }
