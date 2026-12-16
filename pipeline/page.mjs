@@ -703,14 +703,17 @@ function paintUp(){
 function paintStroke(a,b){
   var l=PAINT.lctx,k=PAINT.cv.width/560;
   l.lineCap='round'; l.lineJoin='round';
-  if(PAINT.tool==='erase'){
-    l.globalCompositeOperation='destination-out';
-    l.strokeStyle='#000'; l.lineWidth=PAINT.size*2.6*k;
+  var erase=(PAINT.tool==='erase');
+  var wd=erase?PAINT.size*2.6*k:PAINT.size*k;
+  var col=erase?'#000':PAINT.color;
+  l.globalCompositeOperation=erase?'destination-out':'source-over';
+  l.strokeStyle=col; l.fillStyle=col; l.lineWidth=wd;
+  if(Math.abs(a.x-b.x)<0.5&&Math.abs(a.y-b.y)<0.5){
+    /* 한 점만 톡 눌러도 점이 찍히게 — 길이 0 인 선은 브라우저가 그리지 않는다 */
+    l.beginPath(); l.arc(b.x,b.y,wd/2,0,Math.PI*2); l.fill();
   }else{
-    l.globalCompositeOperation='source-over';
-    l.strokeStyle=PAINT.color; l.lineWidth=PAINT.size*k;
+    l.beginPath(); l.moveTo(a.x,a.y); l.lineTo(b.x,b.y); l.stroke();
   }
-  l.beginPath(); l.moveTo(a.x,a.y); l.lineTo(b.x,b.y); l.stroke();
   l.globalCompositeOperation='source-over';
   paintSync();
 }

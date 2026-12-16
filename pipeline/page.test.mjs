@@ -424,6 +424,13 @@ test('/p 색칠도안: 칠한 그림은 localStorage 에 도안·컷마다 남�
   assert.ok(!/openGate/.test(saveFn), '색칠 그림 저장에 게이트가 걸려 있다');
 });
 
+test('/p 색칠·풀어보기: 한 점만 톡 눌러도 점이 찍힌다(길이 0 선 보정)', () => {
+  const html = render(makeItem());
+  // 길이 0 인 path 는 브라우저가 그리지 않으므로 같은 점이면 원을 채운다
+  assert.match(html, /l\.arc\(b\.x,b\.y,wd\/2,0,Math\.PI\*2\); l\.fill\(\)/);
+  assert.match(html, /Math\.abs\(a\.x-b\.x\)<0\.5&&Math\.abs\(a\.y-b\.y\)<0\.5/);
+});
+
 test('/p 두뇌놀이: 화면에서 풀어보기 + 펜 기본 + 색 4종·굵기', () => {
   const it = makeItem({ id: 'maze-seollal-pouch', type: 'single', pages: 1, mainCategory: MAIN.BRAIN, category: '미로' });
   const html = render(it);
