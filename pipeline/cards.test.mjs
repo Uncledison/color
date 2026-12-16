@@ -24,8 +24,8 @@ const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cards.json'), '
 const raw = DATA.items;
 const ids = raw.map((it) => it.id);
 
-test('카드·편지지 정적 데이터: 254종(4장 세트 68 · 2장 카드 세트 1 · 엽서 120[그중 일반+미니 2장 세트 55 · 보딩패스 8] · 1장 뒤집기 22 · 접이식 13 · 카드+봉투 세트 31), 모두 카드·편지지 대분류', () => {
-  assert.equal(raw.length, 254);
+test('카드·편지지 정적 데이터: 257종(4장 세트 68 · 2장 카드 세트 1 · 엽서 122[그중 일반+미니 2장 세트 56 · 보딩패스 8] · 1장 뒤집기 22 · 접이식 13 · 카드+봉투 세트 32), 모두 카드·편지지 대분류', () => {
+  assert.equal(raw.length, 257);
   const sets = raw.filter((it) => it.type === 'series' && !it.postcard && !it.foldSet);
   const foldSets = raw.filter((it) => it.foldSet);
   const flips = raw.filter((it) => it.type === 'single' && !it.postcard && !it.fold);
@@ -35,9 +35,9 @@ test('카드·편지지 정적 데이터: 254종(4장 세트 68 · 2장 카드 �
   assert.equal(sets.length, 68);
   assert.equal(flips.length, 22);
   assert.equal(folds.length, 13);
-  assert.equal(postcards.length, 120);
-  assert.equal(postSets.length, 55);
-  assert.equal(foldSets.length, 31);
+  assert.equal(postcards.length, 122);
+  assert.equal(postSets.length, 56);
+  assert.equal(foldSets.length, 32);
   for (const it of raw) {
     const norm = normalizeItem(it);
     assert.equal(norm.mainCategory, MAIN.CARD, it.id);
@@ -210,6 +210,7 @@ test('카드·편지지 정적 데이터: 254종(4장 세트 68 · 2장 카드 �
       'postcard-storybook-32-school-morning',
       'postcard-storybook-33-duck-stream',
       'postcard-storybook-34-bicycle-dandelion',
+      'postcard-storybook-35-spring-stream-otter',
     ]
   );
 });
@@ -217,8 +218,10 @@ test('카드·편지지 정적 데이터: 254종(4장 세트 68 · 2장 카드 �
 test('최신순 정렬: 2027-02-06 4종이 맨 위, 그다음 2027-02-05 4종, 그다음 2027-01-29 4종, 그다음 2027-01-28 4종, 그다음 2027-01-27 4종, 그다음 2027-01-26 3종, 그다음 2027-01-25 4종, 그다음 2026-12-06 동화책 스타일 엽서 3종, 그다음 2027-01-24 3종 → 2027-01-23 4종(플립카드·2월 매조 엽서·접는 카드·호숫가 엽서) → 2027-01-22 볼드 라인 4종 → 2027-01-21 볼드 라인 3종 → 12-03 21:40 송학 엽서 세트 → 2027-01-20 볼드 라인 3종 → 2027-01-19 볼드 라인 4종 → 화투 민화 엽서 세트 → 2027-01-18 볼드 라인 3종 → 빈티지 수채화 10종(xmas-60~69) 순', () => {
   const ALL = sortNewestFirst(raw.map(normalizeItem));
   assert.equal(ALL.length, raw.length);
-  // 2026-12-16에 올린 9종(02-22 3종 + 02-23 3종 + 02-24 3종)이 맨 위
-  const NEW6 = ['spring-set-02-spring-greens', 'postcard-cut-31-dandelion-girl',
+  // 2026-12-16~17에 올린 12종(02-22 3종 + 02-23 3종 + 02-24 3종 + 02-25 3종)이 맨 위
+  const NEW6 = ['spring-set-03-fox-hill', 'postcard-cut-32-hedgehog-violet',
+    'postcard-storybook-35-spring-stream-otter',
+    'spring-set-02-spring-greens', 'postcard-cut-31-dandelion-girl',
     'postcard-storybook-34-bicycle-dandelion',
     'spring-set-01-azalea-rabbits', 'postcard-cut-30-rain-cat', 'postcard-storybook-33-duck-stream',
     'school-set-01-graduation-flowers', 'postcard-cut-29-school-books', 'postcard-storybook-32-school-morning'];
