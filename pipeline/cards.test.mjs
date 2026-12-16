@@ -24,8 +24,8 @@ const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cards.json'), '
 const raw = DATA.items;
 const ids = raw.map((it) => it.id);
 
-test('카드·편지지 정적 데이터: 257종(4장 세트 68 · 2장 카드 세트 1 · 엽서 122[그중 일반+미니 2장 세트 56 · 보딩패스 8] · 1장 뒤집기 22 · 접이식 13 · 카드+봉투 세트 32), 모두 카드·편지지 대분류', () => {
-  assert.equal(raw.length, 257);
+test('카드·편지지 정적 데이터: 260종(4장 세트 68 · 2장 카드 세트 1 · 엽서 124[그중 일반+미니 2장 세트 57 · 보딩패스 8] · 1장 뒤집기 22 · 접이식 13 · 카드+봉투 세트 33), 모두 카드·편지지 대분류', () => {
+  assert.equal(raw.length, 260);
   const sets = raw.filter((it) => it.type === 'series' && !it.postcard && !it.foldSet);
   const foldSets = raw.filter((it) => it.foldSet);
   const flips = raw.filter((it) => it.type === 'single' && !it.postcard && !it.fold);
@@ -35,9 +35,9 @@ test('카드·편지지 정적 데이터: 257종(4장 세트 68 · 2장 카드 �
   assert.equal(sets.length, 68);
   assert.equal(flips.length, 22);
   assert.equal(folds.length, 13);
-  assert.equal(postcards.length, 122);
-  assert.equal(postSets.length, 56);
-  assert.equal(foldSets.length, 32);
+  assert.equal(postcards.length, 124);
+  assert.equal(postSets.length, 57);
+  assert.equal(foldSets.length, 33);
   for (const it of raw) {
     const norm = normalizeItem(it);
     assert.equal(norm.mainCategory, MAIN.CARD, it.id);
