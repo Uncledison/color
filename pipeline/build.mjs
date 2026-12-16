@@ -407,7 +407,8 @@ async function main() {
   await fs.copyFile(path.join(ROOT, 'site.webmanifest'), path.join(OUT, 'site.webmanifest'));
   await fs.copyFile(path.join(ROOT, 'sw.js'), path.join(OUT, 'sw.js'));
   // 홈 공유 카드(1200×630) — index.html 의 og:image 가 가리키는 정적 PNG. 공개/ 경로에 같이 올린다.
-  await fs.copyFile(path.join(ROOT, 'og-image.png'), path.join(OUT, 'og-image.png'));
+  // 2026-12-16 교체: 11-29 판(og-image.png)은 크리스마스 구성이라 /og-cover-2027.png 로 새로 만들었다.
+  await fs.copyFile(path.join(ROOT, 'og-cover-2027.png'), path.join(OUT, 'og-cover-2027.png'));
 
   // 4대분류 아이콘(투명 WebP) — 상단 네비·히어로·탭·섹션 제목에서 사용
   const ICON_SRC = path.join(ROOT, 'assets', 'icons');
