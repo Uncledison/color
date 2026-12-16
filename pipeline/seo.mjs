@@ -73,6 +73,7 @@ function cardSeason(it) {
   if (cat === '새 학기' || cat === '졸업') return cat;
   if (tags.includes('새 학기')) return '새 학기';
   if (tags.includes('졸업')) return '졸업';
+  if (cat === '봄' || tags.includes('봄')) return '봄';
   return '크리스마스';
 }
 
