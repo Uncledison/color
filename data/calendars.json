@@ -1032,6 +1032,237 @@
      "download": "/calendars/cal2-2027-diy-03-04/p2-print.jpg"
     }
    ]
+  },
+  {
+   "id": "cal2-2027-color-05-06",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "calendar": true,
+   "landscape": true,
+   "mainCategory": "캘린더",
+   "category": "2027 정미년",
+   "title": "2027 정미년 연등과 단오 캘린더 5~6월",
+   "desc": "마루에서 연등을 만들고 단오날 큰 나무 그네를 타는 2027년 5~6월 캘린더예요. A4 가로 두 장을 인쇄해 한 달에 한 장씩 걸어 두세요.",
+   "tags": [
+    "2027",
+    "캘린더",
+    "달력",
+    "정미년",
+    "양띠",
+    "가정의 달",
+    "어린이날",
+    "부처님오신날",
+    "연등",
+    "단오",
+    "A4 가로"
+   ],
+   "pageCount": 2,
+   "cover": "/calendars/cal2-2027-color-05-06/cover.jpg",
+   "thumb": "/calendars/cal2-2027-color-05-06/thumb.jpg",
+   "og": "/calendars/cal2-2027-color-05-06/og.jpg",
+   "promo": "/calendars/cal2-2027-color-05-06/p1.jpg",
+   "setPdf": "/calendars/cal2-2027-color-05-06/set.pdf",
+   "downloadName": "cal2-2027-color-05-06-a4-2p.pdf",
+   "sizes": "A4 가로 · 2장",
+   "updated": "2026-12-18T04:20:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "5월",
+     "spec": "A4 가로",
+     "story": "5월 1일 노동절, 5월 3일은 대체공휴일, 5월 5일 어린이날, 5월 13일 부처님오신날이 있는 가정의 달입니다. 할머니와 손녀가 마루에서 연등을 만드는 봄날이에요.",
+     "preview": "/calendars/cal2-2027-color-05-06/p1.jpg",
+     "small": "/calendars/cal2-2027-color-05-06/p1.jpg",
+     "print": "/calendars/cal2-2027-color-05-06/p1-print.jpg",
+     "social": "/calendars/cal2-2027-color-05-06/p1.jpg",
+     "download": "/calendars/cal2-2027-color-05-06/p1-print.jpg"
+    },
+    {
+     "n": 2,
+     "name": "6월",
+     "spec": "A4 가로",
+     "story": "6월 6일 현충일이 있는 초여름 달입니다. 단오날 큰 나무 아래 그네를 타는 아이와 지켜보는 어르신을 담았어요.",
+     "preview": "/calendars/cal2-2027-color-05-06/p2.jpg",
+     "small": "/calendars/cal2-2027-color-05-06/p2.jpg",
+     "print": "/calendars/cal2-2027-color-05-06/p2-print.jpg",
+     "social": "/calendars/cal2-2027-color-05-06/p2.jpg",
+     "download": "/calendars/cal2-2027-color-05-06/p2-print.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cal2-2027-color-07-08",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "calendar": true,
+   "landscape": true,
+   "mainCategory": "캘린더",
+   "category": "2027 정미년",
+   "title": "2027 정미년 한여름 수박과 옥수수 캘린더 7~8월",
+   "desc": "마루 그늘에서 수박을 나누고 마당에서 옥수수를 삶는 2027년 7~8월 캘린더예요. A4 가로 두 장을 인쇄해 한 달에 한 장씩 걸어 두세요.",
+   "tags": [
+    "2027",
+    "캘린더",
+    "달력",
+    "정미년",
+    "한여름",
+    "수박",
+    "제헌절",
+    "광복절",
+    "옥수수",
+    "A4 가로"
+   ],
+   "pageCount": 2,
+   "cover": "/calendars/cal2-2027-color-07-08/cover.jpg",
+   "thumb": "/calendars/cal2-2027-color-07-08/thumb.jpg",
+   "og": "/calendars/cal2-2027-color-07-08/og.jpg",
+   "promo": "/calendars/cal2-2027-color-07-08/p1.jpg",
+   "setPdf": "/calendars/cal2-2027-color-07-08/set.pdf",
+   "downloadName": "cal2-2027-color-07-08-a4-2p.pdf",
+   "sizes": "A4 가로 · 2장",
+   "updated": "2026-12-18T04:20:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "7월",
+     "spec": "A4 가로",
+     "story": "7월 17일 제헌절이 있고 7월 19일은 대체공휴일입니다. 마루 그늘에 둘러앉아 수박을 나눠 먹는 한여름 오후를 담았어요.",
+     "preview": "/calendars/cal2-2027-color-07-08/p1.jpg",
+     "small": "/calendars/cal2-2027-color-07-08/p1.jpg",
+     "print": "/calendars/cal2-2027-color-07-08/p1-print.jpg",
+     "social": "/calendars/cal2-2027-color-07-08/p1.jpg",
+     "download": "/calendars/cal2-2027-color-07-08/p1-print.jpg"
+    },
+    {
+     "n": 2,
+     "name": "8월",
+     "spec": "A4 가로",
+     "story": "8월 15일 광복절이 있고 8월 16일은 대체공휴일입니다. 마당에서 옥수수를 삶아 나눠 먹는 여름의 끝 달이에요.",
+     "preview": "/calendars/cal2-2027-color-07-08/p2.jpg",
+     "small": "/calendars/cal2-2027-color-07-08/p2.jpg",
+     "print": "/calendars/cal2-2027-color-07-08/p2-print.jpg",
+     "social": "/calendars/cal2-2027-color-07-08/p2.jpg",
+     "download": "/calendars/cal2-2027-color-07-08/p2-print.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cal2-2027-diy-05-06",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "calendar": true,
+   "landscape": true,
+   "mainCategory": "캘린더",
+   "category": "2027 정미년",
+   "title": "2027 정미년 연등과 단오 색칠 캘린더 5~6월",
+   "desc": "연등을 든 아이와 그네 타는 아이를 직접 색칠해 나만의 2027년 5~6월 달력을 만드는 도안이에요. 왼쪽 그림을 색칠하고 오른쪽 날짜 칸에 기념일과 메모를 적어 보세요.",
+   "tags": [
+    "2027",
+    "캘린더",
+    "달력",
+    "색칠도안",
+    "색칠공부",
+    "정미년",
+    "어린이날",
+    "연등",
+    "단오",
+    "DIY",
+    "A4 가로"
+   ],
+   "pageCount": 2,
+   "cover": "/calendars/cal2-2027-diy-05-06/cover.jpg",
+   "thumb": "/calendars/cal2-2027-diy-05-06/thumb.jpg",
+   "og": "/calendars/cal2-2027-diy-05-06/og.jpg",
+   "promo": "/calendars/cal2-2027-diy-05-06/p1.jpg",
+   "setPdf": "/calendars/cal2-2027-diy-05-06/set.pdf",
+   "downloadName": "cal2-2027-diy-05-06-a4-2p.pdf",
+   "sizes": "A4 가로 · 2장",
+   "updated": "2026-12-18T04:20:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "5월",
+     "spec": "A4 가로",
+     "story": "5월 1일 노동절, 5월 3일은 대체공휴일, 5월 5일 어린이날, 5월 13일 부처님오신날이 있는 가정의 달입니다. 연등을 든 아이를 색칠하고 가정의 달 계획을 적어 보세요.",
+     "preview": "/calendars/cal2-2027-diy-05-06/p1.jpg",
+     "small": "/calendars/cal2-2027-diy-05-06/p1.jpg",
+     "print": "/calendars/cal2-2027-diy-05-06/p1-print.jpg",
+     "social": "/calendars/cal2-2027-diy-05-06/p1.jpg",
+     "download": "/calendars/cal2-2027-diy-05-06/p1-print.jpg"
+    },
+    {
+     "n": 2,
+     "name": "6월",
+     "spec": "A4 가로",
+     "story": "6월 6일 현충일이 있는 초여름 달입니다. 그네 타는 아이를 색칠하고 단오날 놀이 계획을 적어 보세요.",
+     "preview": "/calendars/cal2-2027-diy-05-06/p2.jpg",
+     "small": "/calendars/cal2-2027-diy-05-06/p2.jpg",
+     "print": "/calendars/cal2-2027-diy-05-06/p2-print.jpg",
+     "social": "/calendars/cal2-2027-diy-05-06/p2.jpg",
+     "download": "/calendars/cal2-2027-diy-05-06/p2-print.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cal2-2027-diy-07-08",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "calendar": true,
+   "landscape": true,
+   "mainCategory": "캘린더",
+   "category": "2027 정미년",
+   "title": "2027 정미년 한여름 수박과 옥수수 색칠 캘린더 7~8월",
+   "desc": "수박을 먹는 아이와 옥수수를 든 아이를 직접 색칠해 나만의 2027년 7~8월 달력을 만드는 도안이에요. 왼쪽 그림을 색칠하고 오른쪽 날짜 칸에 메모를 적어 보세요.",
+   "tags": [
+    "2027",
+    "캘린더",
+    "달력",
+    "색칠도안",
+    "색칠공부",
+    "정미년",
+    "여름방학",
+    "수박",
+    "옥수수",
+    "DIY",
+    "A4 가로"
+   ],
+   "pageCount": 2,
+   "cover": "/calendars/cal2-2027-diy-07-08/cover.jpg",
+   "thumb": "/calendars/cal2-2027-diy-07-08/thumb.jpg",
+   "og": "/calendars/cal2-2027-diy-07-08/og.jpg",
+   "promo": "/calendars/cal2-2027-diy-07-08/p1.jpg",
+   "setPdf": "/calendars/cal2-2027-diy-07-08/set.pdf",
+   "downloadName": "cal2-2027-diy-07-08-a4-2p.pdf",
+   "sizes": "A4 가로 · 2장",
+   "updated": "2026-12-18T04:20:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "7월",
+     "spec": "A4 가로",
+     "story": "7월 17일 제헌절이 있고 7월 19일은 대체공휴일입니다. 수박을 먹는 아이를 색칠하고 여름 방학 계획을 적어 보세요.",
+     "preview": "/calendars/cal2-2027-diy-07-08/p1.jpg",
+     "small": "/calendars/cal2-2027-diy-07-08/p1.jpg",
+     "print": "/calendars/cal2-2027-diy-07-08/p1-print.jpg",
+     "social": "/calendars/cal2-2027-diy-07-08/p1.jpg",
+     "download": "/calendars/cal2-2027-diy-07-08/p1-print.jpg"
+    },
+    {
+     "n": 2,
+     "name": "8월",
+     "spec": "A4 가로",
+     "story": "8월 15일 광복절이 있고 8월 16일은 대체공휴일입니다. 옥수수를 든 아이를 색칠하고 여름 끝 계획을 적어 보세요.",
+     "preview": "/calendars/cal2-2027-diy-07-08/p2.jpg",
+     "small": "/calendars/cal2-2027-diy-07-08/p2.jpg",
+     "print": "/calendars/cal2-2027-diy-07-08/p2-print.jpg",
+     "social": "/calendars/cal2-2027-diy-07-08/p2.jpg",
+     "download": "/calendars/cal2-2027-diy-07-08/p2-print.jpg"
+    }
+   ]
   }
  ]
 }

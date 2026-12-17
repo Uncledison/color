@@ -77,6 +77,9 @@ const SETS = [
   // 2차 세트(2026-12-17) — 1~4월을 두 달씩 나눈 4종
   { months: [1, 2], range: '1~2월', ids: { color: 'cal2-2027-color-01-02', diy: 'cal2-2027-diy-01-02' } },
   { months: [3, 4], range: '3~4월', ids: { color: 'cal2-2027-color-03-04', diy: 'cal2-2027-diy-03-04' } },
+  // 2차 세트 2탄(2026-12-18) — 5~8월을 두 달씩 나눈 4종
+  { months: [5, 6], range: '5~6월', ids: { color: 'cal2-2027-color-05-06', diy: 'cal2-2027-diy-05-06' } },
+  { months: [7, 8], range: '7~8월', ids: { color: 'cal2-2027-color-07-08', diy: 'cal2-2027-diy-07-08' } },
 ];
 
 for (const set of SETS) {
@@ -97,8 +100,8 @@ test('캘린더 대분류: 스티커판 옆 ' + "'캘린더'" + ' 탭', () => {
   assert.equal(normalizeMain('스티커판', '주간 달력'), MAIN.LIFE);
 });
 
-test('캘린더 정적 데이터: 1차 4세트 + 2차 1~4월 2세트 각 완성형·DIY, A4 가로', () => {
-  assert.equal(raw.length, 12);
+test('캘린더 정적 데이터: 1차 4세트 + 2차 1~4월·5~8월 4세트 각 완성형·DIY, A4 가로', () => {
+  assert.equal(raw.length, 16);
   for (const it of raw) {
     const norm = normalizeItem(it);
     const n = it.pages.length;
