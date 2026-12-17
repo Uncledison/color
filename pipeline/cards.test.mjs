@@ -211,6 +211,7 @@ test('카드·편지지 정적 데이터: 260종(4장 세트 68 · 2장 카드 �
       'postcard-storybook-33-duck-stream',
       'postcard-storybook-34-bicycle-dandelion',
       'postcard-storybook-35-spring-stream-otter',
+      'postcard-storybook-36-rainbow-grandma-granddaughter',
     ]
   );
 });
@@ -218,8 +219,10 @@ test('카드·편지지 정적 데이터: 260종(4장 세트 68 · 2장 카드 �
 test('최신순 정렬: 2027-02-06 4종이 맨 위, 그다음 2027-02-05 4종, 그다음 2027-01-29 4종, 그다음 2027-01-28 4종, 그다음 2027-01-27 4종, 그다음 2027-01-26 3종, 그다음 2027-01-25 4종, 그다음 2026-12-06 동화책 스타일 엽서 3종, 그다음 2027-01-24 3종 → 2027-01-23 4종(플립카드·2월 매조 엽서·접는 카드·호숫가 엽서) → 2027-01-22 볼드 라인 4종 → 2027-01-21 볼드 라인 3종 → 12-03 21:40 송학 엽서 세트 → 2027-01-20 볼드 라인 3종 → 2027-01-19 볼드 라인 4종 → 화투 민화 엽서 세트 → 2027-01-18 볼드 라인 3종 → 빈티지 수채화 10종(xmas-60~69) 순', () => {
   const ALL = sortNewestFirst(raw.map(normalizeItem));
   assert.equal(ALL.length, raw.length);
-  // 2026-12-16~17에 올린 12종(02-22 3종 + 02-23 3종 + 02-24 3종 + 02-25 3종)이 맨 위
-  const NEW6 = ['spring-set-03-fox-hill', 'postcard-cut-32-hedgehog-violet',
+  // 2026-12-16~17에 올린 15종(02-22~02-26 각 3종)이 맨 위
+  const NEW6 = ['spring-set-04-park-bench', 'postcard-cut-33-flowerpot-girl',
+    'postcard-storybook-36-rainbow-grandma-granddaughter',
+    'spring-set-03-fox-hill', 'postcard-cut-32-hedgehog-violet',
     'postcard-storybook-35-spring-stream-otter',
     'spring-set-02-spring-greens', 'postcard-cut-31-dandelion-girl',
     'postcard-storybook-34-bicycle-dandelion',
