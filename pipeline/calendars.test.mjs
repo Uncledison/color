@@ -1,7 +1,8 @@
 // pipeline/calendars.test.mjs — 캘린더 정적 데이터(data/calendars.json) 점검
 //
 // 지키려는 것
-// 1) 2027 정미년 캘린더 시리즈(① 1탄 1~4월 · ② 2탄 5~8월 · ③ 3탄 9~12월 · ④ 1~12월 통합본 2종)의
+// 1) 2027 정미년 캘린더 시리즈(① 1탄 1~4월 · ② 2탄 5~8월 · ③ 3탄 9~12월 · ④ 1~12월 통합본 2종,
+//    2차 1~2월·3~4월·5~6월·7~8월·9~10월·11~12월·통합본 2종)의
 //    완성형·DIY 항목이 data/calendars.json 에 있고, 대분류가 '캘린더'로 정규화되며
 //    A4 가로 4장(통합본은 12장) 시리즈로 잡힌다.
 // 2) 달력 날짜가 실제 2027년 월별과 맞는다(1일 시작 요일·마지막 날·공휴일).
@@ -80,6 +81,10 @@ const SETS = [
   // 2차 세트 2탄(2026-12-18) — 5~8월을 두 달씩 나눈 4종
   { months: [5, 6], range: '5~6월', ids: { color: 'cal2-2027-color-05-06', diy: 'cal2-2027-diy-05-06' } },
   { months: [7, 8], range: '7~8월', ids: { color: 'cal2-2027-color-07-08', diy: 'cal2-2027-diy-07-08' } },
+  // 2차 세트 3탄(2026-12-19) — 9~12월을 두 달씩 나눈 4종 + 2차 1~12월 통합본 2종
+  { months: [9, 10], range: '9~10월', ids: { color: 'cal2-2027-color-09-10', diy: 'cal2-2027-diy-09-10' } },
+  { months: [11, 12], range: '11~12월', ids: { color: 'cal2-2027-color-11-12', diy: 'cal2-2027-diy-11-12' } },
+  { months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], range: '1~12월', ids: { color: 'cal2-2027-color-all', diy: 'cal2-2027-diy-all' } },
 ];
 
 for (const set of SETS) {
@@ -100,8 +105,8 @@ test('캘린더 대분류: 스티커판 옆 ' + "'캘린더'" + ' 탭', () => {
   assert.equal(normalizeMain('스티커판', '주간 달력'), MAIN.LIFE);
 });
 
-test('캘린더 정적 데이터: 1차 4세트 + 2차 1~4월·5~8월 4세트 각 완성형·DIY, A4 가로', () => {
-  assert.equal(raw.length, 16);
+test('캘린더 정적 데이터: 1차 4세트 + 2차 1~12월·통합본 세트 각 완성형·DIY, A4 가로', () => {
+  assert.equal(raw.length, 22);
   for (const it of raw) {
     const norm = normalizeItem(it);
     const n = it.pages.length;
