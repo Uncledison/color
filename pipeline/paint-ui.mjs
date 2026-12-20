@@ -26,6 +26,8 @@ const ICON = {
   undo: SVG('<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>'),
   reset: SVG('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'),
   save: SVG('<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/>'),
+  zoomOut: SVG('<path d="M5 12h14"/>'),
+  zoomIn: SVG('<path d="M5 12h14"/><path d="M12 5v14"/>'),
 };
 
 export const PAINT_CSS = `
@@ -47,7 +49,25 @@ export const PAINT_CSS = `
            font-size:17px;line-height:1;cursor:pointer;margin-left:auto}
   .paint-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
   #paintCanvas{max-width:100%;max-height:100%;width:auto;height:auto;background:#fff;border-radius:8px;
-               box-shadow:0 4px 18px rgba(0,0,0,.12);touch-action:none;cursor:crosshair}
+               box-shadow:0 4px 18px rgba(0,0,0,.12);touch-action:none;cursor:crosshair;
+               transform-origin:center center;will-change:transform}
+  /* 한 손 컴팩트 줌 컨트롤 — 그림 오른쪽 아래 모서리에 떠 있는 작은 유리 알약(100% → 300%).
+     컷 번호 줄(.paint-head)·도구줄(.paint-bar) 바깥인 무대 안에 있어 둘을 가리지 않는다.
+     가운데 100% 버튼은 누르면 바로 100% 원위치로 되돌린다. */
+  .paint-zoom{position:absolute;right:10px;bottom:10px;z-index:2;display:flex;align-items:center;gap:1px;padding:3px;
+              border-radius:100px;background:rgba(255,255,255,.9);border:1px solid rgba(61,43,31,.14);
+              box-shadow:0 4px 14px rgba(0,0,0,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+              user-select:none;-webkit-user-select:none}
+  .pz{width:36px;height:36px;border-radius:50%;border:none;background:transparent;color:var(--ink,#3d2b1f);
+      padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation;
+      transition:background .12s,opacity .12s}
+  .pz svg{width:17px;height:17px;display:block}
+  .pz:active{background:rgba(61,43,31,.09)}
+  .pz.off{opacity:.3}
+  .pz-val{min-width:50px;height:36px;border-radius:100px;border:none;background:transparent;color:var(--ink,#3d2b1f);
+          font-size:12px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;padding:0 2px;cursor:pointer;
+          touch-action:manipulation;transition:background .12s}
+  .pz-val:active{background:rgba(61,43,31,.09)}
   .paint-note{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;
               background:rgba(255,255,255,.9);font-size:14px;color:var(--ink-2);text-align:center;line-height:1.7}
   .paint-note.on{display:flex}
@@ -113,6 +133,11 @@ export function paintHtml(mode) {
   </div>
   <div class="paint-stage">
     <canvas id="paintCanvas" width="560" height="792" aria-label="${draw ? '풀이하는 그림' : '색칠하는 그림'}"></canvas>
+    <div class="paint-zoom" id="paintZoom" role="group" aria-label="확대·축소">
+      <button class="pz off" type="button" id="paintZoomOut" onclick="paintZoomStep(-1)" aria-label="축소">${ICON.zoomOut}</button>
+      <button class="pz-val" type="button" id="paintZoomVal" onclick="paintZoomReset()" aria-label="100%로 되돌리기">100%</button>
+      <button class="pz" type="button" id="paintZoomIn" onclick="paintZoomStep(1)" aria-label="확대">${ICON.zoomIn}</button>
+    </div>
     <div class="paint-note" id="paintNote">그림을 불러오는 중이에요…</div>
   </div>
   <div class="paint-bar"><div class="paint-inner">
@@ -169,12 +194,16 @@ var floodFillPaint=${floodFillPaint.toString()};
 var PAINT_PALETTE=${JSON.stringify(palette)};
 var PAINT_PALETTES=${home ? JSON.stringify({ color: paletteColor, draw: paletteDraw }) : 'null'};
 var PAINT_SIZES=${JSON.stringify(sizes)};
+/* 확대는 100%~300% — 버튼은 50%씩 단계로, 핀치는 이 범위 안에서 연속으로 */
+var PAINT_ZOOM_STEPS=[1,1.5,2,2.5,3];
+var PAINT_ZOOM_MIN=1, PAINT_ZOOM_MAX=3;
 var PAINT_ID=${home ? "'home'" : "SHEET_DATA.id||'sheet'"};
 var PAINT_PV=(typeof PV!=='undefined'&&PV)?PV:[];
 var PAINT={mode:'${draw ? 'draw' : 'color'}',idx:-1,tool:'${draw ? 'pen' : 'fill'}',color:PAINT_PALETTE[0][0],
            size:${draw ? 9 : 12},ready:false,noPixel:false,done:false,
            cv:null,ctx:null,base:null,bctx:null,layer:null,lctx:null,baseData:null,
-           stack:[],drawing:false,last:null,saveTimer:null};
+           stack:[],drawing:false,last:null,saveTimer:null,
+           zoom:1,tx:0,ty:0,ptrs:{},pinch:null,tap:null,drawId:null};
 
 function paintEl(id){return document.getElementById(id)}
 function paintBuildColors(){
@@ -228,6 +257,8 @@ function paintBuild(){
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closePaint()});
   document.addEventListener('visibilitychange',function(){if(document.hidden&&PAINT.ready)paintStore()});
   window.addEventListener('pagehide',function(){if(PAINT.ready)paintStore()});
+  /* 화면을 돌리거나 크기가 바뀌면 이동 범위를 다시 맞춘다 */
+  window.addEventListener('resize',function(){if(PAINT.ready)paintZoomSet(PAINT.zoom,PAINT.tx,PAINT.ty)});
 }
 
 function paintTool(t){
@@ -265,6 +296,7 @@ function paintApplyMode(mode){
   var bs=document.querySelectorAll('.ps'),i;
   for(i=0;i<bs.length;i++){if(+bs[i].getAttribute('data-size')===PAINT.size)bs[i].classList.add('on');else bs[i].classList.remove('on')}
   paintTool(d?'pen':'fill');
+  paintZoomReset();
 }
 
 function openPaint(idx){
@@ -282,12 +314,17 @@ function closePaint(){
   var behind=paintEl('modal');
   document.body.style.overflow=(behind&&behind.classList.contains('open'))?'hidden':'';
   PAINT.ready=false; PAINT.stack=[];
+  PAINT.ptrs={}; PAINT.pinch=null; PAINT.tap=null; PAINT.drawing=false; PAINT.drawId=null;
+  paintZoomReset();
 }
 function paintGo(i){
   var n=PAINT_PV.length; i=Math.max(0,Math.min(n-1,i|0));
   if(PAINT.ready&&i===PAINT.idx)return;
   if(PAINT.ready)paintStore();
   PAINT.idx=i; PAINT.ready=false; PAINT.stack=[]; PAINT.baseData=null;
+  /* 컷을 바꾸면 확대·이동은 100% 원위치에서 시작한다 */
+  PAINT.ptrs={}; PAINT.pinch=null; PAINT.tap=null; PAINT.drawing=false; PAINT.drawId=null;
+  paintZoomReset();
   paintCuts(); paintLoad(i);
 }
 function paintCuts(){
@@ -338,6 +375,7 @@ function paintSetup(im,noPixel){
   PAINT.lctx.clearRect(0,0,w,h);
   PAINT.noPixel=!!noPixel; PAINT.baseData=null; PAINT.stack=[];
   PAINT.ready=true;
+  paintZoomReset();
   paintSync();
   var note=paintEl('paintNote'); if(note)note.className='paint-note';
   if(noPixel)paintTool('pen');
@@ -357,35 +395,153 @@ function paintSync(){
   c.globalCompositeOperation='source-over';
 }
 
-function paintPos(e){
+function paintPosXY(clientX,clientY){
   var cv=PAINT.cv,r=cv.getBoundingClientRect();
-  return {x:(e.clientX-r.left)*cv.width/Math.max(1,r.width),
-          y:(e.clientY-r.top)*cv.height/Math.max(1,r.height)};
+  /* transform(확대·이동)이 걸려 있어도 rect 가 화면에 그려진 실제 크기·위치라
+     클릭한 그림 위치에 정확히(오프셋 0) 찍힌다 */
+  return {x:(clientX-r.left)*cv.width/Math.max(1,r.width),
+          y:(clientY-r.top)*cv.height/Math.max(1,r.height)};
+}
+function paintPos(e){return paintPosXY(e.clientX,e.clientY)}
+
+/* ── 확대·축소(100%~300%) + 두 손가락 핀치·이동 ─────────────────────────────
+   - 모양은 CSS transform: translate(tx,ty) scale(zoom) (기준점 = 캔버스 가운데).
+   - 좌표는 늘 getBoundingClientRect() 기준(paintPosXY)이라 확대·이동 상태에서도
+     페인트통·펜·지우개가 손가락 아래 그림에 그대로 찍힌다.
+   - 그림 저장은 캔버스 원본 픽셀(toDataURL)이라 transform 영향을 받지 않는다. */
+function paintZoomMetrics(){
+  var cv=PAINT.cv,st=cv.parentElement||cv;
+  var sr=st.getBoundingClientRect();
+  return {cx:sr.left+sr.width/2,cy:sr.top+sr.height/2,sw:sr.width,sh:sr.height,
+          bw:cv.offsetWidth||cv.width,bh:cv.offsetHeight||cv.height};
+}
+function paintZoomSet(z,tx,ty){
+  var cv=PAINT.cv; if(!cv)return;
+  z=Math.max(PAINT_ZOOM_MIN,Math.min(PAINT_ZOOM_MAX,z));
+  if(!(z>1.0005)){z=1;tx=0;ty=0}
+  else{
+    /* 그림이 무대 밖으로 완전히 도망가지 않게 — 무대보다 큰 쪽은 무대를 항상 덮고,
+       무대보다 작은 쪽은 가운데(t=0)에 둔다. */
+    var m=paintZoomMetrics();
+    var lx=Math.max(0,(m.bw*z-m.sw)/2), ly=Math.max(0,(m.bh*z-m.sh)/2);
+    tx=Math.max(-lx,Math.min(lx,tx)); ty=Math.max(-ly,Math.min(ly,ty));
+  }
+  PAINT.zoom=z; PAINT.tx=tx; PAINT.ty=ty;
+  cv.style.transform='translate('+tx+'px,'+ty+'px) scale('+z+')';
+  var lbl=paintEl('paintZoomVal'); if(lbl)lbl.textContent=Math.round(z*100)+'%';
+  var zo=paintEl('paintZoomOut'), zi=paintEl('paintZoomIn');
+  if(zo)zo.classList.toggle('off',z<=PAINT_ZOOM_MIN+0.001);
+  if(zi)zi.classList.toggle('off',z>=PAINT_ZOOM_MAX-0.001);
+}
+/* 초점(fx,fy) 아래의 그림 점을 그 자리에 둔 채 z 로 확대·축소(초점 없으면 무대 가운데) */
+function paintZoomTo(z,fx,fy){
+  z=Math.max(PAINT_ZOOM_MIN,Math.min(PAINT_ZOOM_MAX,z));
+  var m=paintZoomMetrics();
+  if(fx==null){fx=m.cx} if(fy==null){fy=m.cy}
+  var k=z/PAINT.zoom;
+  var tx=fx-(fx-(m.cx+PAINT.tx))*k-m.cx;
+  var ty=fy-(fy-(m.cy+PAINT.ty))*k-m.cy;
+  paintZoomSet(z,tx,ty);
+}
+function paintZoomStep(dir){
+  var i,z=PAINT.zoom;
+  if(dir>0){
+    z=PAINT_ZOOM_MAX;
+    for(i=0;i<PAINT_ZOOM_STEPS.length;i++){if(PAINT_ZOOM_STEPS[i]>PAINT.zoom+0.001){z=PAINT_ZOOM_STEPS[i];break}}
+  }else{
+    z=PAINT_ZOOM_MIN;
+    for(i=PAINT_ZOOM_STEPS.length-1;i>=0;i--){if(PAINT_ZOOM_STEPS[i]<PAINT.zoom-0.001){z=PAINT_ZOOM_STEPS[i];break}}
+  }
+  paintZoomTo(z);
+}
+function paintZoomReset(){paintZoomSet(1,0,0)}
+
+/* 두 손가락 추적 — 포인터 2개가 닿으면 핀치(거리 비율=확대, 가운데 이동=팬) */
+function paintPtrList(){
+  var out=[],k;
+  for(k in PAINT.ptrs)if(Object.prototype.hasOwnProperty.call(PAINT.ptrs,k))out.push(PAINT.ptrs[k]);
+  return out;
+}
+function paintPinchStart(){
+  var list=paintPtrList(); if(list.length<2)return;
+  var a=list[0],b=list[1];
+  PAINT.pinch={a:a.id,b:b.id,
+    dist:Math.max(1,Math.sqrt((a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y))),
+    mx:(a.x+b.x)/2,my:(a.y+b.y)/2,
+    zoom:PAINT.zoom,tx:PAINT.tx,ty:PAINT.ty};
+}
+function paintPinchMove(){
+  var p=PAINT.pinch; if(!p)return;
+  var a=PAINT.ptrs[p.a],b=PAINT.ptrs[p.b]; if(!a||!b)return;
+  var d=Math.max(1,Math.sqrt((a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y)));
+  var z=Math.max(PAINT_ZOOM_MIN,Math.min(PAINT_ZOOM_MAX,p.zoom*d/p.dist));
+  var m=paintZoomMetrics(),k=z/p.zoom;
+  /* 시작할 때 두 손가락 가운데 아래의 그림 점이 지금 가운데를 따라오게(확대+팬) */
+  var tx=p.mx-(p.mx-(m.cx+p.tx))*k-m.cx+((a.x+b.x)/2-p.mx);
+  var ty=p.my-(p.my-(m.cy+p.ty))*k-m.cy+((a.y+b.y)/2-p.my);
+  paintZoomSet(z,tx,ty);
+}
+/* 펜으로 그리다 두 번째 손가락이 닿으면 방금 시작한 획을 되돌린다(스택은 그대로) */
+function paintStrokeCancel(){
+  if(!PAINT.drawing)return;
+  PAINT.drawing=false; PAINT.drawId=null; PAINT.last=null;
+  try{
+    var img=PAINT.stack.pop();
+    if(img){PAINT.lctx.putImageData(img,0,0); paintSync();}
+  }catch(err){}
 }
 function paintDown(e){
   if(!PAINT.ready)return;
   if(e.pointerType==='mouse'&&e.button)return;
   e.preventDefault();
-  var p=paintPos(e);
-  if(PAINT.tool==='fill'){
-    if(PAINT.noPixel){toast('이 그림은 페인트통을 쓸 수 없어요. 펜으로 칠해 주세요');return}
-    paintFillAt(p.x,p.y); return;
-  }
-  PAINT.drawing=true; PAINT.last=p;
-  paintPush();
-  paintStroke(p,p);
+  PAINT.ptrs[e.pointerId]={id:e.pointerId,x:e.clientX,y:e.clientY};
   try{PAINT.cv.setPointerCapture(e.pointerId)}catch(err){}
+  if(paintPtrList().length>=2){
+    /* 두 손가락이 닿으면 색칠(페인트통·펜)을 막고 핀치·이동을 시작한다 */
+    PAINT.tap=null;
+    if(PAINT.drawing)paintStrokeCancel();
+    if(!PAINT.pinch)paintPinchStart();
+    return;
+  }
+  if(PAINT.tool==='fill'){
+    /* 페인트통은 손을 떼는 순간에 칠한다 — 두 번째 손가락이 닿아 핀치가 되면 칠하지 않는다 */
+    PAINT.tap={id:e.pointerId,x:e.clientX,y:e.clientY};
+    return;
+  }
+  PAINT.drawing=true; PAINT.drawId=e.pointerId; PAINT.last=paintPos(e);
+  paintPush();
+  paintStroke(PAINT.last,PAINT.last);
 }
 function paintMove(e){
-  if(!PAINT.drawing)return;
+  var pt=PAINT.ptrs[e.pointerId];
+  if(pt){pt.x=e.clientX;pt.y=e.clientY}
+  if(PAINT.pinch){e.preventDefault(); paintPinchMove(); return}
+  if(!PAINT.drawing||(PAINT.drawId!=null&&e.pointerId!==PAINT.drawId))return;
   e.preventDefault();
   var p=paintPos(e);
   paintStroke(PAINT.last,p);
   PAINT.last=p;
 }
-function paintUp(){
-  if(!PAINT.drawing)return;
-  PAINT.drawing=false;
+function paintUp(e){
+  var id=(e&&e.pointerId!=null)?e.pointerId:null;
+  if(id!=null)delete PAINT.ptrs[id];
+  if(PAINT.pinch){
+    if(id==null||!PAINT.ptrs[PAINT.pinch.a]||!PAINT.ptrs[PAINT.pinch.b]){
+      /* 한 손가락이 떨어지면 핀치 끝 — 남은 손가락은 떼기 전까지 그리지 않는다 */
+      PAINT.pinch=null; PAINT.tap=null;
+      if(id!=null)return;
+    }
+  }
+  if(PAINT.tap&&(id==null||PAINT.tap.id===id)){
+    var tp=PAINT.tap; PAINT.tap=null;
+    if(PAINT.ready&&PAINT.tool==='fill'){
+      if(PAINT.noPixel){toast('이 그림은 페인트통을 쓸 수 없어요. 펜으로 칠해 주세요')}
+      else{var p=paintPosXY(tp.x,tp.y); paintFillAt(p.x,p.y)}
+    }
+    return;
+  }
+  if(!PAINT.drawing||(id!=null&&PAINT.drawId!=null&&id!==PAINT.drawId))return;
+  PAINT.drawing=false; PAINT.drawId=null;
   paintSync(); paintStoreSoon();
 }
 function paintStroke(a,b){

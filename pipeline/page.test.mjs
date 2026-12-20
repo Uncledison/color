@@ -537,3 +537,96 @@ test('색칠 판 상단 바: 제목 텍스트를 빼고 컷 번호 1~8이 375px 
   assert.ok(!/class="paint-name"/.test(HOME_BUILT));
   assert.match(HOME_BUILT, /\.paint-cuts\{[^}]*justify-content:flex-start/);
 });
+
+// ── 색칠 확대·축소(100~300%) + 핀치·이동 + 줌 컨트롤 (2026-12-20) ──────────────
+// 지키려는 것
+// 1) 한 손 컴팩트 줌 컨트롤(− / 100% / +)이 무대 안 모서리에 있고, 컷 번호 줄·도구줄을 가리지 않는다.
+// 2) 확대 범위는 100%~300% — 버튼은 100→150→200→250→300 단계, 핀치는 1.0~3.0 연속.
+// 3) 포인터 2개가 닿으면 색칠(페인트통·펜)을 막고, 그리던 획은 되돌린다.
+// 4) 100% 아래로 줄이면 100% + (0,0) 스냅, 확대 시 이동은 무대 밖으로 도망가지 않게 제한.
+// 5) 좌표는 getBoundingClientRect 기준 그대로(오프셋 0) — 저장은 transform 무관한 원본 픽셀.
+// 6) 컷을 바꾸면 100% 원위치로 초기화되고, 두뇌놀이(풀어보기)에도 똑같이 동작한다.
+test('색칠 판 확대 컨트롤: − / 100% / + 가 무대 안 모서리에 있고 컷 번호·도구줄을 가리지 않는다', () => {
+  const html = render(makeItem());
+  assert.match(html, /<div class="paint-zoom" id="paintZoom" role="group" aria-label="확대·축소">/);
+  assert.match(html, /id="paintZoomOut"[^>]*onclick="paintZoomStep\(-1\)"[^>]*aria-label="축소"/);
+  assert.match(html, /id="paintZoomVal"[^>]*onclick="paintZoomReset\(\)"[^>]*aria-label="100%로 되돌리기">100%</);
+  assert.match(html, /id="paintZoomIn"[^>]*onclick="paintZoomStep\(1\)"[^>]*aria-label="확대"/);
+  // 컨트롤은 상단 바(컷 번호) 밖, 무대(.paint-stage) 안 — 도구줄(.paint-bar)보다 앞
+  const head = html.match(/<div class="paint-head">[\s\S]*?<\/button>\s*<\/div>/)[0];
+  assert.ok(!/paintZoom/.test(head), '줌 컨트롤이 컷 번호 줄(.paint-head) 안에 들어가 있다');
+  assert.ok(head.length < 600, '상단 바 범위를 잘못 잡았다');
+  const stage = html.match(/<div class="paint-stage">[\s\S]*?<div class="paint-bar">/)[0];
+  assert.match(stage, /id="paintZoom"/);
+  assert.match(html, /\.paint-zoom\{position:absolute;right:10px;bottom:10px;z-index:2;display:flex/);
+  assert.match(html, /\.pz\{width:36px;height:36px/);
+  assert.match(html, /\.paint-zoom\{[^}]*backdrop-filter:blur\(10px\)/);
+  // 홈 모달 판에도 같은 컨트롤
+  assert.match(HOME_BUILT, /id="paintZoom"/);
+  assert.match(HOME_BUILT, /onclick="paintZoomStep\(-1\)"/);
+  assert.match(HOME_BUILT, /onclick="paintZoomReset\(\)"/);
+});
+
+test('색칠 판 확대: 100%~300% 범위, 버튼 단계 100→150→200→250→300, 핀치 1~3 연속', () => {
+  const html = render(makeItem());
+  assert.match(html, /var PAINT_ZOOM_STEPS=\[1,1\.5,2,2\.5,3\];/);
+  assert.match(html, /var PAINT_ZOOM_MIN=1, PAINT_ZOOM_MAX=3;/);
+  assert.match(html, /function paintZoomStep\(dir\)/);
+  assert.match(html, /function paintZoomReset\(\)\{paintZoomSet\(1,0,0\)\}/);
+  assert.match(html, /cv\.style\.transform='translate\('\+tx\+'px,'\+ty\+'px\) scale\('\+z\+'\)'/);
+  assert.match(html, /transform-origin:center center/);
+  // 100% 이하로 내리면 100% + (0,0) 스냅, 확대 시 이동은 무대 안으로 클램프
+  assert.match(html, /if\(!\(z>1\.0005\)\)\{z=1;tx=0;ty=0\}/);
+  assert.match(html, /tx=Math\.max\(-lx,Math\.min\(lx,tx\)\); ty=Math\.max\(-ly,Math\.min\(ly,ty\)\)/);
+  // 100% 버튼 라벨은 현재 배율로 갱신된다
+  assert.match(html, /lbl\.textContent=Math\.round\(z\*100\)\+'%'/);
+});
+
+test('색칠 판 핀치: 두 손가락이 닿으면 색칠을 막고(그리던 획 롤백) 거리로 확대·가운데로 팬', () => {
+  const html = render(makeItem());
+  assert.match(html, /PAINT\.ptrs\[e\.pointerId\]=\{id:e\.pointerId,x:e\.clientX,y:e\.clientY\}/);
+  assert.match(html, /if\(paintPtrList\(\)\.length>=2\)\{/);
+  assert.match(html, /if\(PAINT\.drawing\)paintStrokeCancel\(\);\n    if\(!PAINT\.pinch\)paintPinchStart\(\);/);
+  assert.match(html, /function paintStrokeCancel\(\)\{[\s\S]*?var img=PAINT\.stack\.pop\(\);[\s\S]*?putImageData\(img,0,0\); paintSync\(\)/);
+  assert.match(html, /var z=Math\.max\(PAINT_ZOOM_MIN,Math\.min\(PAINT_ZOOM_MAX,p\.zoom\*d\/p\.dist\)\);/);
+  assert.match(html, /var tx=p\.mx-\(p\.mx-\(m\.cx\+p\.tx\)\)\*k-m\.cx\+\(\(a\.x\+b\.x\)\/2-p\.mx\);/);
+  assert.match(html, /var ty=p\.my-\(p\.my-\(m\.cy\+p\.ty\)\)\*k-m\.cy\+\(\(a\.y\+b\.y\)\/2-p\.my\);/);
+  // 페인트통은 손을 떼는 순간에 칠한다 — 두 번째 손가락이 닿으면 취소(핀치)
+  assert.match(html, /PAINT\.tap=\{id:e\.pointerId,x:e\.clientX,y:e\.clientY\};/);
+  assert.match(html, /PAINT\.tap=null;\n    if\(PAINT\.drawing\)paintStrokeCancel\(\);/);
+  // 한 손가락이 떨어지면 핀치 종료 — 남은 손가락으로는 그리지 않는다
+  assert.match(html, /PAINT\.pinch=null; PAINT\.tap=null;\n      if\(id!=null\)return;/);
+  // 확대 중에는 두 손가락 이동이 그리기보다 먼저 처리된다
+  assert.match(html, /if\(PAINT\.pinch\)\{e\.preventDefault\(\); paintPinchMove\(\); return\}/);
+});
+
+test('색칠 판 좌표: 확대·이동 상태에서도 getBoundingClientRect 기준 오프셋 0, 저장은 원본 픽셀', () => {
+  const html = render(makeItem());
+  assert.match(html, /function paintPosXY\(clientX,clientY\)\{\n  var cv=PAINT\.cv,r=cv\.getBoundingClientRect\(\);/);
+  assert.match(html, /return \{x:\(clientX-r\.left\)\*cv\.width\/Math\.max\(1,r\.width\),\n          y:\(clientY-r\.top\)\*cv\.height\/Math\.max\(1,r\.height\)\};/);
+  // 페인트통·펜·지우개 모두 paintPos / paintPosXY 를 거친다
+  assert.match(html, /PAINT\.last=paintPos\(e\)/);
+  assert.match(html, /var p=paintPos\(e\);\n  paintStroke\(PAINT\.last,p\);/);
+  assert.match(html, /var p=paintPosXY\(tp\.x,tp\.y\); paintFillAt\(p\.x,p\.y\)/);
+  // 저장은 transform 과 무관한 캔버스 원본 픽셀
+  const saveFn = html.match(/function paintSave\(\)[\s\S]{0,600}?\n\}/)[0];
+  assert.ok(!/getBoundingClientRect|style\.transform/.test(saveFn), '저장이 화면 변형(transform)에 의존한다');
+  assert.match(saveFn, /PAINT\.cv\.toDataURL\('image\/png'\)/);
+});
+
+test('색칠 판 컷 전환·풀어보기: 컷을 바꾸면 100% 로 초기화, 두뇌놀이에도 같은 확대·핀치', () => {
+  const html = render(makeItem());
+  const goFn = html.match(/function paintGo\(i\)\{[\s\S]*?\n\}/)[0];
+  assert.match(goFn, /paintZoomReset\(\)/);
+  assert.match(goFn, /paintCuts\(\); paintLoad\(i\);/);
+  const setup = html.match(/function paintSetup\(im,noPixel\)\{[\s\S]*?\n\}/)[0];
+  assert.match(setup, /paintZoomReset\(\)/);
+  const closeFn = html.match(/function closePaint\(\)\{[\s\S]*?\n\}/)[0];
+  assert.match(closeFn, /paintZoomReset\(\)/);
+  // 두뇌놀이(풀어보기)도 같은 판·같은 스크립트
+  const maze = render(makeItem({ id: 'maze-seollal-pouch', type: 'single', pages: 1, mainCategory: MAIN.BRAIN, category: '미로' }));
+  assert.match(maze, /id="paintZoom"/);
+  assert.match(maze, /function paintPinchMove\(\)/);
+  assert.match(maze, /var PAINT_ZOOM_STEPS=\[1,1\.5,2,2\.5,3\];/);
+  assert.match(maze, /onclick="paintZoomStep\(1\)"/);
+});
