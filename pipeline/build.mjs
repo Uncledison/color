@@ -26,6 +26,7 @@ import * as CL from './cloudinary.mjs';
 import { MAIN, MAIN_COPY, HIDDEN_IDS, buildShareText, categoryLabel, normalizeItem, sortWithLayout, emptyLayout } from './categories.mjs';
 import { buildSeo } from './seo.mjs';
 import { richPage, relatedFor, esc } from './page.mjs';
+import { injectPaintUi } from './paint-ui.mjs';
 import { INDEXNOW_KEY, keyFileName, pingIndexNow, shouldPingIndexNow } from './indexnow.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -390,7 +391,10 @@ async function main() {
   }
 
   // index.html 및 정적 페이지 복사 (소스는 레포 루트, 출력은 public/)
-  await fs.copyFile(path.join(ROOT, 'index.html'), path.join(OUT, 'index.html'));
+  /* 홈(index.html)에는 화면 색칠 판(스타일·마크업·스크립트)을 PAINT_UI 표식 자리에 끼워 넣는다 —
+     /p/<id> 와 같은 paint-ui.mjs 조각이라 두 화면이 똑같이 동작한다. */
+  const indexHtml = await fs.readFile(path.join(ROOT, 'index.html'), 'utf8');
+  await fs.writeFile(path.join(OUT, 'index.html'), injectPaintUi(indexHtml));
   await fs.copyFile(path.join(ROOT, 'copyright.html'), path.join(OUT, 'copyright.html'));
   await fs.copyFile(path.join(ROOT, 'privacy.html'), path.join(OUT, 'privacy.html'));
   await fs.copyFile(path.join(ROOT, 'bgm.mp3'), path.join(OUT, 'bgm.mp3'));

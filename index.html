@@ -966,6 +966,24 @@ footer{
   .modal-ad-mobile{display:inline-block}
 }
 
+/* 화면에서 색칠하기 · 풀어보기 — 모달 미리보기 바로 아래에서 한 번에 누르는 버튼.
+   색칠도안·두뇌놀이 항목에서만 보인다(updateModal 이 hidden 을 바꾼다). */
+.modal-paint-row{margin:0 0 10px}
+.modal-paint-row[hidden]{display:none}
+.btn-paint{
+  width:100%;height:48px;border:none;border-radius:100px;cursor:pointer;
+  background:var(--ink);color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 6px 16px rgba(61,43,31,.20);transition:background .15s,color .15s,transform .1s;
+}
+.btn-paint:hover{background:var(--coral);color:var(--ink)}
+.btn-paint:active{transform:translateY(1px)}
+.paint-hint-line{font-size:11.5px;color:var(--ink-3);text-align:center;margin:5px 0 0;line-height:1.4}
+@media(max-width:600px){
+  .btn-paint{height:44px;font-size:14px}
+  .paint-hint-line{font-size:11px}
+}
+
 .modal-dl-row{
   background:var(--canvas);border:1px solid var(--border);
   border-radius:var(--r-lg);padding:12px 16px;
@@ -1561,6 +1579,10 @@ svg.coloring .no-fill{fill:none}
         </div>
       </div>
       <div class="page-chips" id="pageChips"></div>
+      <div class="modal-paint-row" id="paintRow" hidden>
+        <button class="btn-paint" id="paintBtn" type="button" onclick="openPaintFromHome()">🎨 화면에서 색칠하기</button>
+        <p class="paint-hint-line" id="paintHintLine">프린트 없이 화면에서 손가락으로 바로 색칠해 보세요</p>
+      </div>
       <p class="story-text" id="storyText"></p>
       <div class="modal-ad">
         <ins class="adsbygoogle modal-ad-desktop" id="modalAdInsDesktop"
@@ -2303,6 +2325,18 @@ function updateModal(){
     :current.type==='series'?('📄 '+(currentPage+1)+'번 도안 다운로드'):current.landscape?'📄 A4 가로 도안 다운로드 (엽서 2장)':'📄 도안 다운로드';
   const dlBtn=document.getElementById('dlBtn');
   if(dlBtn)dlBtn.textContent=cardSet?(current.pages.length>1?'⬇ PDF '+current.pages.length+'장 받기':'⬇ A4 PDF 받기'):'⬇ 다운로드';
+  /* 화면에서 색칠하기 · 풀어보기 — 색칠도안·두뇌놀이 항목에서만 미리보기 아래 버튼을 보인다 */
+  const paintRow=document.getElementById('paintRow');
+  if(paintRow){
+    const isColor=current.mainCategory==='색칠도안', isBrain=current.mainCategory==='두뇌놀이';
+    paintRow.hidden=!(isColor||isBrain);
+    if(isColor||isBrain){
+      const pb=document.getElementById('paintBtn');
+      if(pb)pb.textContent=isBrain?'✏️ 화면에서 풀어보기':'🎨 화면에서 색칠하기';
+      const hl=document.getElementById('paintHintLine');
+      if(hl)hl.textContent=isBrain?'프린트 없이 화면에서 손가락으로 미로·짝을 바로 풀어 보세요':'프린트 없이 화면에서 손가락으로 바로 색칠해 보세요';
+    }
+  }
   document.querySelectorAll('.pdot').forEach((d,i)=>{d.className='pdot'+(i<currentPage?' done':i===currentPage?' active':'')+(DL_DONE.has(current.id+'|'+i)?' got':'')});
   /* 이 장을 이미 받았다면 제목 줄에 표시 — 어느 장을 받았는지 헷갈리지 않게 */
   if(DL_DONE.has(current.id+'|'+currentPage)){const t=document.getElementById('dlTitle');if(t)t.textContent+='  ✓ 받았어요'}
@@ -2338,6 +2372,19 @@ function openModal(id,page){
   }
 }
 function closeModal(){zReset();document.getElementById('modal').classList.remove('open');document.body.style.overflow='';setModalUrl(null)}
+/* 홈 모달에서 바로 화면 색칠 판을 연다 — 지금 보고 있는 장(currentPage)부터.
+   판(스타일·마크업·스크립트)은 build.mjs 가 PAINT_UI 표식 자리에 끼워 넣는 paint-ui.mjs 조각이다. */
+function openPaintFromHome(){
+  if(!current)return;
+  const draw=current.mainCategory==='두뇌놀이';
+  const list=(current.pages||[]).map(p=>p.small||p.preview).filter(Boolean);
+  if(!list.length){toast('불러올 그림이 없어요');return}
+  if(typeof paintApplyMode==='function')paintApplyMode(draw?'draw':'color');
+  PAINT_ID=current.id;
+  PAINT_PV=list;
+  if(typeof openPaint!=='function'){toast('색칠 화면을 준비하지 못했어요. 잠시 뒤 다시 열어 주세요');return}
+  openPaint(currentPage||0);
+}
 function changePage(d){if(!current)return;const n=current.pages.length;currentPage=Math.max(0,Math.min(n-1,currentPage+d));updateModal()}
 
 /* ── 도안 확대(이 창 안에서 바로) ──
@@ -2648,6 +2695,9 @@ function execDownload(){
 loadCatalog();
 
 document.addEventListener('keydown',e=>{
+  /* 화면 색칠 판이 열려 있으면 Esc·화살표는 판이 먼저 받는다(뒤의 모달이 같이 닫히지 않게) */
+  const paintOpen=document.getElementById('paintModal')&&document.getElementById('paintModal').classList.contains('open');
+  if(paintOpen)return;
   const modalOpen=document.getElementById('modal').classList.contains('open');
   const interOpen=document.getElementById('inter').classList.contains('open');
   const typing=/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'');
@@ -2723,5 +2773,9 @@ if('serviceWorker' in navigator){
   window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js'));
 }
 </script>
+
+<!-- 화면에서 색칠하기 · 풀어보기 판 — build.mjs 가 paint-ui.mjs 조각(스타일·마크업·스크립트)으로 바꿔 끼운다 -->
+<!-- PAINT_UI_START -->
+<!-- PAINT_UI_END -->
 </body>
 </html>

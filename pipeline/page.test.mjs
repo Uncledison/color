@@ -460,3 +460,57 @@ test('/p: 색칠 화면은 인쇄·Ctrl+P 로 종이에 나가지 않는다', ()
   const html = render(makeItem());
   assert.match(html, /@media print\{\.paint\{display:none!important\}\}/);
 });
+
+// ── 홈 모달에서도 화면 색칠하기 · 풀어보기 (2026-12-20) ─────────────────────────
+// 지키려는 것
+// 1) 홈 모달(색칠도안·두뇌놀이)에서도 미리보기 바로 아래 '화면에서 색칠하기/풀어보기' 버튼이 보인다.
+// 2) build.mjs 가 paint-ui.mjs 조각(판·스타일·스크립트)을 index.html 표식 자리에 끼워 넣는다.
+// 3) 선택한 도구·색·굵기는 강조색 채움 + 바깥 링 + ✓ 로 한눈에 구분된다.
+// 4) /p/<id> 페인트통 호출은 끊긴 선 틈 보정(gap:2)을 함께 켠다.
+import { injectPaintUi } from './paint-ui.mjs';
+const HOME_BUILT = injectPaintUi(INDEX);
+
+test('홈 모달: 색칠도안·두뇌놀이에만 화면 색칠·풀어보기 버튼이 보인다', () => {
+  assert.match(INDEX, /<div class="modal-paint-row" id="paintRow" hidden>/);
+  assert.match(INDEX, /id="paintBtn" type="button" onclick="openPaintFromHome\(\)">🎨 화면에서 색칠하기<\/button>/);
+  assert.match(INDEX, /function openPaintFromHome\(\)\{/);
+  assert.match(INDEX, /const isColor=current\.mainCategory==='색칠도안', isBrain=current\.mainCategory==='두뇌놀이'/);
+  assert.match(INDEX, /paintRow\.hidden=!\(isColor\|\|isBrain\)/);
+  assert.match(INDEX, /PAINT_ID=current\.id/);
+  assert.match(INDEX, /openPaint\(currentPage\|\|0\)/);
+  // 색칠 판이 열려 있을 때 홈의 Esc 핸들러가 뒤 모달을 같이 닫지 않는다
+  assert.match(INDEX, /document\.getElementById\('paintModal'\)\.classList\.contains\('open'\)/);
+});
+
+test('홈 빌드: 색칠 판(paint-ui.mjs)이 index.html PAINT_UI 자리에 끼워진다', () => {
+  assert.ok(INDEX.includes('<!-- PAINT_UI_START -->') && INDEX.includes('<!-- PAINT_UI_END -->'), 'index.html 에 PAINT_UI 표식 누락');
+  assert.match(HOME_BUILT, /<div class="paint" id="paintModal"/);
+  assert.match(HOME_BUILT, /id="paintCanvas"/);
+  assert.match(HOME_BUILT, /data-tool="fill"/);
+  assert.match(HOME_BUILT, /data-tool="pen"/);
+  assert.match(HOME_BUILT, /id="paintSizes"/);
+  assert.match(HOME_BUILT, /function paintApplyMode\(/);
+  assert.match(HOME_BUILT, /PAINT_PALETTES=\{"color":/);
+  assert.match(HOME_BUILT, /var floodFillPaint=function floodFillPaint\(/);
+  // 표식은 남아 다음 빌드도 같은 자리에 끼운다
+  assert.ok(HOME_BUILT.includes('<!-- PAINT_UI_START -->') && HOME_BUILT.includes('<!-- PAINT_UI_END -->'));
+  // 표식이 없으면 조용히 지나가지 않고 멈춘다
+  assert.throws(() => injectPaintUi('<html><body></body></html>'), /PAINT_UI/);
+});
+
+test('홈 색칠: 선택한 도구·색·굵기 강조와 375px에서 읽히는 라벨', () => {
+  for (const label of ['페인트통', '펜', '지우개', '되돌리기', '처음부터', '그림 저장']) {
+    assert.ok(HOME_BUILT.includes(label), `${label} 라벨 누락`);
+  }
+  assert.match(HOME_BUILT, /\.pt\.on\{background:var\(--accent,#c8442a\)/);
+  assert.match(HOME_BUILT, /\.pt\.on::after\{content:'✓'/);
+  assert.match(HOME_BUILT, /\.sw\.on\{[^}]*box-shadow:0 0 0 2px #fff,0 0 0 5px var\(--accent,#c8442a\)/);
+  assert.match(HOME_BUILT, /\.ps\.on\{background:var\(--accent,#c8442a\)/);
+});
+
+test('/p 색칠 판: 페인트통 호출에 틈 보정(gap:2)이 켜져 있고 선택 도구가 강조된다', () => {
+  const html = render(makeItem());
+  assert.match(html, /\{lineLum:150,edgeLum:60,search:5,gap:2\}/);
+  assert.match(html, /\.pt\.on\{background:var\(--accent,#c8442a\)/);
+  assert.match(html, /\.pt\.on::after\{content:'✓'/);
+});
