@@ -176,3 +176,101 @@ test('페인트통: 동그라미 선(굵은 선 + 회색 경계)도 뚫리지 �
   }
   assert.equal(leaked, 0, '검은 선 픽셀이 칠해지면 선이 뭉개진다');
 });
+
+// ── 끊긴 선(틈) 보정 ──────────────────────────────────────────────────────────
+// 도안 외곽선이 1~4px 정도 끊겨 있으면 평범한 flood fill 은 그 틈으로 배경까지 통째로
+// 새어 나간다. 장벽 마스크(morphological closing)로 틈을 메워 배경 번짐을 막는다.
+// (지키려는 것: 틈이 있어도 안쪽만 칠하고, 좁은 정상 영역은 그대로 칠한다.)
+
+const squareWithGap = (size, gapStart, gapEnd) => (x, y) => {
+  const lo = 2, hi = size - 3;
+  const onEdge = ((x === lo || x === hi) && y >= lo && y <= hi) || ((y === lo || y === hi) && x >= lo && x <= hi);
+  const inGap = y === lo && x >= gapStart && x <= gapEnd; // 윗변 가운데가 끊긴 부분
+  return onEdge && !inGap ? [0, 0, 0] : [255, 255, 255];
+};
+
+function paintStats(paint, w, h, isLine) {
+  let linePainted = 0, outsidePainted = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (!painted(paint, w, x, y)) continue;
+    if (isLine(x, y)) linePainted++;
+  }
+  return { linePainted };
+}
+
+test('페인트통: 2px 틈이 있는 사각형 — 안쪽만 칠하고 배경으로 새지 않는다', () => {
+  const w = 21, h = 21;
+  const fn = squareWithGap(w, 9, 10); // 윗변 x=9,10 (2px) 이 끊김
+  const base = makeBase(w, h, fn);
+  const paint = empty(w, h);
+  assert.equal(floodFillPaint(paint, base, w, h, 10, 10, [226, 59, 46]), true);
+
+  // 안쪽(3..17)은 모두 칠해진다
+  for (let y = 3; y <= 17; y++) for (let x = 3; x <= 17; x++) assert.ok(painted(paint, w, x, y), `안쪽 ${x},${y} 미칠`);
+  // 바깥·틈 너머로는 새지 않는다
+  assert.ok(!painted(paint, w, 0, 0), '바깥 왼쪽 위로 샜다');
+  assert.ok(!painted(paint, w, 10, 0), '틈 바로 위 바깥으로 샜다');
+  assert.ok(!painted(paint, w, 10, 1), '틈 바로 위 바깥으로 샜다');
+  assert.ok(!painted(paint, w, 20, 20), '바깥 오른쪽 아래로 샜다');
+  // 검은 선은 한 픽셀도 칠하지 않는다
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (fn(x, y)[0] === 0) assert.ok(!painted(paint, w, x, y), `선 ${x},${y} 이 채워졌다`);
+  }
+});
+
+test('페인트통: 4px 틈이 있는 사각형 — 안쪽만 칠하고 배경으로 새지 않는다', () => {
+  const w = 25, h = 25;
+  const fn = squareWithGap(w, 10, 13); // 윗변 x=10..13 (4px) 이 끊김
+  const base = makeBase(w, h, fn);
+  const paint = empty(w, h);
+  assert.equal(floodFillPaint(paint, base, w, h, 12, 12, [47, 111, 208]), true);
+
+  assert.ok(painted(paint, w, 12, 12), '가운데가 안 칠해졌다');
+  assert.ok(painted(paint, w, 4, 4), '안쪽 구석이 안 칠해졌다');
+  assert.ok(painted(paint, w, 20, 20), '안쪽 반대 구석이 안 칠해졌다');
+  assert.ok(!painted(paint, w, 12, 0), '틈 위 바깥으로 샜다');
+  assert.ok(!painted(paint, w, 0, 0), '바깥 왼쪽 위로 샜다');
+  assert.ok(!painted(paint, w, 24, 24), '바깥 오른쪽 아래로 샜다');
+  const { linePainted } = paintStats(paint, w, h, (x, y) => fn(x, y)[0] === 0);
+  assert.equal(linePainted, 0, '선이 칠해지면 선이 뭉개진다');
+});
+
+test('페인트통: 틈이 있는 동그라미 — 가운데를 칠해도 바깥으로 새지 않는다', () => {
+  const w = 33, h = 33;
+  // 가운데(16,16) 둘레 반지름 10~13 검은 링, 오른쪽(3시 방향)에 세로 3px 틈
+  const fn = (x, y) => {
+    const r = Math.hypot(x - 16, y - 16);
+    const inGap = x >= 25 && Math.abs(y - 16) <= 1;
+    return r >= 10 && r <= 13 && !inGap ? [0, 0, 0] : [255, 255, 255];
+  };
+  const base = makeBase(w, h, fn);
+  const paint = empty(w, h);
+  assert.equal(floodFillPaint(paint, base, w, h, 16, 16, [47, 158, 90]), true);
+
+  assert.ok(painted(paint, w, 16, 16), '가운데가 안 칠해졌다');
+  assert.ok(painted(paint, w, 16, 11), '안쪽 위가 안 칠해졌다');
+  assert.ok(!painted(paint, w, 0, 0), '바깥 왼쪽 위로 샜다');
+  assert.ok(!painted(paint, w, 30, 16), '틈 바깥(오른쪽)으로 샜다');
+  assert.ok(!painted(paint, w, 32, 32), '바깥 오른쪽 아래로 샜다');
+  let linePainted = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (fn(x, y)[0] === 0 && painted(paint, w, x, y)) linePainted++;
+  assert.equal(linePainted, 0, '검은 링이 칠해졌다');
+});
+
+test('페인트통: 틈이 있어도 작은 정상 영역(3×3)은 원래 모양 그대로 칠해진다', () => {
+  // 위 BOX(9×9, 안쪽 3×3)가 이미 이 경우 — 틈 보정(gap=2)이 좁은 정상 영역을 막지 않는지 다시 못박는다
+  const w = 9, h = 9;
+  const base = makeBase(w, h, BOX);
+  const paint = empty(w, h);
+  assert.equal(floodFillPaint(paint, base, w, h, 4, 4, [226, 59, 46]), true);
+  for (let y = 3; y <= 5; y++) for (let x = 3; x <= 5; x++) assert.ok(painted(paint, w, x, y), `작은 영역 ${x},${y} 미칠`);
+  assert.ok(!painted(paint, w, 0, 0));
+});
+
+test('페인트통: gap:0 이면 틈 보정을 끈다(틈이 있으면 예전처럼 배경까지 샌다)', () => {
+  const w = 21, h = 21;
+  const base = makeBase(w, h, squareWithGap(w, 9, 10));
+  const paint = empty(w, h);
+  assert.equal(floodFillPaint(paint, base, w, h, 10, 10, [226, 59, 46], { gap: 0 }), true);
+  assert.ok(painted(paint, w, 0, 0), 'gap:0 이면 틈으로 배경까지 새야 한다(보정 끔 확인)');
+});
