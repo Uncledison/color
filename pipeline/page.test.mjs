@@ -514,3 +514,26 @@ test('/p 색칠 판: 페인트통 호출에 틈 보정(gap:2)이 켜져 있고 �
   assert.match(html, /\.pt\.on\{background:var\(--accent,#c8442a\)/);
   assert.match(html, /\.pt\.on::after\{content:'✓'/);
 });
+
+// ── 색칠 판 상단 바: 제목 제거 + 375px에서 컷 번호 전부 한 줄 (2026-12-20) ──────
+// 지키려는 것
+// 1) 상단 바에는 컷 번호와 닫기만 둔다 — '화면에서…' 제목이 자리를 차지해 컷 번호가 잘리던 문제.
+// 2) 컷 줄은 왼쪽 1번부터 보이고(flex-start) 9컷 이상이면 가로 스크롤(overflow-x:auto).
+// 3) 375px - 좌우 여백 20 - 닫기 40 - 간격 8 = 307px 안에 8컷(34px×8 + 4px×7 = 300px)이 들어간다.
+test('색칠 판 상단 바: 제목 텍스트를 빼고 컷 번호 1~8이 375px 한 줄에 다 들어간다', () => {
+  const html = render(makeItem()); // 8컷 색칠도안
+  // 상단 바(모달) 안에 제목 span 이 없다 — 🎨/✏️ '화면에서…' 문구는 여는 버튼에만 남는다
+  assert.ok(!/class="paint-name"/.test(html), '상단 바 제목(.paint-name)이 남아 있다');
+  assert.ok(!/id="paintName"/.test(html), '상단 바 제목(id=paintName)이 남아 있다');
+  const head = html.match(/<div class="paint-head">[\s\S]*?<\/div>\s*<\/div>/)[0];
+  assert.ok(!/화면에서/.test(head), '상단 바 안에 제목 문구가 남아 있다');
+  assert.match(head, /<div class="paint-cuts" id="paintCuts"><\/div>/);
+  assert.match(head, /class="paint-x"[^>]*aria-label="닫기">✕<\/button>/);
+  // 컷 줄: 왼쪽부터(flex-start) + 넘치면 가로 스크롤, 버튼 34px·간격 4px
+  assert.match(html, /\.paint-cuts\{[^}]*gap:4px[^}]*overflow-x:auto[^}]*justify-content:flex-start/);
+  assert.match(html, /\.paint-cut\{[^}]*width:34px;height:34px/);
+  assert.match(html, /\.paint-x\{[^}]*width:40px;height:40px/);
+  // 홈 모달 판에도 같은 상단 바가 들어간다
+  assert.ok(!/class="paint-name"/.test(HOME_BUILT));
+  assert.match(HOME_BUILT, /\.paint-cuts\{[^}]*justify-content:flex-start/);
+});

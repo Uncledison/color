@@ -34,11 +34,14 @@ export const PAINT_CSS = `
      선택한 도구·색·굵기는 강조색 채움 + 바깥 링 + ✓ 표시로 한눈에 구분한다. */
   .paint{position:fixed;inset:0;z-index:900;display:none;flex-direction:column;background:#efe9df}
   .paint.open{display:flex}
+  /* 상단 바는 컷 번호 + 닫기만 둔다(제목을 빼야 375px에서 1~8 컷이 한 줄에 다 들어간다).
+     컷이 9개 이상이면 왼쪽 1번부터 보이고 오른쪽으로 밀어 스크롤한다(flex-start + overflow-x:auto). */
   .paint-head{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--border)}
-  .paint-name{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
-  .paint-cuts{display:none;gap:5px;overflow-x:auto;flex:1 1 auto;min-width:0;justify-content:flex-end}
-  .paint-cut{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:#fff;
-             font-size:13px;font-weight:700;color:var(--ink-2);cursor:pointer;padding:0}
+  .paint-cuts{display:none;gap:4px;overflow-x:auto;overflow-y:hidden;flex:1 1 auto;min-width:0;justify-content:flex-start;
+              flex-wrap:nowrap;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .paint-cuts::-webkit-scrollbar{display:none}
+  .paint-cut{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:#fff;
+             font-size:13px;font-weight:700;line-height:1;color:var(--ink-2);cursor:pointer;padding:0}
   .paint-cut.on{background:var(--accent,#c8442a);border-color:var(--accent,#c8442a);color:#fff;box-shadow:0 0 0 3px rgba(200,68,42,.22)}
   .paint-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:#fff;
            font-size:17px;line-height:1;cursor:pointer;margin-left:auto}
@@ -105,7 +108,6 @@ export function paintHtml(mode) {
   return `<!-- ${label} — 어르신·아이도 한눈에 쓸 수 있게 화면을 가득 채우는 판 -->
 <div class="paint" id="paintModal" aria-hidden="true" role="dialog" aria-label="${label}">
   <div class="paint-head">
-    <span class="paint-name" id="paintName">${draw ? '✏️' : '🎨'} ${label}</span>
     <div class="paint-cuts" id="paintCuts"></div>
     <button class="paint-x" type="button" onclick="closePaint()" aria-label="닫기">✕</button>
   </div>
@@ -255,7 +257,7 @@ function paintApplyMode(mode){
   PAINT.mode=d?'draw':'color';
   var pal=PAINT_PALETTES[PAINT.mode];
   PAINT_PALETTE=pal; PAINT.color=pal[0][0]; PAINT.size=d?9:12;
-  var nm=paintEl('paintName'); if(nm)nm.textContent=(d?'✏️':'🎨')+' '+(d?'화면에서 풀어보기':'화면에서 색칠하기');
+  var pm=paintEl('paintModal'); if(pm)pm.setAttribute('aria-label',d?'화면에서 풀어보기':'화면에서 색칠하기');
   var hint=paintEl('paintHint'); if(hint)hint.textContent=d?'색을 고르고 화면에 손가락으로 그어 보세요':'색을 고르고 그림 안을 톡 누르면 칠해져요';
   var fill=paintEl('ptFill'); if(fill){fill.style.display=d?'none':'';fill.classList.remove('on')}
   var sbox=paintEl('paintSizes'); if(sbox)sbox.style.display=d?'':'none';
