@@ -24,8 +24,8 @@ const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cards.json'), '
 const raw = DATA.items;
 const ids = raw.map((it) => it.id);
 
-test('카드·편지지 정적 데이터: 308종(4장 세트 68 · 2장 카드 세트 1 · 엽서 156[그중 일반+미니 2장 세트 73 · 보딩패스 8] · 1장 뒤집기 22 · 접이식 13 · 카드+봉투 세트 49), 모두 카드·편지지 대분류', () => {
-  assert.equal(raw.length, 308);
+test('카드·편지지 정적 데이터: 311종(4장 세트 68 · 2장 카드 세트 1 · 엽서 158[그중 일반+미니 2장 세트 74 · 보딩패스 8] · 1장 뒤집기 22 · 접이식 13 · 카드+봉투 세트 50), 모두 카드·편지지 대분류', () => {
+  assert.equal(raw.length, 311);
   const sets = raw.filter((it) => it.type === 'series' && !it.postcard && !it.foldSet);
   const foldSets = raw.filter((it) => it.foldSet);
   const flips = raw.filter((it) => it.type === 'single' && !it.postcard && !it.fold);
@@ -35,9 +35,9 @@ test('카드·편지지 정적 데이터: 308종(4장 세트 68 · 2장 카드 �
   assert.equal(sets.length, 68);
   assert.equal(flips.length, 22);
   assert.equal(folds.length, 13);
-  assert.equal(postcards.length, 156);
-  assert.equal(postSets.length, 73);
-  assert.equal(foldSets.length, 49);
+  assert.equal(postcards.length, 158);
+  assert.equal(postSets.length, 74);
+  assert.equal(foldSets.length, 50);
   for (const it of raw) {
     const norm = normalizeItem(it);
     assert.equal(norm.mainCategory, MAIN.CARD, it.id);
@@ -228,6 +228,7 @@ test('카드·편지지 정적 데이터: 308종(4장 세트 68 · 2장 카드 �
       'postcard-storybook-50-haircut-grandpa',
       'postcard-storybook-51-puppy-stream',
       'postcard-storybook-52-strawberry-jam',
+      'postcard-storybook-53-swan-family',
     ]
   );
 });
@@ -236,7 +237,9 @@ test('최신순 정렬: 2027-02-06 4종이 맨 위, 그다음 2027-02-05 4종, �
   const ALL = sortNewestFirst(raw.map(normalizeItem));
   assert.equal(ALL.length, raw.length);
   // 2026-12-17~18에 올린 18종(02-22~02-26 각 3종, 02-28 3종)이 맨 위
-  const NEW6 = ['spring-set-20-millstone', 'postcard-cut-49-seed-child',
+  const NEW6 = ['spring-set-21-mandarin-ducks', 'postcard-cut-50-monkey-blossom',
+    'postcard-storybook-53-swan-family',
+    'spring-set-20-millstone', 'postcard-cut-49-seed-child',
     'postcard-storybook-52-strawberry-jam',
     'spring-set-19-cat-picnic', 'postcard-cut-48-rabbit-crown',
     'postcard-storybook-51-puppy-stream',
