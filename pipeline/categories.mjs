@@ -31,6 +31,13 @@ export const MAIN_ORDER = [MAIN.COLOR, MAIN.CARD, MAIN.BRAIN, MAIN.CALENDAR, MAI
 // 카드·편지지 형식 순서(영구 고정): 직사각 엽서 → 컷엽서 → 카드 세트 → 플립카드
 export const CARD_FORMAT_ORDER = ['직사각 엽서', '컷엽서', '카드 세트', '플립카드'];
 
+// 색칠도안 하위 카테고리(사이트 '종류' 칩 순서).
+// 2026-12-23 '전통·민화' 신설 — 전통 민화 연화도·모란도 시리즈(minhwa-*).
+// '전통' 등은 아래 COLOR_CATEGORY_MERGE 로 '동화'에 합쳐지지만 '전통·민화'는 별도 하위 카테고리로 둔다.
+export const COLOR_SUBS = ['계절', '동화', '전통·민화'];
+export const MINHWA_CATEGORY = '전통·민화';
+// index.html 의 COLOR_SUBS 와 반드시 같은 순서를 유지한다(categories.test.mjs 가 확인).
+
 // 컷 엽서 판별 — 그림 모양대로 오려 쓰는 엽서(모양 엽서 · 컷 엽서)를 한 갈래로 본다.
 // 2026-12-10: postcard-cut-* 12종(점선 따라 오리는 컷 엽서)이 '직사각 엽서'로 새고 있었다.
 //   데이터에 cutout:true 가 붙어 있는데도 id 접두사(shape|diecut)만 보던 탓이다.
@@ -86,13 +93,18 @@ export const HIDDEN_IDS = new Set([
 // 색칠도안 '카테고리' 통합 (2026-11-29): 전통·전래동화·동화·바다는 모두 '동화'로 본다.
 // 노션 '카테고리' 값이 예전 이름 그대로여도(새 행 포함) 사이트에는 '동화' 하나로 나온다.
 // index.html 의 COLOR_CAT_MERGE 와 같은 규칙을 유지한다(구버전 data.json 캐시 대비).
+// (2026-12-23) 키가 정확히 일치할 때만 합치므로 '전통·민화'는 그대로 남는다.
 export const COLOR_CATEGORY_MERGE = new Map([
   ['전통', '동화'], ['전래동화', '동화'], ['동화', '동화'], ['바다', '동화'],
 ]);
-export function normalizeCategory(mainCategory, category) {
+export function normalizeCategory(mainCategory, category, id = '') {
   if (mainCategory === MAIN.COLOR) {
-    const to = COLOR_CATEGORY_MERGE.get(String(category ?? '').trim());
+    const raw = String(category ?? '').trim();
+    if (raw === MINHWA_CATEGORY) return MINHWA_CATEGORY;
+    const to = COLOR_CATEGORY_MERGE.get(raw);
     if (to) return to;
+    // 노션 '카테고리' select 옵션이 비어 있어도 민화 시리즈 ID(minhwa-*)는 '전통·민화'로 분류한다.
+    if (!raw && /^minhwa-/.test(String(id ?? ''))) return MINHWA_CATEGORY;
   }
   return category;
 }
@@ -294,7 +306,7 @@ export function isLandscapeSheet(it, mainCategory) {
 /** item 한 건에 mainCategory/audience/landscape를 채워 돌려준다(원본 불변). */
 export function normalizeItem(it) {
   const mainCategory = normalizeMain(it.mainCategory, it.category);
-  const category = normalizeCategory(mainCategory, it.category);
+  const category = normalizeCategory(mainCategory, it.category, it.id);
   const audience = normalizeAudience(it.audience, it.tags, mainCategory, category);
   const landscape = isLandscapeSheet(it, mainCategory);
   return { ...it, mainCategory, category, audience, ...(landscape ? { landscape: true } : {}) };

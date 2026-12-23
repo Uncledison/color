@@ -11,7 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   normalizeMain, normalizeAudience, normalizeItem, normalizeCategory, buildShareText, MAIN, MAIN_ORDER, CARD_FORMAT_ORDER, HIDDEN_IDS, sortNewestFirst, sortWithLayout,
-  isCutPostcard, formatOf, groupOf, isPromoGrid, buildPages,
+  isCutPostcard, formatOf, groupOf, isPromoGrid, buildPages, COLOR_SUBS, MINHWA_CATEGORY,
 } from './categories.mjs';
 
 const SITE = 'https://color.uncledison.com';
@@ -122,6 +122,35 @@ test("색칠도안 카테고리 통합: 전통·전래동화·동화·바다는 
   assert.equal(normalizeCategory(MAIN.COLOR, '자연'), '자연');
   assert.equal(normalizeCategory(MAIN.BRAIN, '바다'), '바다');
   assert.equal(normalizeCategory(MAIN.COLOR, undefined), undefined);
+});
+
+// ── 2026-12-23 '전통·민화' 색칠도안 하위 카테고리 신설 (연화도·모란도) ──
+test("색칠도안 '전통·민화'는 '동화' 통합에 휩쓸리지 않고 별도 하위 카테고리로 남는다", () => {
+  assert.equal(MINHWA_CATEGORY, '전통·민화');
+  assert.deepEqual(COLOR_SUBS, ['계절', '동화', '전통·민화']);
+  assert.equal(normalizeCategory(MAIN.COLOR, '전통·민화'), '전통·민화');
+  assert.equal(normalizeCategory(MAIN.COLOR, ' 전통·민화 '), '전통·민화');
+  assert.equal(
+    normalizeItem({ id: 'minhwa-yeonhwado', category: '전통·민화', mainCategory: '색칠도안' }).category,
+    '전통·민화',
+  );
+  // 노션 '카테고리' 값이 비어도 minhwa-* ID 는 '전통·민화'로 분류(빌드 매핑 폴백)
+  assert.equal(normalizeItem({ id: 'minhwa-morando', category: '', mainCategory: '' }).category, '전통·민화');
+  // 기존 통합·다른 카테고리·id 접미사 minhwa 는 그대로
+  assert.equal(normalizeCategory(MAIN.COLOR, '전통'), '동화');
+  assert.equal(normalizeCategory(MAIN.COLOR, '계절'), '계절');
+  assert.equal(normalizeItem({ id: 'maple-deer-minhwa', category: '전통' }).category, '동화');
+  // index.html 도 같은 순서·같은 폴백 규칙을 쓴다
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const m = html.match(/const COLOR_SUBS=\[([^\]]+)\]/);
+  assert.ok(m, 'index.html 에 COLOR_SUBS 가 없다');
+  assert.deepEqual(
+    m[1].split(',').map((s) => s.trim().replace(/^['"]|['"]$/g, '')),
+    COLOR_SUBS,
+    '홈 색칠도안 하위 카테고리 칩 순서',
+  );
+  assert.ok(html.includes("'색칠도안':'동화 · 계절 · 전통·민화"), 'MAIN_SUB 안내문에 전통·민화');
+  assert.ok(html.includes("/^minhwa-/.test(it.id||'')"), 'index.html 에 minhwa-* 폴백 규칙');
 });
 
 test('내리기로 한 도안: 크리스마스 눈사람 코 분실 대소동', () => {
