@@ -17986,6 +17986,158 @@
      "download": "/cards/spring-set-30-straw-rope/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-63-raccoon-picnic",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 벚꽃길에서 소풍하는 아기 너구리 남매 엽서",
+   "desc": "봄 햇살이 따뜻한 벚꽃길, 하늘을 덮은 벚꽃 터널 아래로 아기 너구리 남매가 손을 잡고 소풍을 나섭니다. 오빠 너구리는 격자 무늬 천이 삐져나온 소풍 바구니를 들고, 여동생 너구리는 벚꽃 가지를 들고 환하게 웃습니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄할 수 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "벚꽃",
+    "벚꽃길",
+    "너구리",
+    "소풍",
+    "남매",
+    "봄날"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-63-raccoon-picnic/cover.jpg",
+   "thumb": "/cards/postcard-storybook-63-raccoon-picnic/cover.jpg",
+   "og": "/cards/postcard-storybook-63-raccoon-picnic/og.jpg",
+   "promo": "/cards/postcard-storybook-63-raccoon-picnic/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-63-raccoon-picnic/set.pdf",
+   "downloadName": "postcard-storybook-63-raccoon-picnic-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-25T05:45:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 180g 종이에 실제 크기로 인쇄하세요.",
+     "preview": "/cards/postcard-storybook-63-raccoon-picnic/p1.jpg",
+     "small": "/cards/postcard-storybook-63-raccoon-picnic/p1.jpg",
+     "print": "/cards/postcard-storybook-63-raccoon-picnic/p1-print.jpg",
+     "social": "/cards/postcard-storybook-63-raccoon-picnic/p1.jpg",
+     "download": "/cards/postcard-storybook-63-raccoon-picnic/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. A7 봉투에 들어갑니다.",
+     "preview": "/cards/postcard-storybook-63-raccoon-picnic/p2.jpg",
+     "small": "/cards/postcard-storybook-63-raccoon-picnic/p2.jpg",
+     "print": "/cards/postcard-storybook-63-raccoon-picnic/p2-print.jpg",
+     "social": "/cards/postcard-storybook-63-raccoon-picnic/p2.jpg",
+     "download": "/cards/postcard-storybook-63-raccoon-picnic/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-60-duck-hideseek",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 꽃밭에서 숨바꼭질하는 아기 오리 가족 모양 컷 엽서",
+   "desc": "봄 햇살이 따뜻한 튤립 꽃밭에서 엄마 오리와 아기 오리 두 마리가 숨바꼭질을 합니다. 엄마 오리 뒤로 아기 오리가 얼굴을 내밀고, 다른 아기 오리는 큰 튤립 뒤에서 빼꼼 고개를 내밉니다. 점선을 따라 가위로 오리면 오리 가족 모양 그대로 서는 엽서가 됩니다. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "컷엽서",
+    "아기 오리",
+    "오리",
+    "튤립",
+    "숨바꼭질",
+    "봄날"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-60-duck-hideseek/cover.jpg",
+   "thumb": "/cards/postcard-cut-60-duck-hideseek/cover.jpg",
+   "og": "/cards/postcard-cut-60-duck-hideseek/og.jpg",
+   "promo": "/cards/postcard-cut-60-duck-hideseek/p1.jpg",
+   "setPdf": "/cards/postcard-cut-60-duck-hideseek/set.pdf",
+   "downloadName": "postcard-cut-60-duck-hideseek-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-25T05:45:30",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장",
+     "story": "A4 세로 한 장에 컷 엽서 두 장이 들어 있습니다. 점선을 따라 가위로 오리면 오리 가족 모양 엽서가 되니 여유를 조금 남겨 오리세요.",
+     "preview": "/cards/postcard-cut-60-duck-hideseek/p1.jpg",
+     "small": "/cards/postcard-cut-60-duck-hideseek/p1.jpg",
+     "print": "/cards/postcard-cut-60-duck-hideseek/p1-print.jpg",
+     "social": "/cards/postcard-cut-60-duck-hideseek/p1.jpg",
+     "download": "/cards/postcard-cut-60-duck-hideseek/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "spring-set-31-fawn-swing",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 민들레 언덕에서 그네 타는 아기 사슴 남매 카드 세트",
+   "desc": "봄 햇살이 가득한 민들레 언덕, 큰 나무 가지에 매단 그네에서 아기 사슴 여동생이 두 손으로 줄을 잡고 신나게 그네를 탑니다. 오빠 사슴은 그네 뒤에서 두 손으로 등을 밀어 주며 환하게 웃습니다. 1페이지는 가로 접는 카드 두 장, 2페이지는 맞춤 봉투 전개도입니다.",
+   "tags": [
+    "봄",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "그네",
+    "아기 사슴",
+    "사슴",
+    "민들레"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/spring-set-31-fawn-swing/cover.jpg",
+   "thumb": "/cards/spring-set-31-fawn-swing/cover.jpg",
+   "og": "/cards/spring-set-31-fawn-swing/og.jpg",
+   "promo": "/cards/spring-set-31-fawn-swing/p1.jpg",
+   "setPdf": "/cards/spring-set-31-fawn-swing/set.pdf",
+   "downloadName": "spring-set-31-fawn-swing-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-25T05:46:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "94×132mm",
+     "story": "A4 세로 한 장을 바깥 실선대로 두 장으로 자르고 가운데 점선에서 반 접으면 94×132mm 카드 두 장이 됩니다. 안쪽 흰 면에 봄날의 따뜻한 인사를 적으세요.",
+     "preview": "/cards/spring-set-31-fawn-swing/p1.jpg",
+     "small": "/cards/spring-set-31-fawn-swing/p1.jpg",
+     "print": "/cards/spring-set-31-fawn-swing/p1-print.jpg",
+     "social": "/cards/spring-set-31-fawn-swing/p1.jpg",
+     "download": "/cards/spring-set-31-fawn-swing/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "147×107mm",
+     "story": "실선을 따라 오려 점선으로 접고 양옆 날개와 아래 날개에 풀칠해 붙이면 147×107mm 봉투가 됩니다. 접은 카드를 가로로 넣어 보내세요.",
+     "preview": "/cards/spring-set-31-fawn-swing/p2.jpg",
+     "small": "/cards/spring-set-31-fawn-swing/p2.jpg",
+     "print": "/cards/spring-set-31-fawn-swing/p2-print.jpg",
+     "social": "/cards/spring-set-31-fawn-swing/p2.jpg",
+     "download": "/cards/spring-set-31-fawn-swing/set.pdf"
+    }
+   ]
   }
  ]
 }
