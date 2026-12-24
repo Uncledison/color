@@ -17834,6 +17834,158 @@
      "download": "/cards/spring-set-29-ladybug-family/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-62-cherry-picking",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 마당 앵두나무 아래에서 앵두 따는 할머니와 손녀 엽서",
+   "desc": "봄 햇살이 따뜻한 시골 마당, 앵두나무에 빨간 앵두가 주렁주렁 열렸습니다. 할머니가 나뭇가지를 살며시 잡아 내려 주고, 손녀가 까치발을 들고 두 손으로 앵두를 땁니다. 바구니에는 앵두가 수북합니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄할 수 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "앵두",
+    "앵두나무",
+    "할머니",
+    "손녀",
+    "마당",
+    "봄날"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-62-cherry-picking/cover.jpg",
+   "thumb": "/cards/postcard-storybook-62-cherry-picking/cover.jpg",
+   "og": "/cards/postcard-storybook-62-cherry-picking/og.jpg",
+   "promo": "/cards/postcard-storybook-62-cherry-picking/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-62-cherry-picking/set.pdf",
+   "downloadName": "postcard-storybook-62-cherry-picking-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-25T04:55:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 180g 종이에 실제 크기로 인쇄하세요.",
+     "preview": "/cards/postcard-storybook-62-cherry-picking/p1.jpg",
+     "small": "/cards/postcard-storybook-62-cherry-picking/p1.jpg",
+     "print": "/cards/postcard-storybook-62-cherry-picking/p1-print.jpg",
+     "social": "/cards/postcard-storybook-62-cherry-picking/p1.jpg",
+     "download": "/cards/postcard-storybook-62-cherry-picking/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. A7 봉투에 들어갑니다.",
+     "preview": "/cards/postcard-storybook-62-cherry-picking/p2.jpg",
+     "small": "/cards/postcard-storybook-62-cherry-picking/p2.jpg",
+     "print": "/cards/postcard-storybook-62-cherry-picking/p2-print.jpg",
+     "social": "/cards/postcard-storybook-62-cherry-picking/p2.jpg",
+     "download": "/cards/postcard-storybook-62-cherry-picking/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-59-grandpa-shoulders",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 할아버지 어깨에 올라탄 손자 모양 컷 엽서",
+   "desc": "봄날 마당, 할아버지 어깨 위에 올라탄 손자가 활짝 웃으며 한 손에 개나리 가지를 들고 다른 손을 힘차게 흔듭니다. 할아버지도 환하게 웃으며 손자의 두 발목을 살며시 잡아 주고 있습니다. 점선을 따라 가위로 오리면 할아버지와 손자 모양 그대로 서는 엽서가 됩니다. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "컷엽서",
+    "할아버지",
+    "손자",
+    "개나리",
+    "어깨",
+    "봄날"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-59-grandpa-shoulders/cover.jpg",
+   "thumb": "/cards/postcard-cut-59-grandpa-shoulders/cover.jpg",
+   "og": "/cards/postcard-cut-59-grandpa-shoulders/og.jpg",
+   "promo": "/cards/postcard-cut-59-grandpa-shoulders/p1.jpg",
+   "setPdf": "/cards/postcard-cut-59-grandpa-shoulders/set.pdf",
+   "downloadName": "postcard-cut-59-grandpa-shoulders-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-25T04:55:30",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장",
+     "story": "A4 세로 한 장에 컷 엽서 두 장이 들어 있습니다. 점선을 따라 가위로 오리면 할아버지 어깨에 올라탄 손자 모양 엽서가 되니 여유를 조금 남겨 오리세요.",
+     "preview": "/cards/postcard-cut-59-grandpa-shoulders/p1.jpg",
+     "small": "/cards/postcard-cut-59-grandpa-shoulders/p1.jpg",
+     "print": "/cards/postcard-cut-59-grandpa-shoulders/p1-print.jpg",
+     "social": "/cards/postcard-cut-59-grandpa-shoulders/p1.jpg",
+     "download": "/cards/postcard-cut-59-grandpa-shoulders/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "spring-set-30-straw-rope",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 마당에서 새끼줄 꼬는 할아버지와 손자 카드 세트",
+   "desc": "봄 햇살이 가득한 시골 마당, 할아버지와 손자가 마주 앉아 황금빛 볏짚으로 새끼줄을 꼽니다. 할아버지가 팽팽하게 줄을 잡고, 손자가 나무 손잡이를 돌리며 힘차게 웃습니다. 담장 위 참새 두 마리도 구경을 옵니다. 1페이지는 가로 접는 카드 두 장, 2페이지는 맞춤 봉투 전개도입니다.",
+   "tags": [
+    "봄",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "새끼줄",
+    "할아버지",
+    "손자",
+    "마당"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/spring-set-30-straw-rope/cover.jpg",
+   "thumb": "/cards/spring-set-30-straw-rope/cover.jpg",
+   "og": "/cards/spring-set-30-straw-rope/og.jpg",
+   "promo": "/cards/spring-set-30-straw-rope/p1.jpg",
+   "setPdf": "/cards/spring-set-30-straw-rope/set.pdf",
+   "downloadName": "spring-set-30-straw-rope-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-25T04:56:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "94×132mm",
+     "story": "A4 세로 한 장을 바깥 실선대로 두 장으로 자르고 가운데 점선에서 반 접으면 94×132mm 카드 두 장이 됩니다. 안쪽 흰 면에 봄날의 따뜻한 인사를 적으세요.",
+     "preview": "/cards/spring-set-30-straw-rope/p1.jpg",
+     "small": "/cards/spring-set-30-straw-rope/p1.jpg",
+     "print": "/cards/spring-set-30-straw-rope/p1-print.jpg",
+     "social": "/cards/spring-set-30-straw-rope/p1.jpg",
+     "download": "/cards/spring-set-30-straw-rope/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "147×107mm",
+     "story": "실선을 따라 오려 점선으로 접고 양옆 날개와 아래 날개에 풀칠해 붙이면 147×107mm 봉투가 됩니다. 접은 카드를 가로로 넣어 보내세요.",
+     "preview": "/cards/spring-set-30-straw-rope/p2.jpg",
+     "small": "/cards/spring-set-30-straw-rope/p2.jpg",
+     "print": "/cards/spring-set-30-straw-rope/p2-print.jpg",
+     "social": "/cards/spring-set-30-straw-rope/p2.jpg",
+     "download": "/cards/spring-set-30-straw-rope/set.pdf"
+    }
+   ]
   }
  ]
 }
