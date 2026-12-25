@@ -18440,6 +18440,158 @@
      "download": "/cards/spring-set-33-turtle-walk/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-66-grass-doll",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 마당에서 풀각시 인형 만드는 할머니와 손녀 엽서",
+   "desc": "봄 햇살이 따뜻한 마당의 낮은 나무상 앞, 할머니와 손녀가 풀과 꽃으로 풀각시 인형을 만듭니다. 손녀가 분홍 진달래 가지를 들고 웃고, 할머니가 풀각시 인형의 허리에 풀을 감아 치마를 여며 줍니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄할 수 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "풀각시",
+    "할머니",
+    "손녀",
+    "진달래",
+    "봄날",
+    "마당"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-66-grass-doll/cover.jpg",
+   "thumb": "/cards/postcard-storybook-66-grass-doll/cover.jpg",
+   "og": "/cards/postcard-storybook-66-grass-doll/og.jpg",
+   "promo": "/cards/postcard-storybook-66-grass-doll/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-66-grass-doll/set.pdf",
+   "downloadName": "postcard-storybook-66-grass-doll-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-26T00:20:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 180g 종이에 실제 크기로 인쇄하세요.",
+     "preview": "/cards/postcard-storybook-66-grass-doll/p1.jpg",
+     "small": "/cards/postcard-storybook-66-grass-doll/p1.jpg",
+     "print": "/cards/postcard-storybook-66-grass-doll/p1-print.jpg",
+     "social": "/cards/postcard-storybook-66-grass-doll/p1.jpg",
+     "download": "/cards/postcard-storybook-66-grass-doll/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. A7 봉투에 들어갑니다.",
+     "preview": "/cards/postcard-storybook-66-grass-doll/p2.jpg",
+     "small": "/cards/postcard-storybook-66-grass-doll/p2.jpg",
+     "print": "/cards/postcard-storybook-66-grass-doll/p2-print.jpg",
+     "social": "/cards/postcard-storybook-66-grass-doll/p2.jpg",
+     "download": "/cards/postcard-storybook-66-grass-doll/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-63-butterfly-net-girl",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 나비 채를 든 꼬마 소녀 모양 컷 엽서",
+   "desc": "봄 햇살이 따뜻한 날, 밀짚모자를 쓴 꼬마 소녀가 나비 채를 들고 한 손에는 개나리 꽃다발을 안고 환하게 웃습니다. 노란 나비 한 마리가 나비 채 위에 살포시 앉았습니다. 점선을 따라 가위로 오리면 꼬마 소녀와 나비 채, 나비 모양 그대로 서는 엽서가 됩니다. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "컷엽서",
+    "꼬마 소녀",
+    "나비 채",
+    "나비",
+    "개나리",
+    "봄날"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-63-butterfly-net-girl/cover.jpg",
+   "thumb": "/cards/postcard-cut-63-butterfly-net-girl/cover.jpg",
+   "og": "/cards/postcard-cut-63-butterfly-net-girl/og.jpg",
+   "promo": "/cards/postcard-cut-63-butterfly-net-girl/p1.jpg",
+   "setPdf": "/cards/postcard-cut-63-butterfly-net-girl/set.pdf",
+   "downloadName": "postcard-cut-63-butterfly-net-girl-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-26T00:20:30",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장",
+     "story": "A4 세로 한 장에 컷 엽서 두 장이 들어 있습니다. 점선을 따라 가위로 오리면 나비 채를 든 꼬마 소녀 모양 엽서가 되니 여유를 조금 남겨 오리세요.",
+     "preview": "/cards/postcard-cut-63-butterfly-net-girl/p1.jpg",
+     "small": "/cards/postcard-cut-63-butterfly-net-girl/p1.jpg",
+     "print": "/cards/postcard-cut-63-butterfly-net-girl/p1-print.jpg",
+     "social": "/cards/postcard-cut-63-butterfly-net-girl/p1.jpg",
+     "download": "/cards/postcard-cut-63-butterfly-net-girl/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "spring-set-34-flower-bookmark",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 마당에서 꽃 책갈피 만드는 할머니와 손녀 카드 세트",
+   "desc": "봄 햇살이 따뜻한 마당의 낮은 나무상에서 할머니와 손녀가 꽃 책갈피를 만듭니다. 할머니가 펼친 책 위에 놓인 책갈피에 눌러 말린 분홍 꽃잎을 조심스레 올려놓고, 손녀가 완성한 꽃 책갈피를 두 손으로 들어 보이며 환하게 웃습니다. 1페이지는 가로 접는 카드 두 장, 2페이지는 맞춤 봉투 전개도입니다.",
+   "tags": [
+    "봄",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "책갈피",
+    "할머니",
+    "손녀",
+    "꽃"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/spring-set-34-flower-bookmark/cover.jpg",
+   "thumb": "/cards/spring-set-34-flower-bookmark/cover.jpg",
+   "og": "/cards/spring-set-34-flower-bookmark/og.jpg",
+   "promo": "/cards/spring-set-34-flower-bookmark/p1.jpg",
+   "setPdf": "/cards/spring-set-34-flower-bookmark/set.pdf",
+   "downloadName": "spring-set-34-flower-bookmark-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-26T00:21:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "94×132mm",
+     "story": "A4 세로 한 장을 바깥 실선대로 두 장으로 자르고 가운데 점선에서 반 접으면 94×132mm 카드 두 장이 됩니다. 안쪽 흰 면에 봄날의 따뜻한 인사를 적으세요.",
+     "preview": "/cards/spring-set-34-flower-bookmark/p1.jpg",
+     "small": "/cards/spring-set-34-flower-bookmark/p1.jpg",
+     "print": "/cards/spring-set-34-flower-bookmark/p1-print.jpg",
+     "social": "/cards/spring-set-34-flower-bookmark/p1.jpg",
+     "download": "/cards/spring-set-34-flower-bookmark/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "147×107mm",
+     "story": "실선을 따라 오려 점선으로 접고 양옆 날개와 아래 날개에 풀칠해 붙이면 147×107mm 봉투가 됩니다. 접은 카드를 가로로 넣어 보내세요.",
+     "preview": "/cards/spring-set-34-flower-bookmark/p2.jpg",
+     "small": "/cards/spring-set-34-flower-bookmark/p2.jpg",
+     "print": "/cards/spring-set-34-flower-bookmark/p2-print.jpg",
+     "social": "/cards/spring-set-34-flower-bookmark/p2.jpg",
+     "download": "/cards/spring-set-34-flower-bookmark/set.pdf"
+    }
+   ]
   }
  ]
 }
