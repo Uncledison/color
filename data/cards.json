@@ -18289,6 +18289,157 @@
      "download": "/cards/spring-set-32-wheelbarrow/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-65-giraffe-blossom",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 벚꽃 핀 초원의 아기 기린과 엄마 기린 엽서",
+   "desc": "봄 햇살이 따뜻한 초원 언덕, 벚꽃이 활짝 핀 나무 아래에 엄마 기린과 아기 기린이 나란히 서서 다정하게 얼굴을 맞댑니다. 아기 기린은 엄마 기린의 긴 목에 볼을 대고 환하게 웃습니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄할 수 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "기린",
+    "아기 기린",
+    "엄마 기린",
+    "벚꽃",
+    "초원",
+    "봄날"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-65-giraffe-blossom/cover.jpg",
+   "thumb": "/cards/postcard-storybook-65-giraffe-blossom/cover.jpg",
+   "og": "/cards/postcard-storybook-65-giraffe-blossom/og.jpg",
+   "promo": "/cards/postcard-storybook-65-giraffe-blossom/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-65-giraffe-blossom/set.pdf",
+   "downloadName": "postcard-storybook-65-giraffe-blossom-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-25T23:30:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 180g 종이에 실제 크기로 인쇄하세요.",
+     "preview": "/cards/postcard-storybook-65-giraffe-blossom/p1.jpg",
+     "small": "/cards/postcard-storybook-65-giraffe-blossom/p1.jpg",
+     "print": "/cards/postcard-storybook-65-giraffe-blossom/p1-print.jpg",
+     "social": "/cards/postcard-storybook-65-giraffe-blossom/p1.jpg",
+     "download": "/cards/postcard-storybook-65-giraffe-blossom/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. A7 봉투에 들어갑니다.",
+     "preview": "/cards/postcard-storybook-65-giraffe-blossom/p2.jpg",
+     "small": "/cards/postcard-storybook-65-giraffe-blossom/p2.jpg",
+     "print": "/cards/postcard-storybook-65-giraffe-blossom/p2-print.jpg",
+     "social": "/cards/postcard-storybook-65-giraffe-blossom/p2.jpg",
+     "download": "/cards/postcard-storybook-65-giraffe-blossom/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-62-koala-blossom",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 벚꽃 가지에 매달린 아기 코알라 모양 컷 엽서",
+   "desc": "봄 햇살이 따뜻한 날, 벚꽃이 핀 가지에 동그란 아기 코알라가 두 팔로 매달려 환하게 웃습니다. 점선을 따라 가위로 오리면 아기 코알라와 벚꽃 가지 모양 그대로 서는 엽서가 됩니다. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "컷엽서",
+    "코알라",
+    "아기 코알라",
+    "벚꽃",
+    "봄날"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-62-koala-blossom/cover.jpg",
+   "thumb": "/cards/postcard-cut-62-koala-blossom/cover.jpg",
+   "og": "/cards/postcard-cut-62-koala-blossom/og.jpg",
+   "promo": "/cards/postcard-cut-62-koala-blossom/p1.jpg",
+   "setPdf": "/cards/postcard-cut-62-koala-blossom/set.pdf",
+   "downloadName": "postcard-cut-62-koala-blossom-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-25T23:30:30",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장",
+     "story": "A4 세로 한 장에 컷 엽서 두 장이 들어 있습니다. 점선을 따라 가위로 오리면 아기 코알라 모양 엽서가 되니 여유를 조금 남겨 오리세요.",
+     "preview": "/cards/postcard-cut-62-koala-blossom/p1.jpg",
+     "small": "/cards/postcard-cut-62-koala-blossom/p1.jpg",
+     "print": "/cards/postcard-cut-62-koala-blossom/p1-print.jpg",
+     "social": "/cards/postcard-cut-62-koala-blossom/p1.jpg",
+     "download": "/cards/postcard-cut-62-koala-blossom/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "spring-set-33-turtle-walk",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 꽃밭을 걷는 아기 거북과 엄마 거북 카드 세트",
+   "desc": "봄 햇살이 따뜻한 꽃밭 길, 엄마 거북이 아기 거북과 나란히 천천히 걸어갑니다. 아기 거북은 노란 민들레와 하얀 데이지가 핀 길을 신나서 따라 걷습니다. 1페이지는 가로 접는 카드 두 장, 2페이지는 맞춤 봉투 전개도입니다.",
+   "tags": [
+    "봄",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "거북",
+    "아기 거북",
+    "엄마 거북",
+    "꽃밭"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/spring-set-33-turtle-walk/cover.jpg",
+   "thumb": "/cards/spring-set-33-turtle-walk/cover.jpg",
+   "og": "/cards/spring-set-33-turtle-walk/og.jpg",
+   "promo": "/cards/spring-set-33-turtle-walk/p1.jpg",
+   "setPdf": "/cards/spring-set-33-turtle-walk/set.pdf",
+   "downloadName": "spring-set-33-turtle-walk-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-25T23:31:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "94×132mm",
+     "story": "A4 세로 한 장을 바깥 실선대로 두 장으로 자르고 가운데 점선에서 반 접으면 94×132mm 카드 두 장이 됩니다. 안쪽 흰 면에 봄날의 따뜻한 인사를 적으세요.",
+     "preview": "/cards/spring-set-33-turtle-walk/p1.jpg",
+     "small": "/cards/spring-set-33-turtle-walk/p1.jpg",
+     "print": "/cards/spring-set-33-turtle-walk/p1-print.jpg",
+     "social": "/cards/spring-set-33-turtle-walk/p1.jpg",
+     "download": "/cards/spring-set-33-turtle-walk/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "147×107mm",
+     "story": "실선을 따라 오려 점선으로 접고 양옆 날개와 아래 날개에 풀칠해 붙이면 147×107mm 봉투가 됩니다. 접은 카드를 가로로 넣어 보내세요.",
+     "preview": "/cards/spring-set-33-turtle-walk/p2.jpg",
+     "small": "/cards/spring-set-33-turtle-walk/p2.jpg",
+     "print": "/cards/spring-set-33-turtle-walk/p2-print.jpg",
+     "social": "/cards/spring-set-33-turtle-walk/p2.jpg",
+     "download": "/cards/spring-set-33-turtle-walk/set.pdf"
+    }
+   ]
   }
  ]
 }
