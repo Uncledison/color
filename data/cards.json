@@ -19048,6 +19048,157 @@
      "download": "/cards/spring-set-37-crane-mist/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-70-play-house",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 마당에서 꽃잎 소꿉놀이하는 할머니와 손녀 엽서",
+   "desc": "봄 햇살이 따뜻한 시골 마당, 할머니와 손녀가 돗자리에 앉아 꽃잎으로 소꿉놀이를 해요. 손녀가 작은 쟁반에 꽃잎 접시를 담아 내밀면 할머니가 두 손을 모으고 환하게 웃으며 맛보는 흉내를 내지요. 활짝 핀 살구꽃과 개나리, 장독대가 봄날의 정취를 더해요. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄할 수 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "소꿉놀이",
+    "꽃잎",
+    "할머니",
+    "손녀",
+    "마당",
+    "봄날"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-70-play-house/cover.jpg",
+   "thumb": "/cards/postcard-storybook-70-play-house/cover.jpg",
+   "og": "/cards/postcard-storybook-70-play-house/og.jpg",
+   "promo": "/cards/postcard-storybook-70-play-house/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-70-play-house/set.pdf",
+   "downloadName": "postcard-storybook-70-play-house-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-26T14:12:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 180g 종이에 실제 크기로 인쇄하세요.",
+     "preview": "/cards/postcard-storybook-70-play-house/p1.jpg",
+     "small": "/cards/postcard-storybook-70-play-house/p1.jpg",
+     "print": "/cards/postcard-storybook-70-play-house/p1-print.jpg",
+     "social": "/cards/postcard-storybook-70-play-house/p1.jpg",
+     "download": "/cards/postcard-storybook-70-play-house/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. A7 봉투에 들어갑니다.",
+     "preview": "/cards/postcard-storybook-70-play-house/p2.jpg",
+     "small": "/cards/postcard-storybook-70-play-house/p2.jpg",
+     "print": "/cards/postcard-storybook-70-play-house/p2-print.jpg",
+     "social": "/cards/postcard-storybook-70-play-house/p2.jpg",
+     "download": "/cards/postcard-storybook-70-play-house/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-67-magnolia-girl",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 목련 꽃가지를 안은 꼬마 소녀 모양 컷 엽서",
+   "desc": "봄날 마당에 활짝 핀 목련 꽃가지 한 아름을 꼬마 소녀가 두 팔로 안고 환하게 웃어요. 크림빛 목련 꽃잎에 살짝 번진 분홍빛이 봄 햇살처럼 포근합니다. 점선을 따라 가위로 오리면 꼬마 소녀 모양 엽서가 됩니다. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "컷엽서",
+    "목련",
+    "꽃가지",
+    "꼬마 소녀",
+    "봄날"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-67-magnolia-girl/cover.jpg",
+   "thumb": "/cards/postcard-cut-67-magnolia-girl/cover.jpg",
+   "og": "/cards/postcard-cut-67-magnolia-girl/og.jpg",
+   "promo": "/cards/postcard-cut-67-magnolia-girl/p1.jpg",
+   "setPdf": "/cards/postcard-cut-67-magnolia-girl/set.pdf",
+   "downloadName": "postcard-cut-67-magnolia-girl-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-26T14:12:30",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장",
+     "story": "A4 세로 한 장에 컷 엽서 두 장이 들어 있습니다. 점선을 따라 가위로 오리면 목련 꽃가지를 안은 꼬마 소녀 모양 엽서가 되니 여유를 조금 남겨 오리세요.",
+     "preview": "/cards/postcard-cut-67-magnolia-girl/p1.jpg",
+     "small": "/cards/postcard-cut-67-magnolia-girl/p1.jpg",
+     "print": "/cards/postcard-cut-67-magnolia-girl/p1-print.jpg",
+     "social": "/cards/postcard-cut-67-magnolia-girl/p1.jpg",
+     "download": "/cards/postcard-cut-67-magnolia-girl/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "spring-set-38-dasulgi-stream",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 개울가에서 다슬기 줍는 할머니와 손자 카드 세트",
+   "desc": "봄날 맑은 개울가, 할머니와 손자가 돌 위에 쪼그려 앉아 다슬기를 줍고 있어요. 손자가 손가락 사이에 다슬기 한 마리를 들고 신이 나서 웃으면 할머니가 바가지와 조리로 물을 휘저어요. 버드나무와 개나리, 살구꽃이 핀 개울가에 봄 햇살이 반짝입니다. 1페이지는 가로 접는 카드 두 장, 2페이지는 맞춤 봉투 전개도입니다.",
+   "tags": [
+    "봄",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "다슬기",
+    "개울가",
+    "할머니",
+    "손자"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/spring-set-38-dasulgi-stream/cover.jpg",
+   "thumb": "/cards/spring-set-38-dasulgi-stream/cover.jpg",
+   "og": "/cards/spring-set-38-dasulgi-stream/og.jpg",
+   "promo": "/cards/spring-set-38-dasulgi-stream/p1.jpg",
+   "setPdf": "/cards/spring-set-38-dasulgi-stream/set.pdf",
+   "downloadName": "spring-set-38-dasulgi-stream-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-26T14:13:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "94×132mm",
+     "story": "A4 세로 한 장을 바깥 실선대로 두 장으로 자르고 가운데 점선에서 반 접으면 94×132mm 카드 두 장이 됩니다. 안쪽 흰 면에 봄날의 따뜻한 인사를 적으세요.",
+     "preview": "/cards/spring-set-38-dasulgi-stream/p1.jpg",
+     "small": "/cards/spring-set-38-dasulgi-stream/p1.jpg",
+     "print": "/cards/spring-set-38-dasulgi-stream/p1-print.jpg",
+     "social": "/cards/spring-set-38-dasulgi-stream/p1.jpg",
+     "download": "/cards/spring-set-38-dasulgi-stream/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "147×107mm",
+     "story": "실선을 따라 오려 점선으로 접고 양옆 날개와 아래 날개에 풀칠해 붙이면 147×107mm 봉투가 됩니다. 접은 카드를 가로로 넣어 보내세요.",
+     "preview": "/cards/spring-set-38-dasulgi-stream/p2.jpg",
+     "small": "/cards/spring-set-38-dasulgi-stream/p2.jpg",
+     "print": "/cards/spring-set-38-dasulgi-stream/p2-print.jpg",
+     "social": "/cards/spring-set-38-dasulgi-stream/p2.jpg",
+     "download": "/cards/spring-set-38-dasulgi-stream/set.pdf"
+    }
+   ]
   }
  ]
 }
