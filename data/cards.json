@@ -19955,6 +19955,157 @@
      "download": "/cards/spring-set-43-toad-bank/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-76-petal-handkerchief",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 마당에서 꽃잎 손수건 물들이는 할머니와 손녀 엽서",
+   "desc": "봄날 시골 마당, 벚꽃이 흩날리는 돌판 위에 하얀 손수건을 펼치고 할머니와 손녀가 봄꽃잎으로 꽃물을 들이고 있어요. 손녀는 작은 나무망치로 꽃잎을 톡톡 두드리고, 할머니는 무릎에 손을 올린 채 흐뭇하게 바라보지요. 바구니에는 진달래와 민들레, 벚꽃이 가득 담겨 있어요. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄할 수 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "손수건",
+    "꽃물",
+    "꽃잎",
+    "할머니",
+    "손녀",
+    "한국적 봄 풍경"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-76-petal-handkerchief/cover.jpg",
+   "thumb": "/cards/postcard-storybook-76-petal-handkerchief/cover.jpg",
+   "og": "/cards/postcard-storybook-76-petal-handkerchief/og.jpg",
+   "promo": "/cards/postcard-storybook-76-petal-handkerchief/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-76-petal-handkerchief/set.pdf",
+   "downloadName": "postcard-storybook-76-petal-handkerchief-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-27T19:20:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 180g 종이에 실제 크기로 인쇄하세요.",
+     "preview": "/cards/postcard-storybook-76-petal-handkerchief/p1.jpg",
+     "small": "/cards/postcard-storybook-76-petal-handkerchief/p1.jpg",
+     "print": "/cards/postcard-storybook-76-petal-handkerchief/p1-print.jpg",
+     "social": "/cards/postcard-storybook-76-petal-handkerchief/p1.jpg",
+     "download": "/cards/postcard-storybook-76-petal-handkerchief/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. A7 봉투에 들어갑니다.",
+     "preview": "/cards/postcard-storybook-76-petal-handkerchief/p2.jpg",
+     "small": "/cards/postcard-storybook-76-petal-handkerchief/p2.jpg",
+     "print": "/cards/postcard-storybook-76-petal-handkerchief/p2-print.jpg",
+     "social": "/cards/postcard-storybook-76-petal-handkerchief/p2.jpg",
+     "download": "/cards/postcard-storybook-76-petal-handkerchief/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-73-dyed-scarf-girl",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 꽃물 손수건을 머리에 쓴 꼬마 소녀 모양 컷 엽서",
+   "desc": "봄날 꽃밭에서 꽃물 들인 하얀 손수건을 머리에 쓰고 봄꽃 바구니를 두 손에 안은 꼬마 소녀예요. 손수건에는 진달래와 민들레, 제비꽃 무늬가 꽃잎을 눌러 찍은 듯 곱게 새겨져 있지요. 점선을 따라 가위로 오리면 꼬마 소녀 모양 엽서가 됩니다. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "컷엽서",
+    "손수건",
+    "꽃물",
+    "꼬마 소녀",
+    "꽃바구니"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-73-dyed-scarf-girl/cover.jpg",
+   "thumb": "/cards/postcard-cut-73-dyed-scarf-girl/cover.jpg",
+   "og": "/cards/postcard-cut-73-dyed-scarf-girl/og.jpg",
+   "promo": "/cards/postcard-cut-73-dyed-scarf-girl/p1.jpg",
+   "setPdf": "/cards/postcard-cut-73-dyed-scarf-girl/set.pdf",
+   "downloadName": "postcard-cut-73-dyed-scarf-girl-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-27T19:20:30",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장",
+     "story": "A4 세로 한 장에 컷 엽서 두 장이 들어 있습니다. 점선을 따라 가위로 오리면 꽃물 손수건을 머리에 쓴 꼬마 소녀 모양 엽서가 되니 여유를 조금 남겨 오리세요.",
+     "preview": "/cards/postcard-cut-73-dyed-scarf-girl/p1.jpg",
+     "small": "/cards/postcard-cut-73-dyed-scarf-girl/p1.jpg",
+     "print": "/cards/postcard-cut-73-dyed-scarf-girl/p1-print.jpg",
+     "social": "/cards/postcard-cut-73-dyed-scarf-girl/p1.jpg",
+     "download": "/cards/postcard-cut-73-dyed-scarf-girl/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "spring-set-44-water-dropwort",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 마당에서 미나리 다듬는 할머니와 손자 카드 세트",
+   "desc": "봄날 시골 마당의 평상에 큰 대야를 놓고 할머니와 손자가 미나리를 다듬고 있어요. 할머니는 가위로 미나리 뿌리를 잘 다듬고, 손자는 대야에 담긴 맑은 물에 미나리를 씻지요. 옆에는 갓 씻은 미나리가 바구니에 수북이 담겨 있어요. 1페이지는 가로 접는 카드 두 장, 2페이지는 맞춤 봉투 전개도입니다.",
+   "tags": [
+    "봄",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "미나리",
+    "할머니",
+    "손자",
+    "봄나물"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/spring-set-44-water-dropwort/cover.jpg",
+   "thumb": "/cards/spring-set-44-water-dropwort/cover.jpg",
+   "og": "/cards/spring-set-44-water-dropwort/og.jpg",
+   "promo": "/cards/spring-set-44-water-dropwort/p1.jpg",
+   "setPdf": "/cards/spring-set-44-water-dropwort/set.pdf",
+   "downloadName": "spring-set-44-water-dropwort-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-27T19:21:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "94×132mm",
+     "story": "A4 세로 한 장을 바깥 실선대로 두 장으로 자르고 가운데 점선에서 반 접으면 94×132mm 카드 두 장이 됩니다. 안쪽 흰 면에 봄날의 따뜻한 인사를 적으세요.",
+     "preview": "/cards/spring-set-44-water-dropwort/p1.jpg",
+     "small": "/cards/spring-set-44-water-dropwort/p1.jpg",
+     "print": "/cards/spring-set-44-water-dropwort/p1-print.jpg",
+     "social": "/cards/spring-set-44-water-dropwort/p1.jpg",
+     "download": "/cards/spring-set-44-water-dropwort/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "147×107mm",
+     "story": "실선을 따라 오려 점선으로 접고 양옆 날개와 아래 날개에 풀칠해 붙이면 147×107mm 봉투가 됩니다. 접은 카드를 가로로 넣어 보내세요.",
+     "preview": "/cards/spring-set-44-water-dropwort/p2.jpg",
+     "small": "/cards/spring-set-44-water-dropwort/p2.jpg",
+     "print": "/cards/spring-set-44-water-dropwort/p2-print.jpg",
+     "social": "/cards/spring-set-44-water-dropwort/p2.jpg",
+     "download": "/cards/spring-set-44-water-dropwort/set.pdf"
+    }
+   ]
   }
  ]
 }
