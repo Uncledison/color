@@ -20253,6 +20253,153 @@
      "download": "/cards/spring-set-45-plum-tit/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-78-bleeding-heart-leopardcat",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 금낭화 핀 돌담길의 아기 삵 가족 엽서",
+   "desc": "봄날 햇살 아래 돌담을 따라 금낭화가 분홍빛 하트 꽃을 주렁주렁 매달고 피어 있어요. 담장 위에는 점박이 털이 멋진 엄마 삵과 아기 삵이 나란히 앉아 있고, 아기 삵은 두 앞발로 하트 모양 금낭화 한 송이를 살며시 감싸 들고 있지요. 뒤로는 하얀 이팝나무와 버드나무, 초가집 지붕과 봄 언덕이 부드럽게 이어집니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄할 수 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "삵",
+    "아기 삵",
+    "금낭화",
+    "돌담길"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-78-bleeding-heart-leopardcat/cover.jpg",
+   "thumb": "/cards/postcard-storybook-78-bleeding-heart-leopardcat/cover.jpg",
+   "og": "/cards/postcard-storybook-78-bleeding-heart-leopardcat/og.jpg",
+   "promo": "/cards/postcard-storybook-78-bleeding-heart-leopardcat/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-78-bleeding-heart-leopardcat/set.pdf",
+   "downloadName": "postcard-storybook-78-bleeding-heart-leopardcat-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-28T13:55:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 180g 종이에 실제 크기로 인쇄하세요.",
+     "preview": "/cards/postcard-storybook-78-bleeding-heart-leopardcat/p1.jpg",
+     "small": "/cards/postcard-storybook-78-bleeding-heart-leopardcat/p1.jpg",
+     "print": "/cards/postcard-storybook-78-bleeding-heart-leopardcat/p1-print.jpg",
+     "social": "/cards/postcard-storybook-78-bleeding-heart-leopardcat/p1.jpg",
+     "download": "/cards/postcard-storybook-78-bleeding-heart-leopardcat/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. A7 봉투에 들어갑니다.",
+     "preview": "/cards/postcard-storybook-78-bleeding-heart-leopardcat/p2.jpg",
+     "small": "/cards/postcard-storybook-78-bleeding-heart-leopardcat/p2.jpg",
+     "print": "/cards/postcard-storybook-78-bleeding-heart-leopardcat/p2-print.jpg",
+     "social": "/cards/postcard-storybook-78-bleeding-heart-leopardcat/p2.jpg",
+     "download": "/cards/postcard-storybook-78-bleeding-heart-leopardcat/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-75-dianthus-goral",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 패랭이꽃을 안은 아기 산양 모양 컷 엽서",
+   "desc": "봄날 햇살 아래 분홍 패랭이꽃이 활짝 피어나요. 뒤로 굽은 멋진 뿔과 복슬복슬한 털을 가진 아기 산양이 두 앞발로 패랭이꽃 꽃다발을 가슴에 안고 환하게 웃고 있지요. 귀 옆에는 작은 패랭이꽃 한 송이도 꽂고 있어요. 점선을 따라 가위로 오리면 아기 산양 모양 엽서가 됩니다. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "컷엽서",
+    "산양",
+    "아기 산양",
+    "패랭이꽃"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-75-dianthus-goral/cover.jpg",
+   "thumb": "/cards/postcard-cut-75-dianthus-goral/cover.jpg",
+   "og": "/cards/postcard-cut-75-dianthus-goral/og.jpg",
+   "promo": "/cards/postcard-cut-75-dianthus-goral/p1.jpg",
+   "setPdf": "/cards/postcard-cut-75-dianthus-goral/set.pdf",
+   "downloadName": "postcard-cut-75-dianthus-goral-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-28T13:55:30",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장",
+     "story": "A4 세로 한 장에 컷 엽서 두 장이 들어 있습니다. 점선을 따라 가위로 오리면 패랭이꽃을 안은 아기 산양 모양 엽서가 되니 여유를 조금 남겨 오리세요.",
+     "preview": "/cards/postcard-cut-75-dianthus-goral/p1.jpg",
+     "small": "/cards/postcard-cut-75-dianthus-goral/p1.jpg",
+     "print": "/cards/postcard-cut-75-dianthus-goral/p1-print.jpg",
+     "social": "/cards/postcard-cut-75-dianthus-goral/p1.jpg",
+     "download": "/cards/postcard-cut-75-dianthus-goral/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "spring-set-46-primrose-weasel",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 앵초 핀 마당의 아기 족제비 가족 카드 세트",
+   "desc": "봄날 시골 마당의 마루 곁에 앵초가 분홍빛과 노란빛으로 활짝 피었어요. 긴 몸과 복슬복슬한 꼬리가 매력적인 엄마 족제비와 아기 족제비가 나란히 앉아 있고, 아기 족제비는 노란 앵초 한 송이를 두 앞발로 들고 환하게 웃고 있지요. 뒤로는 기와 담장과 옹기 항아리, 하얀 꽃 핀 가지가 봄 햇살과 함께 보입니다. 1페이지는 가로 접는 카드 두 장, 2페이지는 맞춤 봉투 전개도입니다.",
+   "tags": [
+    "봄",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "족제비",
+    "아기 족제비",
+    "앵초"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/spring-set-46-primrose-weasel/cover.jpg",
+   "thumb": "/cards/spring-set-46-primrose-weasel/cover.jpg",
+   "og": "/cards/spring-set-46-primrose-weasel/og.jpg",
+   "promo": "/cards/spring-set-46-primrose-weasel/p1.jpg",
+   "setPdf": "/cards/spring-set-46-primrose-weasel/set.pdf",
+   "downloadName": "spring-set-46-primrose-weasel-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-28T13:56:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "94×132mm",
+     "story": "A4 세로 한 장을 바깥 실선대로 두 장으로 자르고 가운데 점선에서 반 접으면 94×132mm 카드 두 장이 됩니다. 안쪽 흰 면에 봄날의 따뜻한 인사를 적으세요.",
+     "preview": "/cards/spring-set-46-primrose-weasel/p1.jpg",
+     "small": "/cards/spring-set-46-primrose-weasel/p1.jpg",
+     "print": "/cards/spring-set-46-primrose-weasel/p1-print.jpg",
+     "social": "/cards/spring-set-46-primrose-weasel/p1.jpg",
+     "download": "/cards/spring-set-46-primrose-weasel/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "147×107mm",
+     "story": "실선을 따라 오려 점선으로 접고 양옆 날개와 아래 날개에 풀칠해 붙이면 147×107mm 봉투가 됩니다. 접은 카드를 가로로 넣어 보내세요.",
+     "preview": "/cards/spring-set-46-primrose-weasel/p2.jpg",
+     "small": "/cards/spring-set-46-primrose-weasel/p2.jpg",
+     "print": "/cards/spring-set-46-primrose-weasel/p2-print.jpg",
+     "social": "/cards/spring-set-46-primrose-weasel/p2.jpg",
+     "download": "/cards/spring-set-46-primrose-weasel/set.pdf"
+    }
+   ]
   }
  ]
 }
