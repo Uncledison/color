@@ -21583,6 +21583,155 @@
      "download": "/cards/spring-set-54-gull-family-reeds/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-87-beansprout-grandma-granddaughter",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 마당에서 콩나물 시루에 물 주는 할머니와 손녀 엽서",
+   "desc": "봄날 햇살이 따뜻한 시골 마당, 할머니와 손녀가 시루 가득 자란 콩나물에 물을 주고 있습니다. 할머니는 하얀 물동이를 기울여 졸졸 물을 붓고, 손녀는 노란 콩이 가득 담긴 바구니를 두 손으로 안고 까치발로 들여다봅니다. 돌담 너머로 개나리와 진달래가 활짝 피었고, 시루에서는 고소한 콩나물 향이 솔솔 풍깁니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄할 수 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "콩나물",
+    "시루",
+    "할머니",
+    "손녀",
+    "마당"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-87-beansprout-grandma-granddaughter/cover.jpg",
+   "thumb": "/cards/postcard-storybook-87-beansprout-grandma-granddaughter/cover.jpg",
+   "og": "/cards/postcard-storybook-87-beansprout-grandma-granddaughter/og.jpg",
+   "promo": "/cards/postcard-storybook-87-beansprout-grandma-granddaughter/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-87-beansprout-grandma-granddaughter/set.pdf",
+   "downloadName": "postcard-storybook-87-beansprout-grandma-granddaughter-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-30T14:22:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 180g 종이에 실제 크기로 인쇄하세요.",
+     "preview": "/cards/postcard-storybook-87-beansprout-grandma-granddaughter/p1.jpg",
+     "small": "/cards/postcard-storybook-87-beansprout-grandma-granddaughter/p1.jpg",
+     "print": "/cards/postcard-storybook-87-beansprout-grandma-granddaughter/p1-print.jpg",
+     "social": "/cards/postcard-storybook-87-beansprout-grandma-granddaughter/p1.jpg",
+     "download": "/cards/postcard-storybook-87-beansprout-grandma-granddaughter/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. A7 봉투에 들어갑니다.",
+     "preview": "/cards/postcard-storybook-87-beansprout-grandma-granddaughter/p2.jpg",
+     "small": "/cards/postcard-storybook-87-beansprout-grandma-granddaughter/p2.jpg",
+     "print": "/cards/postcard-storybook-87-beansprout-grandma-granddaughter/p2-print.jpg",
+     "social": "/cards/postcard-storybook-87-beansprout-grandma-granddaughter/p2.jpg",
+     "download": "/cards/postcard-storybook-87-beansprout-grandma-granddaughter/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-84-magnifier-boy",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 돋보기로 봄꽃을 들여다보는 꼬마 소년 모양 컷 엽서",
+   "desc": "봄날 마당 한쪽에서 꼬마 소년이 커다란 돋보기를 들고 보랏빛 제비꽃을 들여다보고 있어요. 동그란 돋보기 너머로 커다랗게 보이는 꽃잎과 소년의 반짝이는 눈이 천진합니다. 한 손에는 돋보기, 다른 한 손에는 제비꽃 다발을 들고 있어, 점선을 따라 가위로 오리면 소년 모양 엽서가 됩니다. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "컷엽서",
+    "돋보기",
+    "제비꽃",
+    "꼬마 소년"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-84-magnifier-boy/cover.jpg",
+   "thumb": "/cards/postcard-cut-84-magnifier-boy/cover.jpg",
+   "og": "/cards/postcard-cut-84-magnifier-boy/og.jpg",
+   "promo": "/cards/postcard-cut-84-magnifier-boy/p1.jpg",
+   "setPdf": "/cards/postcard-cut-84-magnifier-boy/set.pdf",
+   "downloadName": "postcard-cut-84-magnifier-boy-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-30T14:22:30",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장",
+     "story": "A4 세로 한 장에 컷 엽서 두 장이 들어 있습니다. 점선을 따라 가위로 오리면 돋보기로 봄꽃을 들여다보는 꼬마 소년 모양 엽서가 되니 여유를 조금 남겨 오리세요.",
+     "preview": "/cards/postcard-cut-84-magnifier-boy/p1.jpg",
+     "small": "/cards/postcard-cut-84-magnifier-boy/p1.jpg",
+     "print": "/cards/postcard-cut-84-magnifier-boy/p1-print.jpg",
+     "social": "/cards/postcard-cut-84-magnifier-boy/p1.jpg",
+     "download": "/cards/postcard-cut-84-magnifier-boy/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "spring-set-55-grass-fight-grandpa-grandson",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 마당에서 풀싸움하는 할아버지와 손자 카드 세트",
+   "desc": "봄날 따뜻한 마당에서 할아버지와 손자가 긴 풀잎 두 장을 서로 엇걸어 풀싸움을 하고 있어요. 할아버지는 안경 너머로 환하게 웃고, 손자는 두 손으로 풀잎을 꼭 쥔 채 얼굴이 활짝 폈습니다. 돌담 너머 개나리와 진달래가 노랗고 분홍빛으로 피었고, 마당 한쪽에는 큰 항아리가 놓여 있습니다. 1페이지는 가로 접는 카드 두 장, 2페이지는 맞춤 봉투 전개도입니다.",
+   "tags": [
+    "봄",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "풀싸움",
+    "할아버지",
+    "손자",
+    "마당"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/spring-set-55-grass-fight-grandpa-grandson/cover.jpg",
+   "thumb": "/cards/spring-set-55-grass-fight-grandpa-grandson/cover.jpg",
+   "og": "/cards/spring-set-55-grass-fight-grandpa-grandson/og.jpg",
+   "promo": "/cards/spring-set-55-grass-fight-grandpa-grandson/p1.jpg",
+   "setPdf": "/cards/spring-set-55-grass-fight-grandpa-grandson/set.pdf",
+   "downloadName": "spring-set-55-grass-fight-grandpa-grandson-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-30T14:23:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "94×132mm",
+     "story": "A4 세로 한 장을 바깥 실선대로 두 장으로 자르고 가운데 점선에서 반 접으면 94×132mm 카드 두 장이 됩니다. 안쪽 흰 면에 봄날의 따뜻한 인사를 적으세요.",
+     "preview": "/cards/spring-set-55-grass-fight-grandpa-grandson/p1.jpg",
+     "small": "/cards/spring-set-55-grass-fight-grandpa-grandson/p1.jpg",
+     "print": "/cards/spring-set-55-grass-fight-grandpa-grandson/p1-print.jpg",
+     "social": "/cards/spring-set-55-grass-fight-grandpa-grandson/p1.jpg",
+     "download": "/cards/spring-set-55-grass-fight-grandpa-grandson/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "147×107mm",
+     "story": "실선을 따라 오려 점선으로 접고 양옆 날개와 아래 날개에 풀칠해 붙이면 147×107mm 봉투가 됩니다. 접은 카드를 가로로 넣어 보내세요.",
+     "preview": "/cards/spring-set-55-grass-fight-grandpa-grandson/p2.jpg",
+     "small": "/cards/spring-set-55-grass-fight-grandpa-grandson/p2.jpg",
+     "print": "/cards/spring-set-55-grass-fight-grandpa-grandson/p2-print.jpg",
+     "social": "/cards/spring-set-55-grass-fight-grandpa-grandson/p2.jpg",
+     "download": "/cards/spring-set-55-grass-fight-grandpa-grandson/set.pdf"
+    }
+   ]
   }
  ]
 }
