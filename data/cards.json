@@ -21290,6 +21290,153 @@
      "download": "/cards/spring-set-52-camel-dandelion/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-85-egg-basket-grandma-grandson",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 닭장에서 달걀 줍는 할머니와 손자 엽서",
+   "desc": "봄날 햇살이 따뜻한 시골 마당, 낡은 닭장 앞에서 할머니와 손자가 갓 낳은 달걀을 줍고 있습니다. 손자는 짚둥지에서 따뜻한 달걀을 두 손으로 조심조심 들어 올리고, 할머니는 달걀이 가득 담긴 바구니를 안고 흐뭇하게 지켜봅니다. 닭장 앞마당에는 갈색 암탉 두 마리가 놀고, 뒤편으로는 하얀 꽃이 핀 나무와 노란 개나리 울타리가 봄볕에 반짝입니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄할 수 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "달걀",
+    "닭장",
+    "할머니",
+    "손자"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-85-egg-basket-grandma-grandson/cover.jpg",
+   "thumb": "/cards/postcard-storybook-85-egg-basket-grandma-grandson/cover.jpg",
+   "og": "/cards/postcard-storybook-85-egg-basket-grandma-grandson/og.jpg",
+   "promo": "/cards/postcard-storybook-85-egg-basket-grandma-grandson/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-85-egg-basket-grandma-grandson/set.pdf",
+   "downloadName": "postcard-storybook-85-egg-basket-grandma-grandson-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2026-12-29T20:40:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 180g 종이에 실제 크기로 인쇄하세요.",
+     "preview": "/cards/postcard-storybook-85-egg-basket-grandma-grandson/p1.jpg",
+     "small": "/cards/postcard-storybook-85-egg-basket-grandma-grandson/p1.jpg",
+     "print": "/cards/postcard-storybook-85-egg-basket-grandma-grandson/p1-print.jpg",
+     "social": "/cards/postcard-storybook-85-egg-basket-grandma-grandson/p1.jpg",
+     "download": "/cards/postcard-storybook-85-egg-basket-grandma-grandson/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. A7 봉투에 들어갑니다.",
+     "preview": "/cards/postcard-storybook-85-egg-basket-grandma-grandson/p2.jpg",
+     "small": "/cards/postcard-storybook-85-egg-basket-grandma-grandson/p2.jpg",
+     "print": "/cards/postcard-storybook-85-egg-basket-grandma-grandson/p2-print.jpg",
+     "social": "/cards/postcard-storybook-85-egg-basket-grandma-grandson/p2.jpg",
+     "download": "/cards/postcard-storybook-85-egg-basket-grandma-grandson/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-82-flute-boy",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 풀피리를 부는 꼬마 소년 모양 컷 엽서",
+   "desc": "봄날 마당에서 꼬마 소년이 풀잎 하나로 풀피리를 만들어 불고 있어요. 두 손으로 풀잎을 펴 들고 볼을 살짝 부풀려 부는 모습이 천진합니다. 발치에는 키 큰 풀잎 세 포기와 작은 봄꽃이 나란히 자라 있어, 점선을 따라 가위로 오리면 소년과 풀잎이 한 덩어리인 모양 엽서가 됩니다. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "컷엽서",
+    "풀피리",
+    "소년"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-82-flute-boy/cover.jpg",
+   "thumb": "/cards/postcard-cut-82-flute-boy/cover.jpg",
+   "og": "/cards/postcard-cut-82-flute-boy/og.jpg",
+   "promo": "/cards/postcard-cut-82-flute-boy/p1.jpg",
+   "setPdf": "/cards/postcard-cut-82-flute-boy/set.pdf",
+   "downloadName": "postcard-cut-82-flute-boy-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2026-12-29T20:40:30",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장",
+     "story": "A4 세로 한 장에 컷 엽서 두 장이 들어 있습니다. 점선을 따라 가위로 오리면 풀피리를 부는 꼬마 소년 모양 엽서가 되니 여유를 조금 남겨 오리세요.",
+     "preview": "/cards/postcard-cut-82-flute-boy/p1.jpg",
+     "small": "/cards/postcard-cut-82-flute-boy/p1.jpg",
+     "print": "/cards/postcard-cut-82-flute-boy/p1-print.jpg",
+     "social": "/cards/postcard-cut-82-flute-boy/p1.jpg",
+     "download": "/cards/postcard-cut-82-flute-boy/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "spring-set-53-pebble-tower-grandma-grandson",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 개울가에서 돌탑 쌓는 할머니와 손자 카드 세트",
+   "desc": "봄날 맑은 개울가 너른 바위 위에서 할머니와 손자가 조약돌을 하나씩 올려 돌탑을 쌓고 있어요. 손자가 맨 꼭대기에 동그란 돌 하나를 조심스레 올리고, 할머니는 매끈한 돌 두 개를 손에 쥔 채 흐뭇하게 바라봅니다. 버들가지가 늘어진 개울가에는 민들레와 제비꽃이 피고, 물 위로 봄볕이 반짝입니다. 1페이지는 가로 접는 카드 두 장, 2페이지는 맞춤 봉투 전개도입니다.",
+   "tags": [
+    "봄",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "돌탑",
+    "개울가",
+    "할머니",
+    "손자"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/spring-set-53-pebble-tower-grandma-grandson/cover.jpg",
+   "thumb": "/cards/spring-set-53-pebble-tower-grandma-grandson/cover.jpg",
+   "og": "/cards/spring-set-53-pebble-tower-grandma-grandson/og.jpg",
+   "promo": "/cards/spring-set-53-pebble-tower-grandma-grandson/p1.jpg",
+   "setPdf": "/cards/spring-set-53-pebble-tower-grandma-grandson/set.pdf",
+   "downloadName": "spring-set-53-pebble-tower-grandma-grandson-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2026-12-29T20:41:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "94×132mm",
+     "story": "A4 세로 한 장을 바깥 실선대로 두 장으로 자르고 가운데 점선에서 반 접으면 94×132mm 카드 두 장이 됩니다. 안쪽 흰 면에 봄날의 따뜻한 인사를 적으세요.",
+     "preview": "/cards/spring-set-53-pebble-tower-grandma-grandson/p1.jpg",
+     "small": "/cards/spring-set-53-pebble-tower-grandma-grandson/p1.jpg",
+     "print": "/cards/spring-set-53-pebble-tower-grandma-grandson/p1-print.jpg",
+     "social": "/cards/spring-set-53-pebble-tower-grandma-grandson/p1.jpg",
+     "download": "/cards/spring-set-53-pebble-tower-grandma-grandson/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "147×107mm",
+     "story": "실선을 따라 오려 점선으로 접고 양옆 날개와 아래 날개에 풀칠해 붙이면 147×107mm 봉투가 됩니다. 접은 카드를 가로로 넣어 보내세요.",
+     "preview": "/cards/spring-set-53-pebble-tower-grandma-grandson/p2.jpg",
+     "small": "/cards/spring-set-53-pebble-tower-grandma-grandson/p2.jpg",
+     "print": "/cards/spring-set-53-pebble-tower-grandma-grandson/p2-print.jpg",
+     "social": "/cards/spring-set-53-pebble-tower-grandma-grandson/p2.jpg",
+     "download": "/cards/spring-set-53-pebble-tower-grandma-grandson/set.pdf"
+    }
+   ]
   }
  ]
 }
