@@ -24,8 +24,8 @@ const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cards.json'), '
 const raw = DATA.items;
 const ids = raw.map((it) => it.id);
 
-test('카드·편지지 정적 데이터: 407종(4장 세트 68 · 2장 카드 세트 1 · 엽서 222[그중 일반+미니 2장 세트 106 · 보딩패스 8] · 1장 뒤집기 22 · 접이식 13 · 카드+봉투 세트 82), 모두 카드·편지지 대분류', () => {
-  assert.equal(raw.length, 407);
+test('카드·편지지 정적 데이터: 410종(4장 세트 68 · 2장 카드 세트 1 · 엽서 224[그중 일반+미니 2장 세트 107 · 보딩패스 8] · 1장 뒤집기 22 · 접이식 13 · 카드+봉투 세트 83), 모두 카드·편지지 대분류', () => {
+  assert.equal(raw.length, 410);
   const sets = raw.filter((it) => it.type === 'series' && !it.postcard && !it.foldSet);
   const foldSets = raw.filter((it) => it.foldSet);
   const flips = raw.filter((it) => it.type === 'single' && !it.postcard && !it.fold);
@@ -35,9 +35,9 @@ test('카드·편지지 정적 데이터: 407종(4장 세트 68 · 2장 카드 �
   assert.equal(sets.length, 68);
   assert.equal(flips.length, 22);
   assert.equal(folds.length, 13);
-  assert.equal(postcards.length, 222);
-  assert.equal(postSets.length, 106);
-  assert.equal(foldSets.length, 82);
+  assert.equal(postcards.length, 224);
+  assert.equal(postSets.length, 107);
+  assert.equal(foldSets.length, 83);
   for (const it of raw) {
     const norm = normalizeItem(it);
     assert.equal(norm.mainCategory, MAIN.CARD, it.id);
@@ -261,6 +261,7 @@ test('카드·편지지 정적 데이터: 407종(4장 세트 68 · 2장 카드 �
       'postcard-storybook-83-soap-grandma-granddaughter',
       'postcard-storybook-84-grebe-seedbed',
       'postcard-storybook-85-egg-basket-grandma-grandson',
+      'postcard-storybook-86-catfish-reservoir',
     ]
   );
 });
@@ -269,7 +270,9 @@ test('최신순 정렬: 2027-02-06 4종이 맨 위, 그다음 2027-02-05 4종, �
   const ALL = sortNewestFirst(raw.map(normalizeItem));
   assert.equal(ALL.length, raw.length);
   // 2026-12-17~18에 올린 18종(02-22~02-26 각 3종, 02-28 3종)이 맨 위
-  const NEW6 = ['spring-set-53-pebble-tower-grandma-grandson', 'postcard-cut-82-flute-boy',
+  const NEW6 = ['spring-set-54-gull-family-reeds', 'postcard-cut-83-diving-beetle',
+    'postcard-storybook-86-catfish-reservoir',
+    'spring-set-53-pebble-tower-grandma-grandson', 'postcard-cut-82-flute-boy',
     'postcard-storybook-85-egg-basket-grandma-grandson',
     'spring-set-52-camel-dandelion', 'postcard-cut-81-parrot-multiflora',
     'postcard-storybook-84-grebe-seedbed',
