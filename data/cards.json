@@ -22334,6 +22334,159 @@
      "download": "/cards/spring-set-59-silkworm-tray/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-92-hedgehog-blossom",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 복사꽃 핀 언덕의 아기 고슴도치 가족 엽서",
+   "desc": "복사꽃이 활짝 핀 봄날 언덕, 초록 잔디 위에서 고슴도치 가족 네 마리가 꽃 아래 소풍을 즐겨요. 엄마 고슴도치는 꽃잎을 담은 바구니를 무릎에 두고, 아기 고슴도치는 복사꽃 한 송이를 코에 대고 냄새를 맡아요. 한 아기는 머리에 꽃을 얹고, 막내는 떨어진 꽃잎을 두 손에 모아 안고 있어요. 뒤로는 복사꽃이 하늘하늘 핀 복사나무와 나지막한 봄 산이 보입니다. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄할 수 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "복사꽃",
+    "고슴도치",
+    "아기 고슴도치",
+    "언덕",
+    "가족",
+    "소풍",
+    "꽃잎"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-92-hedgehog-blossom/cover.jpg",
+   "thumb": "/cards/postcard-storybook-92-hedgehog-blossom/cover.jpg",
+   "og": "/cards/postcard-storybook-92-hedgehog-blossom/og.jpg",
+   "promo": "/cards/postcard-storybook-92-hedgehog-blossom/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-92-hedgehog-blossom/set.pdf",
+   "downloadName": "postcard-storybook-92-hedgehog-blossom-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2027-01-01T19:28:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 180g 종이에 실제 크기로 인쇄하세요.",
+     "preview": "/cards/postcard-storybook-92-hedgehog-blossom/p1.jpg",
+     "small": "/cards/postcard-storybook-92-hedgehog-blossom/p1.jpg",
+     "print": "/cards/postcard-storybook-92-hedgehog-blossom/p1-print.jpg",
+     "social": "/cards/postcard-storybook-92-hedgehog-blossom/p1.jpg",
+     "download": "/cards/postcard-storybook-92-hedgehog-blossom/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. A7 봉투에 들어갑니다.",
+     "preview": "/cards/postcard-storybook-92-hedgehog-blossom/p2.jpg",
+     "small": "/cards/postcard-storybook-92-hedgehog-blossom/p2.jpg",
+     "print": "/cards/postcard-storybook-92-hedgehog-blossom/p2-print.jpg",
+     "social": "/cards/postcard-storybook-92-hedgehog-blossom/p2.jpg",
+     "download": "/cards/postcard-storybook-92-hedgehog-blossom/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-89-chameleon-blossom",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 복사꽃 가지를 안은 아기 카멜레온 모양 컷 엽서",
+   "desc": "봄날 복사꽃이 핀 마당에서 새초록빛 아기 카멜레온이 복사꽃 가지를 두 손으로 꼭 안고 환하게 웃고 있어요. 동글동글한 큰 눈 두 개와 머리 위 작은 볏, 오른쪽으로 동그랗게 말린 꼬리가 사랑스러워요. 점선을 따라 가위로 오리면 아기 카멜레온 모양 엽서가 됩니다. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "컷엽서",
+    "카멜레온",
+    "아기 카멜레온",
+    "복사꽃",
+    "꽃가지"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-89-chameleon-blossom/cover.jpg",
+   "thumb": "/cards/postcard-cut-89-chameleon-blossom/cover.jpg",
+   "og": "/cards/postcard-cut-89-chameleon-blossom/og.jpg",
+   "promo": "/cards/postcard-cut-89-chameleon-blossom/p1.jpg",
+   "setPdf": "/cards/postcard-cut-89-chameleon-blossom/set.pdf",
+   "downloadName": "postcard-cut-89-chameleon-blossom-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2027-01-01T19:28:30",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장",
+     "story": "A4 세로 한 장에 컷 엽서 두 장이 들어 있습니다. 점선을 따라 가위로 오리면 복사꽃 가지를 안은 아기 카멜레온 모양 엽서가 되니 여유를 조금 남겨 오리세요.",
+     "preview": "/cards/postcard-cut-89-chameleon-blossom/p1.jpg",
+     "small": "/cards/postcard-cut-89-chameleon-blossom/p1.jpg",
+     "print": "/cards/postcard-cut-89-chameleon-blossom/p1-print.jpg",
+     "social": "/cards/postcard-cut-89-chameleon-blossom/p1.jpg",
+     "download": "/cards/postcard-cut-89-chameleon-blossom/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "spring-set-60-azure-magpie",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 복사꽃 핀 숲의 아기 물까치 가족 카드 세트",
+   "desc": "복사꽃이 만발한 봄날 언덕 숲, 복사나무 가지 위 둥지에 아기 물까치 두 마리가 옹기종기 앉아 있어요. 둥지 곁 가지에는 엄마 물까치가 앉아 있고, 위쪽 가지에서는 아빠 물까치가 날개를 활짝 펴고, 한 마리는 복사꽃을 물고 날아와요. 하늘색 날개와 긴 꼬리가 파스텔빛 복사꽃과 잘 어울립니다. 1페이지는 가로 접는 카드 두 장, 2페이지는 맞춤 봉투 전개도입니다.",
+   "tags": [
+    "봄",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "물까치",
+    "아기 물까치",
+    "복사꽃",
+    "숲",
+    "둥지"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/spring-set-60-azure-magpie/cover.jpg",
+   "thumb": "/cards/spring-set-60-azure-magpie/cover.jpg",
+   "og": "/cards/spring-set-60-azure-magpie/og.jpg",
+   "promo": "/cards/spring-set-60-azure-magpie/p1.jpg",
+   "setPdf": "/cards/spring-set-60-azure-magpie/set.pdf",
+   "downloadName": "spring-set-60-azure-magpie-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2027-01-01T19:29:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "94×132mm",
+     "story": "A4 세로 한 장을 바깥 실선대로 두 장으로 자르고 가운데 점선에서 반 접으면 94×132mm 카드 두 장이 됩니다. 안쪽 흰 면에 봄날의 따뜻한 인사를 적으세요.",
+     "preview": "/cards/spring-set-60-azure-magpie/p1.jpg",
+     "small": "/cards/spring-set-60-azure-magpie/p1.jpg",
+     "print": "/cards/spring-set-60-azure-magpie/p1-print.jpg",
+     "social": "/cards/spring-set-60-azure-magpie/p1.jpg",
+     "download": "/cards/spring-set-60-azure-magpie/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "147×107mm",
+     "story": "실선을 따라 오려 점선으로 접고 양옆 날개와 아래 날개에 풀칠해 붙이면 147×107mm 봉투가 됩니다. 접은 카드를 가로로 넣어 보내세요.",
+     "preview": "/cards/spring-set-60-azure-magpie/p2.jpg",
+     "small": "/cards/spring-set-60-azure-magpie/p2.jpg",
+     "print": "/cards/spring-set-60-azure-magpie/p2-print.jpg",
+     "social": "/cards/spring-set-60-azure-magpie/p2.jpg",
+     "download": "/cards/spring-set-60-azure-magpie/set.pdf"
+    }
+   ]
   }
  ]
 }
