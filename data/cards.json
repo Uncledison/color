@@ -22487,6 +22487,161 @@
      "download": "/cards/spring-set-60-azure-magpie/set.pdf"
     }
    ]
+  },
+  {
+   "id": "postcard-storybook-93-embroidery",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "postcard": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 마당에서 꽃자수 놓는 할머니와 손녀 엽서",
+   "desc": "봄볕이 따뜻한 한옥 마당, 나무 툇마루에 앉은 할머니와 손녀가 꽃자수를 놓고 있어요. 할머니는 수틀에 팽팽하게 당긴 흰 천에 분홍 꽃송이를 반쯤 수놓고 바늘에 실을 꿰어 올리고, 손녀는 옆에 무릎 꿇고 앉아 빨간 실패를 두 손으로 들고 지켜봐요. 곁에는 여러 색 실패와 가위가 든 바구니가 놓여 있고, 마당 너머로 흰 배꽃이 활짝 핀 나무가 보여요. 일반 100×150mm 2장과 미니 70×105mm 2장을 함께 인쇄할 수 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "꽃자수",
+    "자수",
+    "할머니",
+    "손녀",
+    "한옥",
+    "마당",
+    "배꽃"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/postcard-storybook-93-embroidery/cover.jpg",
+   "thumb": "/cards/postcard-storybook-93-embroidery/cover.jpg",
+   "og": "/cards/postcard-storybook-93-embroidery/og.jpg",
+   "promo": "/cards/postcard-storybook-93-embroidery/p1.jpg",
+   "setPdf": "/cards/postcard-storybook-93-embroidery/set.pdf",
+   "downloadName": "postcard-storybook-93-embroidery-a4-2p.pdf",
+   "sizes": "A4 2장 · 일반 100×150mm 2장 + 미니 70×105mm 2장",
+   "updated": "2027-01-01T19:50:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "일반 엽서",
+     "spec": "100×150mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 100×150mm 엽서 2장이 됩니다. 180g 종이에 실제 크기로 인쇄하세요.",
+     "preview": "/cards/postcard-storybook-93-embroidery/p1.jpg",
+     "small": "/cards/postcard-storybook-93-embroidery/p1.jpg",
+     "print": "/cards/postcard-storybook-93-embroidery/p1-print.jpg",
+     "social": "/cards/postcard-storybook-93-embroidery/p1.jpg",
+     "download": "/cards/postcard-storybook-93-embroidery/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "미니 엽서",
+     "spec": "70×105mm",
+     "story": "A4 가로 한 장을 인쇄해 가운데 점선을 따라 자르면 70×105mm 미니 엽서 2장이 됩니다. A7 봉투에 들어갑니다.",
+     "preview": "/cards/postcard-storybook-93-embroidery/p2.jpg",
+     "small": "/cards/postcard-storybook-93-embroidery/p2.jpg",
+     "print": "/cards/postcard-storybook-93-embroidery/p2-print.jpg",
+     "social": "/cards/postcard-storybook-93-embroidery/p2.jpg",
+     "download": "/cards/postcard-storybook-93-embroidery/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "postcard-cut-90-dadeumi-girl",
+   "static": true,
+   "type": "single",
+   "cardSet": true,
+   "postcard": true,
+   "cutout": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 다듬이 방망이를 든 꼬마 소녀 모양 컷 엽서",
+   "desc": "봄날 마당에서 다듬이 방망이 두 개를 나란히 들고 환하게 웃는 꼬마 소녀예요. 크림색 블라우스에 하늘색 치마를 입고, 양갈래 머리에는 빨간 리본을 달았어요. 양손에 쥔 매끈한 나무 다듬이 방망이 두 개가 양옆으로 길게 올라가 있습니다. 점선을 따라 가위로 오리면 꼬마 소녀 모양 엽서가 됩니다. A4 한 장에 같은 엽서 두 장이 들어 있습니다.",
+   "tags": [
+    "봄",
+    "엽서",
+    "컷엽서",
+    "다듬이",
+    "다듬이 방망이",
+    "꼬마 소녀",
+    "마당"
+   ],
+   "pageCount": 1,
+   "cover": "/cards/postcard-cut-90-dadeumi-girl/cover.jpg",
+   "thumb": "/cards/postcard-cut-90-dadeumi-girl/cover.jpg",
+   "og": "/cards/postcard-cut-90-dadeumi-girl/og.jpg",
+   "promo": "/cards/postcard-cut-90-dadeumi-girl/p1.jpg",
+   "setPdf": "/cards/postcard-cut-90-dadeumi-girl/set.pdf",
+   "downloadName": "postcard-cut-90-dadeumi-girl-a4-1p.pdf",
+   "sizes": "A4 1장 · 컷 엽서 2장",
+   "updated": "2027-01-01T19:50:30",
+   "pages": [
+    {
+     "n": 1,
+     "name": "컷 엽서",
+     "spec": "A4 1장",
+     "story": "A4 세로 한 장에 컷 엽서 두 장이 들어 있습니다. 점선을 따라 가위로 오리면 다듬이 방망이를 든 꼬마 소녀 모양 엽서가 되니 여유를 조금 남겨 오리세요.",
+     "preview": "/cards/postcard-cut-90-dadeumi-girl/p1.jpg",
+     "small": "/cards/postcard-cut-90-dadeumi-girl/p1.jpg",
+     "print": "/cards/postcard-cut-90-dadeumi-girl/p1-print.jpg",
+     "social": "/cards/postcard-cut-90-dadeumi-girl/p1.jpg",
+     "download": "/cards/postcard-cut-90-dadeumi-girl/set.pdf"
+    }
+   ]
+  },
+  {
+   "id": "spring-set-61-milk-kittens",
+   "static": true,
+   "type": "series",
+   "cardSet": true,
+   "foldSet": true,
+   "mainCategory": "카드·편지지",
+   "category": "봄",
+   "title": "봄날 마당에서 새끼 고양이에게 우유 주는 할머니와 손녀 카드 세트",
+   "desc": "봄볕 따뜻한 한옥 마당에서 할머니와 손녀가 새끼 고양이 세 마리에게 우유를 주고 있어요. 할머니는 작은 흰 주전자를 기울여 접시에 우유를 부으려 하고, 손녀는 갈색 줄무늬 아기 고양이를 두 팔에 안고 웃어요. 접시 곁에서는 주황 고양이와 회색 고양이가 나란히 고개를 숙여 우유를 핥고 있지요. 뒤로는 분홍 살구꽃이 활짝 핀 나무와 흙담, 노란 봄꽃 화분이 보여요. 1페이지는 가로 접는 카드 두 장, 2페이지는 맞춤 봉투 전개도입니다.",
+   "tags": [
+    "봄",
+    "카드세트",
+    "접는카드",
+    "봉투",
+    "새끼 고양이",
+    "고양이",
+    "우유",
+    "할머니",
+    "손녀",
+    "마당",
+    "살구꽃"
+   ],
+   "pageCount": 2,
+   "cover": "/cards/spring-set-61-milk-kittens/cover.jpg",
+   "thumb": "/cards/spring-set-61-milk-kittens/cover.jpg",
+   "og": "/cards/spring-set-61-milk-kittens/og.jpg",
+   "promo": "/cards/spring-set-61-milk-kittens/p1.jpg",
+   "setPdf": "/cards/spring-set-61-milk-kittens/set.pdf",
+   "downloadName": "spring-set-61-milk-kittens-a4-2p.pdf",
+   "sizes": "A4 2장 · 접는 카드 94×132mm · 카드 봉투 147×107mm",
+   "updated": "2027-01-01T19:51:00",
+   "pages": [
+    {
+     "n": 1,
+     "name": "접는 카드",
+     "spec": "94×132mm",
+     "story": "A4 세로 한 장을 바깥 실선대로 두 장으로 자르고 가운데 점선에서 반 접으면 94×132mm 카드 두 장이 됩니다. 안쪽 흰 면에 봄날의 따뜻한 인사를 적으세요.",
+     "preview": "/cards/spring-set-61-milk-kittens/p1.jpg",
+     "small": "/cards/spring-set-61-milk-kittens/p1.jpg",
+     "print": "/cards/spring-set-61-milk-kittens/p1-print.jpg",
+     "social": "/cards/spring-set-61-milk-kittens/p1.jpg",
+     "download": "/cards/spring-set-61-milk-kittens/set.pdf"
+    },
+    {
+     "n": 2,
+     "name": "카드 봉투",
+     "spec": "147×107mm",
+     "story": "실선을 따라 오려 점선으로 접고 양옆 날개와 아래 날개에 풀칠해 붙이면 147×107mm 봉투가 됩니다. 접은 카드를 가로로 넣어 보내세요.",
+     "preview": "/cards/spring-set-61-milk-kittens/p2.jpg",
+     "small": "/cards/spring-set-61-milk-kittens/p2.jpg",
+     "print": "/cards/spring-set-61-milk-kittens/p2-print.jpg",
+     "social": "/cards/spring-set-61-milk-kittens/p2.jpg",
+     "download": "/cards/spring-set-61-milk-kittens/set.pdf"
+    }
+   ]
   }
  ]
 }
